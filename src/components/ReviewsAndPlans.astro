@@ -1,38 +1,41 @@
 ---
 import { getImage } from 'astro:assets';
-import whyChooseSolarJob from '../assets/why-choose-solar-job.jpg';
-import blockedDrainsImg from '../assets/services/blocked-drains.jpg';
-import burstPipesImg from '../assets/services/burst-pipes.jpg';
-import boreholeJojoImg from '../assets/services/borehole-jojo.jpg';
+import tendaiPortrait from '../assets/reviewers/tendai.jpg';
+import faraiPortrait from '../assets/reviewers/farai.jpg';
+import chipoPortrait from '../assets/reviewers/chipo.jpg';
+import rumbidzaiPortrait from '../assets/reviewers/rumbidzai.jpg';
 import { siteConfig, type TestimonialItem } from '../data/siteConfig';
 
-const rawPhotos: Record<TestimonialItem['photoKey'], ImageMetadata> = {
-  solarJob: whyChooseSolarJob,
-  drains: blockedDrainsImg,
-  burst: burstPipesImg,
-  borehole: boreholeJojoImg,
+const portraitMap: Record<TestimonialItem['photoKey'], ImageMetadata> = {
+  solarJob: tendaiPortrait,
+  drains: faraiPortrait,
+  burst: chipoPortrait,
+  borehole: rumbidzaiPortrait,
 };
 
 const testimonials = await Promise.all(
-  siteConfig.testimonials.map(async (item, index) => {
-    const optimized = await getImage({
-      src: rawPhotos[item.photoKey],
-      width: 640,
-      format: 'webp',
-    });
+  siteConfig.testimonials.map(async (item) => {
+    const [spotlightImg, avatarImg] = await Promise.all([
+      getImage({ src: portraitMap[item.photoKey], width: 640, format: 'webp' }),
+      getImage({ src: portraitMap[item.photoKey], width: 120, format: 'webp' }),
+    ]);
     return {
       ...item,
-      photoSrc: optimized.src,
-      photoPos: item.photoKey === 'solarJob' ? '50% 28%' : '50% 50%',
-      isSpotlight: index % 2 === 0,
+      portraitSrc: spotlightImg.src,
+      avatarSrc: avatarImg.src,
+      portraitAlt: `${item.name}, ${item.role}`,
     };
   })
 );
+
+const initialPrev = testimonials[testimonials.length - 1];
+const initialCurr = testimonials[0];
+const initialNext = testimonials[1];
 ---
 
-<!-- Infinite Scroll Spotlight Testimonials Section -->
-<section id="reviews" aria-labelledby="reviews-heading" class="overflow-hidden bg-[#F8FBFD]">
-  <div class="mx-auto max-w-[1280px] px-5 pt-16 sm:px-8 lg:px-16 lg:pt-[88px]">
+<!-- Spotlight Infinite Testimonials Carousel -->
+<section id="reviews" aria-labelledby="reviews-heading" class="bg-[#F8FBFD]">
+  <div class="mx-auto max-w-[1280px] px-5 py-16 sm:px-8 lg:px-16 lg:py-[88px]">
     <!-- Centered Header Block -->
     <div class="mx-auto mb-12 max-w-xl text-center lg:mb-14">
       <span class="inline-flex items-center rounded-full border border-[#E2ECF4] bg-white px-4 py-1 text-[12px] font-semibold text-[#1C4D8D] shadow-2xs">
@@ -57,114 +60,211 @@ const testimonials = await Promise.all(
         </a>
       </div>
     </div>
-  </div>
 
-  <!-- Seamless Infinite Horizontal Scroll Track -->
-  <div
-    class="mugo-marquee-wrapper relative mx-auto max-w-[1440px] pb-16 pt-2 lg:pb-[88px]"
-    style="-webkit-mask-image: linear-gradient(to right, transparent 0%, black 7%, black 93%, transparent 100%); mask-image: linear-gradient(to right, transparent 0%, black 7%, black 93%, transparent 100%);"
-    aria-label="Client testimonials infinite carousel"
-  >
-    <div class="mugo-marquee-track items-center">
-      {[0, 1].map((dupIndex) => (
-        <div
-          class="flex shrink-0 items-center gap-5 pr-5"
-          aria-hidden={dupIndex === 1 ? 'true' : undefined}
-        >
-          {testimonials.map((item) =>
-            item.isSpotlight ? (
-              <article class="relative flex min-h-[372px] w-[310px] shrink-0 flex-col justify-between overflow-hidden rounded-[18px] bg-[#0F2854] text-white shadow-xl sm:w-[348px]">
-                <img
-                  src={item.photoSrc}
-                  alt={dupIndex === 0 ? item.photoAlt : ''}
-                  width="640"
-                  height="480"
-                  loading="lazy"
-                  decoding="async"
-                  style={`object-position: ${item.photoPos};`}
-                  class="absolute inset-0 h-full w-full object-cover"
-                />
-                <div
-                  class="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#0F2854]/85 via-[#0F2854]/55 to-[#0F2854]/92"
-                  aria-hidden="true"
-                ></div>
+    <!-- 3-Card Spotlight Infinite Carousel -->
+    <div
+      id="mugo-spotlight-carousel"
+      class="mx-auto grid max-w-[1040px] grid-cols-1 items-center gap-5 lg:grid-cols-12"
+    >
+      <!-- Left Flank Quote Card (Receded White Card — click to move into spotlight) -->
+      <article
+        id="mugo-t-left"
+        role="button"
+        tabindex="0"
+        aria-label="Bring previous review into spotlight"
+        class="hidden min-h-[316px] cursor-pointer flex-col justify-between rounded-[16px] border border-[#E6F0F7] bg-white/90 p-6 opacity-75 transition-all duration-300 hover:border-[#CBE2F2] hover:opacity-100 lg:col-span-4 lg:flex"
+      >
+        <div>
+          <div class="flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+              <img
+                id="mugo-t-l-avatar"
+                src={initialPrev.avatarSrc}
+                alt={initialPrev.portraitAlt}
+                width="42"
+                height="42"
+                loading="lazy"
+                decoding="async"
+                class="size-[42px] shrink-0 rounded-full object-cover object-top ring-1 ring-[#E2ECF4]"
+              />
+              <div>
+                <p id="mugo-t-l-name" class="text-[13.5px] font-bold text-[#0F2854]">
+                  {initialPrev.name}
+                </p>
+                <p id="mugo-t-l-role" class="text-[12px] text-ink-muted">
+                  {initialPrev.role}
+                </p>
+              </div>
+            </div>
+            <span class="text-[#4988C4]" aria-hidden="true">
+              <svg class="size-4" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm-1 14.5-4-4 1.4-1.4 2.6 2.6 5.6-5.6L18 9.5z" />
+              </svg>
+            </span>
+          </div>
 
-                <div class="relative z-10 flex items-start justify-between gap-3 p-6">
-                  <div>
-                    <p class="font-heading text-[17px] font-bold leading-tight text-white">
-                      {item.name}
-                    </p>
-                    <p class="mt-0.5 text-[12.5px] text-[#BDE8F5]">
-                      {item.role}
-                    </p>
-                  </div>
-                  <span
-                    class="flex size-8 shrink-0 items-center justify-center rounded-[8px] bg-white text-[#1C4D8D] shadow-sm"
-                    title="Verified Harare Client"
-                  >
-                    <svg class="size-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                      <path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm-1 14.5-4-4 1.4-1.4 2.6 2.6 5.6-5.6L18 9.5z" />
-                    </svg>
-                  </span>
-                </div>
-
-                <div class="relative z-10 my-auto px-6">
-                  <div
-                    class="mb-4 inline-flex size-10 items-center justify-center rounded-full bg-white text-[#0F2854] shadow-md"
-                    aria-hidden="true"
-                  >
-                    <svg class="size-4" viewBox="0 0 24 24" fill="currentColor">
-                      <path d="M7.17 6A5.17 5.17 0 0 0 2 11.17V18h6v-6H5.17a2.17 2.17 0 0 1 2-2.16V6zm10 0A5.17 5.17 0 0 0 12 11.17V18h6v-6h-2.83a2.17 2.17 0 0 1 2-2.16V6z" />
-                    </svg>
-                  </div>
-                  <p class="text-[14.5px] font-medium leading-[1.6] text-white">
-                    {item.spotlightQuote}
-                  </p>
-                </div>
-
-                <div class="relative z-10 flex items-center justify-between px-6 pb-5 pt-4 text-xs">
-                  <span class="text-base tracking-tight text-[#FBBF24]" aria-label="5 out of 5 stars">
-                    ★★★★★
-                  </span>
-                  <span class="font-medium tabular-nums text-white/85">{item.date}</span>
-                </div>
-              </article>
-            ) : (
-              <article class="flex min-h-[320px] w-[300px] shrink-0 flex-col justify-between rounded-[16px] border border-[#E6F0F7] bg-white p-6 shadow-xs sm:w-[336px]">
-                <div>
-                  <div class="flex items-center justify-between gap-3">
-                    <div class="flex items-center gap-3">
-                      <div class="flex size-10 shrink-0 items-center justify-center rounded-full bg-[#E2F2FA] text-xs font-bold text-[#0F2854]">
-                        {item.initials}
-                      </div>
-                      <div>
-                        <p class="text-[13.5px] font-bold text-[#0F2854]">{item.name}</p>
-                        <p class="text-[12px] text-ink-muted">{item.role}</p>
-                      </div>
-                    </div>
-                    <span class="text-[#4988C4]" aria-hidden="true">
-                      <svg class="size-4" viewBox="0 0 24 24" fill="currentColor">
-                        <path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm-1 14.5-4-4 1.4-1.4 2.6 2.6 5.6-5.6L18 9.5z" />
-                      </svg>
-                    </span>
-                  </div>
-
-                  <p class="mt-7 text-[13.5px] leading-[1.6] text-ink-muted">
-                    <strong class="mb-1 block font-semibold text-[#0F2854]">{item.lead}</strong>
-                    <span>{item.body}</span>
-                  </p>
-                </div>
-
-                <div class="mt-6 flex items-center justify-between pt-4 text-xs">
-                  <span class="text-sm tracking-tight text-[#F59E0B]" aria-label="5 out of 5 stars">
-                    ★★★★★
-                  </span>
-                  <span class="tabular-nums text-[#94A3B8]">{item.date}</span>
-                </div>
-              </article>
-            )
-          )}
+          <p class="mt-7 text-[13.5px] leading-[1.6] text-ink-muted">
+            <strong id="mugo-t-l-lead" class="mb-1 block font-semibold text-[#0F2854]">
+              {initialPrev.lead}
+            </strong>
+            <span id="mugo-t-l-body">{initialPrev.body}</span>
+          </p>
         </div>
+
+        <div class="mt-6 flex items-center justify-between pt-4 text-xs">
+          <span class="text-sm tracking-tight text-[#F59E0B]" aria-label="5 out of 5 stars">★★★★★</span>
+          <span id="mugo-t-l-date" class="tabular-nums text-[#94A3B8]">{initialPrev.date}</span>
+        </div>
+      </article>
+
+      <!-- Center Spotlight Card (Full-Bleed Portrait of Commenter + Straddling Arrows) -->
+      <div id="mugo-t-center-wrap" class="relative lg:col-span-4">
+        <button
+          id="mugo-t-prev"
+          type="button"
+          aria-label="Previous testimonial"
+          class="absolute -left-3 top-1/2 z-20 flex size-9 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-[#0F2854] text-white shadow-lg transition-colors hover:bg-[#1C4D8D] sm:-left-4"
+        >
+          <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m15 18-6-6 6-6" />
+          </svg>
+        </button>
+
+        <article
+          id="mugo-t-spotlight"
+          class="relative flex min-h-[400px] flex-col justify-between overflow-hidden rounded-[18px] bg-[#0F2854] text-white shadow-2xl transition-all duration-300"
+        >
+          <!-- Full-Bleed Portrait of the Person Who Commented -->
+          <img
+            id="mugo-t-c-photo"
+            src={initialCurr.portraitSrc}
+            alt={initialCurr.portraitAlt}
+            width="640"
+            height="853"
+            loading="lazy"
+            decoding="async"
+            class="absolute inset-0 h-full w-full object-cover object-top"
+          />
+
+          <!-- Top & Bottom Subtle Scrims Only (Face Remains Clean & Clear in Center) -->
+          <div
+            class="pointer-events-none absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-[#0F2854]/80 via-[#0F2854]/35 to-transparent"
+            aria-hidden="true"
+          ></div>
+          <div
+            class="pointer-events-none absolute inset-x-0 bottom-0 h-44 bg-gradient-to-t from-[#0F2854]/95 via-[#0F2854]/65 to-transparent"
+            aria-hidden="true"
+          ></div>
+
+          <!-- Top Row: Commenter Name & Role + White Verified Badge -->
+          <div class="relative z-10 flex items-start justify-between gap-3 p-5 sm:p-6">
+            <div>
+              <p id="mugo-t-c-name" class="font-heading text-[17px] font-bold leading-tight text-white">
+                {initialCurr.name}
+              </p>
+              <p id="mugo-t-c-role" class="mt-0.5 text-[12.5px] text-white/85">
+                {initialCurr.role}
+              </p>
+            </div>
+            <span
+              class="flex size-8 shrink-0 items-center justify-center rounded-[8px] bg-white text-[#1C4D8D] shadow-sm"
+              title="Verified Harare Client"
+            >
+              <svg class="size-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm-1 14.5-4-4 1.4-1.4 2.6 2.6 5.6-5.6L18 9.5z" />
+              </svg>
+            </span>
+          </div>
+
+          <!-- Bottom Row: Comment + 5 Stars + Date -->
+          <div class="relative z-10 mt-auto px-5 pb-5 pt-6 sm:px-6">
+            <p id="mugo-t-c-quote" class="text-[13px] font-medium leading-[1.55] text-white/95">
+              {initialCurr.spotlightQuote}
+            </p>
+            <div class="mt-3.5 flex items-center justify-between text-xs">
+              <span class="text-base tracking-tight text-[#FBBF24]" aria-label="5 out of 5 stars">★★★★★</span>
+              <span id="mugo-t-c-date" class="font-medium tabular-nums text-white/90">{initialCurr.date}</span>
+            </div>
+          </div>
+        </article>
+
+        <button
+          id="mugo-t-next"
+          type="button"
+          aria-label="Next testimonial"
+          class="absolute -right-3 top-1/2 z-20 flex size-9 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-[#0F2854] text-white shadow-lg transition-colors hover:bg-[#1C4D8D] sm:-right-4"
+        >
+          <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m9 18 6-6-6-6" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Right Flank Quote Card (Receded White Card — click to move into spotlight) -->
+      <article
+        id="mugo-t-right"
+        role="button"
+        tabindex="0"
+        aria-label="Bring next review into spotlight"
+        class="hidden min-h-[316px] cursor-pointer flex-col justify-between rounded-[16px] border border-[#E6F0F7] bg-white/90 p-6 opacity-75 transition-all duration-300 hover:border-[#CBE2F2] hover:opacity-100 lg:col-span-4 lg:flex"
+      >
+        <div>
+          <div class="flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+              <img
+                id="mugo-t-r-avatar"
+                src={initialNext.avatarSrc}
+                alt={initialNext.portraitAlt}
+                width="42"
+                height="42"
+                loading="lazy"
+                decoding="async"
+                class="size-[42px] shrink-0 rounded-full object-cover object-top ring-1 ring-[#E2ECF4]"
+              />
+              <div>
+                <p id="mugo-t-r-name" class="text-[13.5px] font-bold text-[#0F2854]">
+                  {initialNext.name}
+                </p>
+                <p id="mugo-t-r-role" class="text-[12px] text-ink-muted">
+                  {initialNext.role}
+                </p>
+              </div>
+            </div>
+            <span class="text-[#4988C4]" aria-hidden="true">
+              <svg class="size-4" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm-1 14.5-4-4 1.4-1.4 2.6 2.6 5.6-5.6L18 9.5z" />
+              </svg>
+            </span>
+          </div>
+
+          <p class="mt-7 text-[13.5px] leading-[1.6] text-ink-muted">
+            <strong id="mugo-t-r-lead" class="mb-1 block font-semibold text-[#0F2854]">
+              {initialNext.lead}
+            </strong>
+            <span id="mugo-t-r-body">{initialNext.body}</span>
+          </p>
+        </div>
+
+        <div class="mt-6 flex items-center justify-between pt-4 text-xs">
+          <span class="text-sm tracking-tight text-[#F59E0B]" aria-label="5 out of 5 stars">★★★★★</span>
+          <span id="mugo-t-r-date" class="tabular-nums text-[#94A3B8]">{initialNext.date}</span>
+        </div>
+      </article>
+    </div>
+
+    <!-- Pagination Dots -->
+    <div id="mugo-t-dots" class="mt-8 flex items-center justify-center gap-2">
+      {testimonials.map((_, index) => (
+        <button
+          type="button"
+          data-mugo-dot={String(index)}
+          aria-label={`Show testimonial ${index + 1}`}
+          aria-current={index === 0 ? 'true' : 'false'}
+          class:list={[
+            'h-2 cursor-pointer rounded-full transition-all duration-300',
+            index === 0 ? 'w-6 bg-[#1C4D8D]' : 'w-2 bg-[#CBE2F2] hover:bg-[#4988C4]',
+          ]}
+        ></button>
       ))}
     </div>
   </div>
@@ -264,3 +364,178 @@ const testimonials = await Promise.all(
     </div>
   </div>
 </section>
+
+<script is:inline define:vars={{ testimonials }}>
+  (function initMugoSpotlight() {
+    if (!Array.isArray(testimonials) || testimonials.length < 2) return;
+
+    let activeIdx = 0;
+    let timerId = null;
+    let paused = false;
+    let touchStartX = 0;
+    const AUTO_MS = 3500;
+
+    const byId = (id) => document.getElementById(id);
+    const spotlightCard = byId('mugo-t-spotlight');
+    const leftCard = byId('mugo-t-left');
+    const rightCard = byId('mugo-t-right');
+    const centerWrap = byId('mugo-t-center-wrap');
+    const prevBtn = byId('mugo-t-prev');
+    const nextBtn = byId('mugo-t-next');
+    const dots = document.querySelectorAll('[data-mugo-dot]');
+
+    if (!spotlightCard) return;
+
+    // Preload portraits so spotlight swaps are instant with zero flicker
+    testimonials.forEach((t) => {
+      const img = new Image();
+      img.src = t.portraitSrc;
+    });
+
+    const applyContent = () => {
+      const len = testimonials.length;
+      const prev = testimonials[(activeIdx - 1 + len) % len];
+      const curr = testimonials[activeIdx];
+      const next = testimonials[(activeIdx + 1) % len];
+
+      const setTxt = (id, val) => {
+        const el = byId(id);
+        if (el) el.textContent = val;
+      };
+      const setImg = (id, src, alt) => {
+        const el = byId(id);
+        if (el) {
+          el.src = src;
+          el.alt = alt;
+        }
+      };
+
+      setImg('mugo-t-l-avatar', prev.avatarSrc, prev.portraitAlt);
+      setTxt('mugo-t-l-name', prev.name);
+      setTxt('mugo-t-l-role', prev.role);
+      setTxt('mugo-t-l-lead', prev.lead);
+      setTxt('mugo-t-l-body', prev.body);
+      setTxt('mugo-t-l-date', prev.date);
+
+      setImg('mugo-t-c-photo', curr.portraitSrc, curr.portraitAlt);
+      setTxt('mugo-t-c-name', curr.name);
+      setTxt('mugo-t-c-role', curr.role);
+      setTxt('mugo-t-c-quote', curr.spotlightQuote);
+      setTxt('mugo-t-c-date', curr.date);
+
+      setImg('mugo-t-r-avatar', next.avatarSrc, next.portraitAlt);
+      setTxt('mugo-t-r-name', next.name);
+      setTxt('mugo-t-r-role', next.role);
+      setTxt('mugo-t-r-lead', next.lead);
+      setTxt('mugo-t-r-body', next.body);
+      setTxt('mugo-t-r-date', next.date);
+
+      dots.forEach((dot, i) => {
+        const active = i === activeIdx;
+        dot.setAttribute('aria-current', String(active));
+        dot.className = active
+          ? 'h-2 w-6 cursor-pointer rounded-full bg-[#1C4D8D] transition-all duration-300'
+          : 'h-2 w-2 cursor-pointer rounded-full bg-[#CBE2F2] transition-all duration-300 hover:bg-[#4988C4]';
+      });
+    };
+
+    const goTo = (nextIdx, dir) => {
+      const len = testimonials.length;
+      activeIdx = ((nextIdx % len) + len) % len;
+      const shift = dir >= 0 ? '-14px' : '14px';
+
+      spotlightCard.style.opacity = '0.55';
+      spotlightCard.style.transform = 'translateX(' + shift + ') scale(0.97)';
+      if (leftCard) leftCard.style.opacity = '0.45';
+      if (rightCard) rightCard.style.opacity = '0.45';
+
+      window.setTimeout(() => {
+        applyContent();
+        spotlightCard.style.opacity = '1';
+        spotlightCard.style.transform = 'translateX(0) scale(1)';
+        if (leftCard) leftCard.style.opacity = '';
+        if (rightCard) rightCard.style.opacity = '';
+      }, 160);
+    };
+
+    const stopTimer = () => {
+      if (timerId !== null) {
+        window.clearInterval(timerId);
+        timerId = null;
+      }
+    };
+
+    const startTimer = () => {
+      stopTimer();
+      timerId = window.setInterval(() => {
+        if (!paused) {
+          goTo(activeIdx + 1, 1);
+        }
+      }, AUTO_MS);
+    };
+
+    const step = (dir) => {
+      goTo(activeIdx + dir, dir);
+      startTimer();
+    };
+
+    if (prevBtn) prevBtn.addEventListener('click', () => step(-1));
+    if (nextBtn) nextBtn.addEventListener('click', () => step(1));
+
+    if (leftCard) {
+      leftCard.addEventListener('click', () => step(-1));
+      leftCard.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          step(-1);
+        }
+      });
+    }
+
+    if (rightCard) {
+      rightCard.addEventListener('click', () => step(1));
+      rightCard.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          step(1);
+        }
+      });
+    }
+
+    dots.forEach((dot) => {
+      dot.addEventListener('click', () => {
+        const idx = Number(dot.getAttribute('data-mugo-dot'));
+        if (!Number.isNaN(idx) && idx !== activeIdx) {
+          goTo(idx, idx > activeIdx ? 1 : -1);
+          startTimer();
+        }
+      });
+    });
+
+    if (centerWrap) {
+      centerWrap.addEventListener('mouseenter', () => { paused = true; });
+      centerWrap.addEventListener('mouseleave', () => { paused = false; });
+      centerWrap.addEventListener(
+        'touchstart',
+        (e) => {
+          touchStartX = e.changedTouches[0] ? e.changedTouches[0].clientX : 0;
+          paused = true;
+        },
+        { passive: true }
+      );
+      centerWrap.addEventListener(
+        'touchend',
+        (e) => {
+          const dx = (e.changedTouches[0] ? e.changedTouches[0].clientX : 0) - touchStartX;
+          if (Math.abs(dx) > 40) {
+            step(dx < 0 ? 1 : -1);
+          }
+          paused = false;
+        },
+        { passive: true }
+      );
+    }
+
+    startTimer();
+  })();
+</script>
