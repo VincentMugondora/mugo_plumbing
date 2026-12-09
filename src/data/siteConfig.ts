@@ -77,7 +77,7 @@ export const siteConfig = {
     { label: 'Home', href: '#top', sectionId: 'top' },
     { label: 'Services', href: '#services', sectionId: 'services' },
     { label: 'About', href: '#about', sectionId: 'about' },
-    { label: 'Our plumbers', href: '#plumbers', sectionId: 'plumbers' },
+    { label: 'Coverage', href: '#plumbers', sectionId: 'plumbers' },
     { label: 'Contact', href: '#contact', sectionId: 'contact' },
   ],
 
