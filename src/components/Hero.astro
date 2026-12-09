@@ -5,27 +5,25 @@ import heroBg from '../assets/hero-bg.jpg';
 import { siteConfig } from '../data/siteConfig';
 ---
 
-<section aria-labelledby="hero-heading" class="relative w-full overflow-hidden bg-navy-ink">
+<section aria-labelledby="hero-heading" class="relative w-full overflow-hidden bg-white">
   <!-- Full-Bleed Background Image -->
   <div class="pointer-events-none absolute inset-0" aria-hidden="true">
     <Image
       src={heroBg}
       alt=""
       width={1440}
-      height={960}
+      height={810}
       widths={[640, 1024, 1440]}
       sizes="100vw"
       loading="eager"
       decoding="async"
       class="size-full object-cover object-center"
     />
-    <!-- Subtle balanced darkening for refined photographic contrast -->
-    <div class="absolute inset-0 bg-[#0B1E40]/30"></div>
   </div>
 
   <!-- Full-Height Left 50% Clean Frosted Glass Pane (Desktop) -->
   <div
-    class="pointer-events-none hidden lg:block lg:absolute lg:inset-y-0 lg:left-0 lg:z-10 lg:w-1/2 lg:border-r lg:border-white/55 lg:bg-white/82 lg:shadow-[12px_0_36px_-10px_rgba(11,30,64,0.22)] lg:backdrop-blur-2xl"
+    class="pointer-events-none hidden lg:block lg:absolute lg:inset-y-0 lg:left-0 lg:z-10 lg:w-1/2 lg:border-r lg:border-white/70 lg:bg-white/78 lg:shadow-[12px_0_36px_-10px_rgba(16,36,58,0.12)] lg:backdrop-blur-2xl"
     aria-hidden="true"
   ></div>
 
