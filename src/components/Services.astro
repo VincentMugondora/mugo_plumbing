@@ -1,87 +1,161 @@
 ---
 import { Image } from 'astro:assets';
-import emergencyIcon from '../assets/icons/emergency.svg';
-import drainIcon from '../assets/icons/drain.svg';
-import pipeIcon from '../assets/icons/pipe.svg';
-import bathroomIcon from '../assets/icons/bathroom.svg';
-import kitchenIcon from '../assets/icons/kitchen.svg';
-import leakIcon from '../assets/icons/leak.svg';
-import { siteConfig, type ServiceItem } from '../data/siteConfig';
+import burstPipesImg from '../assets/services/burst-pipes.jpg';
+import bathroomKitchenImg from '../assets/services/bathroom-kitchen.jpg';
+import emergencyPlumberImg from '../assets/services/emergency-plumber.jpg';
+import solarGeysersImg from '../assets/services/solar-geysers.jpg';
+import boreholeJojoImg from '../assets/services/borehole-jojo.jpg';
+import blockedDrainsImg from '../assets/services/blocked-drains.jpg';
+import { siteConfig, buildWhatsAppUrl, type ServiceItem } from '../data/siteConfig';
 
-const iconMap: Record<ServiceItem['iconKey'], ImageMetadata> = {
-  emergency: emergencyIcon,
-  drain: drainIcon,
-  pipe: pipeIcon,
-  bathroom: bathroomIcon,
-  kitchen: kitchenIcon,
-  leak: leakIcon,
+const photoMap: Record<ServiceItem['photoKey'], ImageMetadata> = {
+  burst: burstPipesImg,
+  bathroom: bathroomKitchenImg,
+  emergency: emergencyPlumberImg,
+  solar: solarGeysersImg,
+  borehole: boreholeJojoImg,
+  drains: blockedDrainsImg,
+};
+
+const ctaVariantClasses: Record<ServiceItem['ctaVariant'], string> = {
+  navy: 'bg-[#0F2854] text-white hover:bg-[#1C4D8D]',
+  royal: 'bg-[#1C4D8D] text-white hover:bg-[#0F2854]',
+  ice: 'bg-[#F1FAFD] text-[#0F2854] hover:bg-[#BDE8F5]/70',
 };
 ---
 
 <section id="services" aria-labelledby="services-heading" class="bg-white">
-  <div class="mx-auto flex max-w-[1440px] flex-col gap-[28px] px-5 py-14 sm:px-8 lg:px-20 lg:py-[78px]">
-    <!-- Services Heading -->
-    <div class="flex flex-col justify-between gap-4 lg:flex-row lg:items-center">
-      <div class="flex flex-col gap-[6px]">
-        <p class="text-[11px] font-bold leading-[16px] tracking-[1.3px] text-blue-brand">
-          01 / WHAT WE FIX
-        </p>
-        <h2
-          id="services-heading"
-          class="font-heading text-[28px] font-extrabold leading-[1.12] tracking-[-0.035em] text-navy-ink sm:text-[34px] lg:text-[40px] lg:leading-[45px] lg:tracking-[-1.4px]"
-        >
-          Plumbing that works.
-        </h2>
-      </div>
-      <p class="max-w-[410px] text-[14.5px] font-normal leading-[22px] text-ink-muted sm:text-[15px]">
-        Get the right help for a leaky pipe, a stubborn drain, or a full installation.
-      </p>
+  <div class="mx-auto max-w-[1280px] px-5 py-16 sm:px-8 lg:px-16 lg:py-[88px]">
+    <!-- 4-Pill Service Category Strip -->
+    <div
+      class="mb-10 flex flex-wrap items-center justify-center gap-2.5 sm:mb-12 sm:gap-3"
+      role="group"
+      aria-label="Filter plumbing services by category"
+      data-service-filter-group
+    >
+      {siteConfig.serviceCategories.map((cat) => {
+        const isDefault = cat.key === 'all';
+        const isEmergency = cat.key === 'emergency';
+        return (
+          <button
+            type="button"
+            data-service-filter={cat.key}
+            aria-pressed={String(isDefault)}
+            class:list={[
+              'cursor-pointer rounded-full px-5 py-2.5 text-[13px] font-semibold leading-[18px] transition-colors sm:px-6 sm:text-[13.5px]',
+              isEmergency
+                ? 'bg-[#1C4D8D] text-white hover:bg-[#0F2854]'
+                : isDefault
+                  ? 'bg-[#F1FAFD] text-[#0F2854] ring-1 ring-[#1C4D8D]/25 hover:bg-[#BDE8F5]/60'
+                  : 'bg-[#F1FAFD] text-[#0F2854] hover:bg-[#BDE8F5]/60',
+            ]}
+          >
+            {cat.label}
+          </button>
+        );
+      })}
     </div>
 
-    <!-- 3x2 Service Cards -->
-    <div class="grid grid-cols-1 gap-[16px] md:grid-cols-2 lg:grid-cols-3 lg:gap-x-[16px] lg:gap-y-[28px]">
-      {siteConfig.services.map((service) => (
-        <article
-          id={service.id}
-          class:list={[
-            'group flex flex-col gap-[12px] rounded-[10px] border border-border-subtle p-[24px] transition-colors',
-            service.featured
-              ? 'bg-blue-tint'
-              : 'bg-white hover:border-blue-brand/40',
-          ]}
-        >
-          <div class="flex items-center justify-between">
-            <Image
-              src={iconMap[service.iconKey]}
-              alt=""
-              width={23}
-              height={23}
-              loading="lazy"
-              aria-hidden="true"
-              class="size-[23px] shrink-0"
-            />
-            <span class="text-[11px] font-bold leading-[16px] tracking-[1.3px] text-ink-muted">
-              {service.number}
-            </span>
-          </div>
+    <!-- Centered Section Heading -->
+    <div class="mx-auto mb-12 max-w-2xl text-center sm:mb-14">
+      <h2
+        id="services-heading"
+        class="font-heading text-[30px] font-extrabold leading-[1.12] tracking-[-0.03em] text-[#0F2854] sm:text-[38px] lg:text-[42px]"
+      >
+        Our Plumbing Services
+      </h2>
+    </div>
 
-          <h3 class="font-heading text-[18px] font-extrabold leading-[25px] text-navy-ink sm:text-[19px] sm:leading-[27px]">
-            {service.title}
-          </h3>
+    <!-- Borderless 3x2 Photo-Forward Grid -->
+    <div
+      class="grid grid-cols-1 gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3 lg:gap-x-9 lg:gap-y-14"
+      data-service-grid
+    >
+      {siteConfig.services.map((service) => {
+        const isWhatsApp = service.ctaAction === 'whatsapp';
+        const href = isWhatsApp
+          ? buildWhatsAppUrl(
+              `Hello Mugo Plumbing Solutions, I need ${service.title} assistance in Harare. Please assist with dispatch or a quote.`
+            )
+          : '#book';
 
-          <p class="text-[13.5px] font-normal leading-[21px] text-ink-muted sm:text-[14px]">
-            {service.description}
-          </p>
-
-          <a
-            href="#book"
-            data-prefill-service={service.title}
-            class="mt-auto inline-flex items-center text-[13px] font-bold leading-[19px] text-blue-brand transition-colors group-hover:text-navy-ink"
+        return (
+          <article
+            id={service.id}
+            data-service-card
+            data-service-category={service.category}
+            class="group flex flex-col items-start"
           >
-            Explore service &nbsp;↗
-          </a>
-        </article>
-      ))}
+            <div class="w-full overflow-hidden rounded-[18px] bg-[#F1FAFD]">
+              <Image
+                src={photoMap[service.photoKey]}
+                alt={service.photoAlt}
+                width={720}
+                height={480}
+                widths={[360, 540, 720]}
+                sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 33vw"
+                loading="lazy"
+                decoding="async"
+                class="aspect-[3/2] h-auto w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+              />
+            </div>
+
+            <h3 class="mt-5 font-heading text-[19px] font-extrabold leading-[1.25] tracking-[-0.02em] text-[#0F2854] sm:text-[20px]">
+              {service.title}
+            </h3>
+
+            <p class="mt-2 flex-1 text-[14px] font-normal leading-[1.6] text-ink-muted sm:text-[14.5px]">
+              {service.description}
+            </p>
+
+            <a
+              href={href}
+              target={isWhatsApp ? '_blank' : undefined}
+              rel={isWhatsApp ? 'noopener noreferrer' : undefined}
+              data-prefill-service={!isWhatsApp ? service.title : undefined}
+              class:list={[
+                'mt-5 inline-flex items-center justify-center rounded-full px-6 py-2.5 text-[13px] font-semibold leading-[18px] transition-colors',
+                ctaVariantClasses[service.ctaVariant],
+              ]}
+            >
+              {service.ctaLabel}
+            </a>
+          </article>
+        );
+      })}
     </div>
   </div>
 </section>
+
+<script>
+  const filterButtons = document.querySelectorAll<HTMLButtonElement>('[data-service-filter]');
+  const serviceCards = document.querySelectorAll<HTMLElement>('[data-service-card]');
+
+  filterButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const selected = btn.dataset.serviceFilter || 'all';
+
+      filterButtons.forEach((other) => {
+        const isActive = other === btn;
+        other.setAttribute('aria-pressed', String(isActive));
+
+        if (isActive) {
+          other.className =
+            'cursor-pointer rounded-full px-5 py-2.5 text-[13px] font-semibold leading-[18px] transition-colors sm:px-6 sm:text-[13.5px] bg-[#1C4D8D] text-white hover:bg-[#0F2854]';
+        } else {
+          other.className =
+            'cursor-pointer rounded-full px-5 py-2.5 text-[13px] font-semibold leading-[18px] transition-colors sm:px-6 sm:text-[13.5px] bg-[#F1FAFD] text-[#0F2854] hover:bg-[#BDE8F5]/60';
+        }
+      });
+
+      serviceCards.forEach((card) => {
+        const cardCat = card.dataset.serviceCategory || '';
+        const show =
+          selected === 'all' ||
+          cardCat === selected ||
+          (selected === 'emergency' && card.id === 'pipe-installation-repair');
+        card.classList.toggle('hidden', !show);
+      });
+    });
+  });
+</script>

@@ -1,9 +1,16 @@
+export type ServiceCategory = 'all' | 'water-solar' | 'drains-pipes' | 'emergency';
+
 export interface ServiceItem {
   number: string;
   id: string;
   title: string;
   description: string;
-  iconKey: 'emergency' | 'drain' | 'pipe' | 'bathroom' | 'kitchen' | 'leak';
+  category: Exclude<ServiceCategory, 'all'>;
+  photoKey: 'burst' | 'bathroom' | 'emergency' | 'solar' | 'borehole' | 'drains';
+  photoAlt: string;
+  ctaLabel: string;
+  ctaVariant: 'navy' | 'royal' | 'ice';
+  ctaAction: 'book' | 'whatsapp';
   featured?: boolean;
 }
 
@@ -81,55 +88,92 @@ export const siteConfig = {
     { value: 'Upfront', label: 'Pricing before work' },
   ],
 
+  serviceCategories: [
+    { key: 'all', label: 'All Services' },
+    { key: 'water-solar', label: 'Water & Solar' },
+    { key: 'drains-pipes', label: 'Drains & Pipes' },
+    { key: 'emergency', label: '24/7 Emergency' },
+  ] as const,
+
   services: [
     {
       number: '01',
-      id: 'emergency-plumbing',
-      title: 'Emergency plumbing',
+      id: 'pipe-installation-repair',
+      title: 'Burst Pipes & Leaks',
       description:
-        'Around-the-clock help for urgent leaks, bursts, and other plumbing problems.',
-      iconKey: 'emergency',
-      featured: true,
+        'Same-hour shutoff, PPR and copper pipe replacement, and concealed leak tracing across Harare.',
+      category: 'drains-pipes',
+      photoKey: 'burst',
+      photoAlt: 'Newly installed copper plumbing pipes and brass shutoff valves',
+      ctaLabel: 'Book Now',
+      ctaVariant: 'navy',
+      ctaAction: 'book',
     },
     {
       number: '02',
-      id: 'drain-pipe-cleaning',
-      title: 'Drain & pipe cleaning',
+      id: 'bathroom-remodeling',
+      title: 'Bathroom & Kitchen',
       description:
-        'Clear stubborn clogs with high-pressure water jetting and CCTV inspections.',
-      iconKey: 'drain',
+        'Mixer taps, vanities, shower rough-ins, and full residential or commercial fixture installations.',
+      category: 'drains-pipes',
+      photoKey: 'bathroom',
+      photoAlt: 'Modern white ceramic bathroom basin with chrome mixer faucet',
+      ctaLabel: 'Book Now',
+      ctaVariant: 'navy',
+      ctaAction: 'book',
     },
     {
       number: '03',
-      id: 'pipe-installation-repair',
-      title: 'Pipe installation & repair',
+      id: 'emergency-plumbing',
+      title: '24/7 Emergency',
       description:
-        'Install new pipework or repair leaks, corrosion, and damaged lines.',
-      iconKey: 'pipe',
+        'Day-and-night dispatch from Bank St CBD to Borrowdale, Avondale, Greendale, and Hatfield.',
+      category: 'emergency',
+      photoKey: 'emergency',
+      photoAlt: 'Mugo Plumbing Solutions technician in navy uniform inspecting a bathroom tap',
+      ctaLabel: 'WhatsApp Now',
+      ctaVariant: 'ice',
+      ctaAction: 'whatsapp',
+      featured: true,
     },
     {
       number: '04',
-      id: 'bathroom-remodeling',
-      title: 'Bathroom remodeling',
+      id: 'solar-geysers',
+      title: 'Solar Geysers',
       description:
-        'Update fixtures and plumbing for a bathroom that works better every day.',
-      iconKey: 'bathroom',
+        'High-pressure and low-pressure solar geyser repairs, tube swaps, thermostats, and valves.',
+      category: 'water-solar',
+      photoKey: 'solar',
+      photoAlt: 'Roof-mounted evacuated-tube solar geyser with copper pipework in Harare',
+      ctaLabel: 'Get Quote',
+      ctaVariant: 'royal',
+      ctaAction: 'book',
     },
     {
       number: '05',
-      id: 'kitchen-plumbing',
-      title: 'Kitchen plumbing',
+      id: 'borehole-jojo-tanks',
+      title: 'Borehole & JoJo Tanks',
       description:
-        'Get help with sinks, taps, appliance connections, and water supply lines.',
-      iconKey: 'kitchen',
+        'Booster pumps, pressure switches, float valves, and automatic borehole-to-house setups.',
+      category: 'water-solar',
+      photoKey: 'borehole',
+      photoAlt: 'Green JoJo water storage tank connected to stainless steel booster pump with PPR piping',
+      ctaLabel: 'Get Quote',
+      ctaVariant: 'royal',
+      ctaAction: 'book',
     },
     {
       number: '06',
-      id: 'leak-detection',
-      title: 'Leak detection',
+      id: 'drain-pipe-cleaning',
+      title: 'Blocked Drains',
       description:
-        'Find the source of unexplained moisture, pressure loss, or rising water use.',
-      iconKey: 'leak',
+        'Kitchen sinks, bathroom traps, gullies, and main sewer lines cleared cleanly without digging.',
+      category: 'drains-pipes',
+      photoKey: 'drains',
+      photoAlt: 'Clean stainless steel under-sink P-trap and kitchen drainage pipework',
+      ctaLabel: 'Get Quote',
+      ctaVariant: 'ice',
+      ctaAction: 'book',
     },
   ] satisfies ServiceItem[],
 
