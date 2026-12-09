@@ -42,7 +42,7 @@ const ctaVariantClasses: Record<ServiceItem['ctaVariant'], string> = {
             data-service-filter={cat.key}
             aria-pressed={String(isDefault)}
             class:list={[
-              'cursor-pointer rounded-full px-5 py-2.5 text-[13px] font-semibold leading-[18px] transition-colors sm:px-6 sm:text-[13.5px]',
+              'cursor-pointer rounded-full px-5 py-2.5 text-[13.5px] font-semibold leading-none transition-colors sm:px-6',
               isEmergency
                 ? 'bg-[#1C4D8D] text-white hover:bg-[#0F2854]'
                 : isDefault
@@ -60,7 +60,7 @@ const ctaVariantClasses: Record<ServiceItem['ctaVariant'], string> = {
     <div class="mx-auto mb-12 max-w-2xl text-center sm:mb-14">
       <h2
         id="services-heading"
-        class="font-heading text-[30px] font-extrabold leading-[1.12] tracking-[-0.03em] text-[#0F2854] sm:text-[38px] lg:text-[42px]"
+        class="font-heading text-[28px] font-extrabold leading-[1.14] tracking-[-0.025em] text-[#0F2854] sm:text-[34px] lg:text-[38px]"
       >
         Our Plumbing Services
       </h2>
@@ -100,11 +100,11 @@ const ctaVariantClasses: Record<ServiceItem['ctaVariant'], string> = {
               />
             </div>
 
-            <h3 class="mt-5 font-heading text-[19px] font-extrabold leading-[1.25] tracking-[-0.02em] text-[#0F2854] sm:text-[20px]">
+            <h3 class="mt-5 font-heading text-[18px] font-bold leading-[1.25] tracking-[-0.02em] text-[#0F2854] sm:text-[19px]">
               {service.title}
             </h3>
 
-            <p class="mt-2 flex-1 text-[14px] font-normal leading-[1.6] text-ink-muted sm:text-[14.5px]">
+            <p class="mt-2 flex-1 text-[14px] font-normal leading-[1.6] text-ink-muted">
               {service.description}
             </p>
 
@@ -114,7 +114,7 @@ const ctaVariantClasses: Record<ServiceItem['ctaVariant'], string> = {
               rel={isWhatsApp ? 'noopener noreferrer' : undefined}
               data-prefill-service={!isWhatsApp ? service.title : undefined}
               class:list={[
-                'mt-5 inline-flex items-center justify-center rounded-full px-6 py-2.5 text-[13px] font-semibold leading-[18px] transition-colors',
+                'mt-5 inline-flex items-center justify-center rounded-full px-6 py-2.5 text-[13.5px] font-semibold leading-none transition-colors',
                 ctaVariantClasses[service.ctaVariant],
               ]}
             >
@@ -141,10 +141,10 @@ const ctaVariantClasses: Record<ServiceItem['ctaVariant'], string> = {
 
         if (isActive) {
           other.className =
-            'cursor-pointer rounded-full px-5 py-2.5 text-[13px] font-semibold leading-[18px] transition-colors sm:px-6 sm:text-[13.5px] bg-[#1C4D8D] text-white hover:bg-[#0F2854]';
+            'cursor-pointer rounded-full px-5 py-2.5 text-[13.5px] font-semibold leading-none transition-colors sm:px-6 bg-[#1C4D8D] text-white hover:bg-[#0F2854]';
         } else {
           other.className =
-            'cursor-pointer rounded-full px-5 py-2.5 text-[13px] font-semibold leading-[18px] transition-colors sm:px-6 sm:text-[13.5px] bg-[#F1FAFD] text-[#0F2854] hover:bg-[#BDE8F5]/60';
+            'cursor-pointer rounded-full px-5 py-2.5 text-[13.5px] font-semibold leading-none transition-colors sm:px-6 bg-[#F1FAFD] text-[#0F2854] hover:bg-[#BDE8F5]/60';
         }
       });
 
