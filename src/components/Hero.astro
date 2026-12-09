@@ -36,51 +36,36 @@ import { siteConfig } from '../data/siteConfig';
   </div>
 
   <!-- Hero Foreground Grid -->
-  <div class="relative z-20 mx-auto grid max-w-[1440px] grid-cols-1 items-end lg:min-h-[600px] lg:grid-cols-12 xl:min-h-[645px]">
+  <div class="relative z-20 mx-auto grid max-w-[1440px] grid-cols-1 items-end lg:min-h-[450px] lg:grid-cols-12 xl:min-h-[490px]">
     <!-- Left Column: Copy & CTAs Inside Full-Height Frosted Glass -->
-    <div class="relative z-20 flex flex-col items-start justify-center bg-gradient-to-br from-white/90 via-white/82 to-[#EBF5FF]/80 px-5 py-12 backdrop-blur-2xl backdrop-saturate-150 sm:px-10 sm:py-14 lg:col-span-6 lg:self-center lg:bg-none lg:py-16 lg:pl-16 lg:pr-14 lg:backdrop-blur-none xl:pl-20 xl:pr-20">
-      <div class="animate-hero-in flex max-w-[455px] flex-col items-start gap-5">
-        <!-- Live 24/7 Availability Pill -->
-        <div class="inline-flex items-center gap-2 rounded-full border border-blue-brand/15 bg-white/85 px-3.5 py-1.5 shadow-[0_2px_10px_rgba(16,36,58,0.06)]">
-          <span class="relative flex size-2" aria-hidden="true">
-            <span class="absolute inline-flex size-full animate-ping rounded-full bg-[#16A34A] opacity-70"></span>
-            <span class="relative inline-flex size-2 rounded-full bg-[#16A34A]"></span>
-          </span>
-          <span class="text-[11px] font-bold uppercase tracking-[1.25px] text-blue-brand">
-            24/7 Emergency Plumbing · Harare
-          </span>
-        </div>
-
-        <!-- Stacked 4-Line Editorial Headline -->
+    <div class="relative z-20 flex flex-col items-start justify-center bg-gradient-to-br from-white/90 via-white/82 to-[#EBF5FF]/80 px-5 py-8 backdrop-blur-2xl backdrop-saturate-150 sm:px-10 sm:py-10 lg:col-span-6 lg:self-center lg:bg-none lg:py-10 lg:pl-16 lg:pr-10 lg:backdrop-blur-none xl:pl-20 xl:pr-12">
+      <div class="animate-hero-in flex max-w-[500px] flex-col items-start gap-3.5">
+        <!-- 2-Line Editorial Headline -->
         <h1
           id="hero-heading"
-          class="font-heading text-[38px] font-extrabold leading-[1.03] tracking-[-0.04em] sm:text-[46px] lg:text-[48px] xl:text-[56px]"
+          class="font-heading text-[28px] font-extrabold leading-[1.08] tracking-[-0.035em] sm:text-[34px] lg:text-[36px] xl:text-[42px]"
         >
-          <span class="block text-navy-ink">Precision</span>
-          <span class="block bg-gradient-to-r from-[#174FD3] via-[#0E86D4] to-[#0EA5E9] bg-clip-text text-transparent">
-            Plumbing,
+          <span class="block text-navy-ink sm:whitespace-nowrap">Precision Plumbing,</span>
+          <span class="block bg-gradient-to-r from-[#174FD3] via-[#0E86D4] to-[#0EA5E9] bg-clip-text text-transparent sm:whitespace-nowrap">
+            Trusted Traditions.
           </span>
-          <span class="block bg-gradient-to-r from-[#174FD3] via-[#0E86D4] to-[#0EA5E9] bg-clip-text text-transparent">
-            Trusted
-          </span>
-          <span class="block text-navy-ink">Traditions.</span>
         </h1>
 
-        <p class="max-w-[410px] text-[14.5px] font-normal leading-[23px] text-[#2B3D52] sm:text-[15.5px] sm:leading-[25px]">
+        <p class="max-w-[390px] text-[13.5px] font-normal leading-[21px] text-[#2B3D52] sm:text-[14.5px] sm:leading-[22px]">
           Mugo Plumbing Solutions delivers reliable, expert plumbing for homes and businesses. From
           urgent repairs to full installations, we’re your trusted local partner for lasting quality
           and peace of mind.
         </p>
 
         <!-- Elevated Pill CTA Row -->
-        <div class="flex flex-wrap items-center gap-3 pt-1">
+        <div class="flex flex-wrap items-center gap-2.5 pt-0.5">
           <a
             href="#book"
-            class="group relative inline-flex items-center gap-3.5 overflow-hidden rounded-full bg-gradient-to-r from-[#174FD3] via-[#0E86D4] to-[#0EA5E9] px-7 py-3 text-[14px] font-bold text-white shadow-[0_12px_28px_-6px_rgba(23,79,211,0.52)] ring-1 ring-inset ring-white/25 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_16px_32px_-6px_rgba(14,165,233,0.62)]"
+            class="group relative inline-flex items-center gap-3 overflow-hidden rounded-full bg-gradient-to-r from-[#174FD3] via-[#0E86D4] to-[#0EA5E9] px-6 py-2.5 text-[13px] font-bold text-white shadow-[0_10px_24px_-6px_rgba(23,79,211,0.5)] ring-1 ring-inset ring-white/25 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_14px_28px_-6px_rgba(14,165,233,0.6)]"
           >
             <span class="relative z-10">Book Now</span>
             <span
-              class="relative z-10 inline-block text-[15px] leading-none transition-transform duration-200 group-hover:translate-x-1"
+              class="relative z-10 inline-block text-[14px] leading-none transition-transform duration-200 group-hover:translate-x-1"
               aria-hidden="true"
             >
               »
@@ -89,7 +74,7 @@ import { siteConfig } from '../data/siteConfig';
 
           <a
             href={siteConfig.business.phoneHref}
-            class="inline-flex items-center gap-2 rounded-full border border-navy-ink/15 bg-white/90 px-5 py-3 text-[13.5px] font-bold text-navy-ink shadow-[0_4px_14px_rgba(16,36,58,0.06)] transition-all duration-200 hover:-translate-y-0.5 hover:border-blue-brand hover:text-blue-brand"
+            class="inline-flex items-center gap-2 rounded-full border border-navy-ink/15 bg-white/90 px-4 py-2.5 text-[13px] font-bold text-navy-ink shadow-[0_4px_14px_rgba(16,36,58,0.06)] transition-all duration-200 hover:-translate-y-0.5 hover:border-blue-brand hover:text-blue-brand"
           >
             <svg class="size-3.5 shrink-0 text-blue-brand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.86 19.86 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.86 19.86 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.35 1.9.68 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.33 1.85.56 2.81.68A2 2 0 0 1 22 16.92z" />
@@ -99,7 +84,7 @@ import { siteConfig } from '../data/siteConfig';
         </div>
 
         <!-- Refined Trust Strip -->
-        <div class="mt-1 flex w-full flex-wrap items-center gap-x-5 gap-y-2 border-t border-navy-ink/10 pt-4 text-[12px] font-semibold text-[#334860]">
+        <div class="mt-0.5 flex w-full flex-wrap items-center gap-x-4 gap-y-1.5 border-t border-navy-ink/10 pt-3 text-[11.5px] font-semibold text-[#334860]">
           <span class="inline-flex items-center gap-1.5">
             <span class="text-blue-brand" aria-hidden="true">✓</span>
             Fast Harare dispatch
@@ -117,28 +102,28 @@ import { siteConfig } from '../data/siteConfig';
     </div>
 
     <!-- Right Column: Technician Cutout Crossing Over the Glass Seam -->
-    <div class="animate-hero-in-delay relative z-30 flex items-end justify-center pt-4 lg:col-span-6 lg:-ml-24 lg:justify-end lg:pt-8 xl:-ml-32">
+    <div class="animate-hero-in-delay relative z-30 flex items-end justify-center pt-2 lg:col-span-6 lg:-ml-20 lg:justify-end lg:pt-4 xl:-ml-24">
       <Image
         src={heroMugoTechnician}
         alt="Mugo Plumbing Solutions technician in branded navy uniform gesturing toward Book Now"
         width={1024}
         height={916}
         widths={[480, 768, 1024]}
-        sizes="(max-width: 1023px) 100vw, 60vw"
+        sizes="(max-width: 1023px) 100vw, 50vw"
         loading="eager"
         fetchpriority="high"
         decoding="sync"
-        class="relative z-10 block h-auto w-full max-w-[500px] object-contain object-bottom drop-shadow-[0_24px_40px_rgba(6,18,40,0.52)] lg:max-w-[660px] xl:max-w-[740px]"
+        class="relative z-10 block h-auto w-full max-w-[380px] object-contain object-bottom drop-shadow-[0_20px_34px_rgba(6,18,40,0.48)] lg:max-w-[500px] xl:max-w-[550px]"
       />
 
       <!-- Sleek Floating Dark-Glass Credential Chip -->
-      <div class="absolute bottom-5 right-5 z-20 hidden items-center gap-3 rounded-xl border border-white/20 bg-[#0B1E40]/72 px-4 py-2.5 text-white shadow-[0_14px_32px_rgba(0,0,0,0.38)] ring-1 ring-inset ring-white/10 backdrop-blur-xl sm:flex">
-        <div class="flex size-8 items-center justify-center rounded-lg bg-[#0EA5E9]/20 text-[14px] font-bold text-[#7DD3FC]">
+      <div class="absolute bottom-4 right-4 z-20 hidden items-center gap-2.5 rounded-xl border border-white/20 bg-[#0B1E40]/72 px-3.5 py-2 text-white shadow-[0_14px_32px_rgba(0,0,0,0.38)] ring-1 ring-inset ring-white/10 backdrop-blur-xl sm:flex">
+        <div class="flex size-7 items-center justify-center rounded-lg bg-[#0EA5E9]/20 text-[13px] font-bold text-[#7DD3FC]">
           ★
         </div>
         <div class="leading-tight">
-          <p class="text-[12.5px] font-bold text-white">24/7 Ready · Harare</p>
-          <p class="text-[11px] text-blue-soft/90">Homes &amp; Commercial</p>
+          <p class="text-[12px] font-bold text-white">24/7 Ready · Harare</p>
+          <p class="text-[10.5px] text-blue-soft/90">Homes &amp; Commercial</p>
         </div>
       </div>
     </div>
@@ -146,18 +131,18 @@ import { siteConfig } from '../data/siteConfig';
 
   <!-- Elevated Gradient Stats Strip -->
   <div class="relative z-40 border-t border-white/15 bg-gradient-to-r from-[#0F2854] via-[#174FD3] to-[#1346B8] text-white">
-    <div class="mx-auto grid max-w-[1440px] grid-cols-2 gap-x-6 gap-y-4 px-5 py-[20px] sm:px-8 lg:grid-cols-4 lg:gap-0 lg:divide-x lg:divide-white/15 lg:px-16">
+    <div class="mx-auto grid max-w-[1440px] grid-cols-2 gap-x-6 gap-y-3 px-5 py-[15px] sm:px-8 lg:grid-cols-4 lg:gap-0 lg:divide-x lg:divide-white/15 lg:px-16">
       {siteConfig.heroStats.map((stat, idx) => (
         <div
           class:list={[
-            'flex flex-col gap-0.5 sm:flex-row sm:items-center sm:gap-[11px]',
+            'flex flex-col gap-0.5 sm:flex-row sm:items-center sm:gap-[10px]',
             idx > 0 && 'lg:pl-8',
           ]}
         >
-          <p class="font-heading text-[22px] font-extrabold leading-[30px] tracking-tight sm:text-[25px] sm:leading-[34px]">
+          <p class="font-heading text-[20px] font-extrabold leading-[26px] tracking-tight sm:text-[22px] sm:leading-[28px]">
             {stat.value}
           </p>
-          <p class="text-[12.5px] font-medium leading-[18px] text-blue-soft sm:text-[13px]">
+          <p class="text-[12px] font-medium leading-[17px] text-blue-soft sm:text-[12.5px]">
             {stat.label}
           </p>
         </div>
