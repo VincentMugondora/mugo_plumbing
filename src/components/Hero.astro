@@ -1,131 +1,121 @@
 ---
 import { Image } from 'astro:assets';
-import heroTechnician from '../assets/hero-technician.png';
+import heroMugoTechnician from '../assets/hero-mugo-technician.png';
 import { siteConfig } from '../data/siteConfig';
 ---
 
-<section aria-labelledby="hero-heading" class="w-full overflow-hidden bg-white">
-  <!-- Full-Bleed 50/50 Editorial Split Hero -->
-  <div class="grid w-full grid-cols-1 lg:min-h-[560px] lg:grid-cols-2 xl:min-h-[610px]">
-    <!-- Left Column: Luminous Clean Architectural Panel -->
-    <div class="relative flex items-center justify-center bg-gradient-to-br from-white via-[#F7FAFF] to-[#EAF2FF]/80 px-5 py-12 sm:px-10 sm:py-14 lg:justify-end lg:py-16 lg:pl-16 lg:pr-12 xl:pr-20">
-      <!-- Subtle soft water glow accent -->
-      <div
-        class="pointer-events-none absolute -left-24 top-1/2 size-[360px] -translate-y-1/2 rounded-full bg-[#174FD3]/[0.05] blur-3xl"
-        aria-hidden="true"
-      ></div>
+<section aria-labelledby="hero-heading" class="relative w-full overflow-hidden bg-white">
+  <!-- Subtle Ambient Water Glow Accent (Pure White Canvas) -->
+  <div
+    class="pointer-events-none absolute right-[-8%] top-[8%] h-[420px] w-[420px] rounded-full bg-blue-tint/70 blur-3xl lg:right-[4%] lg:top-[10%] lg:h-[520px] lg:w-[520px]"
+    aria-hidden="true"
+  ></div>
 
-      <div class="relative z-10 flex w-full max-w-[490px] flex-col items-start gap-5">
-        <!-- Live 24/7 Availability Badge -->
-        <div class="inline-flex items-center gap-2 rounded-full border border-blue-brand/15 bg-white/90 px-3.5 py-1.5 shadow-2xs">
-          <span class="relative flex size-2" aria-hidden="true">
-            <span class="absolute inline-flex size-full animate-ping rounded-full bg-[#16A34A] opacity-65"></span>
-            <span class="relative inline-flex size-2 rounded-full bg-[#16A34A]"></span>
-          </span>
-          <span class="text-[11px] font-bold uppercase tracking-[1.2px] text-blue-brand">
-            24/7 Emergency Plumbing · Harare
-          </span>
-        </div>
+  <!-- Responsive Hero Container -->
+  <div class="relative mx-auto grid max-w-[1440px] grid-cols-1 items-end gap-8 px-5 pt-10 sm:px-8 sm:pt-12 lg:grid-cols-12 lg:gap-0 lg:px-16 lg:pt-10">
+    <!-- Left Column: Copy & CTAs -->
+    <div class="relative z-10 flex flex-col items-start gap-5 pb-2 lg:col-span-5 lg:self-center lg:pb-16 lg:pt-6">
+      <!-- Live 24/7 Availability Badge -->
+      <div class="inline-flex items-center gap-2 rounded-full border border-blue-brand/15 bg-blue-tint/50 px-3.5 py-1.5">
+        <span class="relative flex size-2" aria-hidden="true">
+          <span class="absolute inline-flex size-full animate-ping rounded-full bg-[#16A34A] opacity-65"></span>
+          <span class="relative inline-flex size-2 rounded-full bg-[#16A34A]"></span>
+        </span>
+        <span class="text-[11px] font-bold uppercase tracking-[1.2px] text-blue-brand">
+          24/7 Emergency Plumbing · Harare
+        </span>
+      </div>
 
-        <!-- Stacked 4-Line Editorial Headline (Matching Reference Rhythm) -->
-        <h1
-          id="hero-heading"
-          class="font-heading text-[36px] font-extrabold leading-[1.06] tracking-[-0.035em] sm:text-[44px] lg:text-[46px] xl:text-[54px]"
+      <!-- Stacked 4-Line Editorial Headline -->
+      <h1
+        id="hero-heading"
+        class="font-heading text-[36px] font-extrabold leading-[1.06] tracking-[-0.035em] sm:text-[44px] lg:text-[46px] xl:text-[54px]"
+      >
+        <span class="block text-navy-ink">Precision</span>
+        <span class="block bg-gradient-to-r from-[#174FD3] to-[#0284C7] bg-clip-text text-transparent">
+          Plumbing,
+        </span>
+        <span class="block bg-gradient-to-r from-[#174FD3] to-[#0284C7] bg-clip-text text-transparent">
+          Trusted
+        </span>
+        <span class="block text-navy-ink">Traditions.</span>
+      </h1>
+
+      <p class="max-w-[430px] text-[14.5px] font-normal leading-[23px] text-ink-muted sm:text-[15.5px] sm:leading-[25px]">
+        Mugo Plumbing Solutions offers reliable, expert plumbing for homes and businesses. From
+        quick repairs to full installations, we’re your trusted local partner for quality service
+        and peace of mind.
+      </p>
+
+      <!-- Rounded Pill CTA + Quick Call -->
+      <div class="flex flex-wrap items-center gap-3 pt-1">
+        <a
+          href="#book"
+          class="group inline-flex items-center gap-3 rounded-full bg-gradient-to-r from-[#174FD3] to-[#0284C7] px-7 py-3 text-[14px] font-bold text-white shadow-[0_10px_24px_-8px_rgba(23,79,211,0.5)] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_14px_28px_-8px_rgba(23,79,211,0.6)]"
         >
-          <span class="block text-navy-ink">Precision</span>
-          <span class="block bg-gradient-to-r from-[#174FD3] to-[#0284C7] bg-clip-text text-transparent">
-            Plumbing,
-          </span>
-          <span class="block bg-gradient-to-r from-[#174FD3] to-[#0284C7] bg-clip-text text-transparent">
-            Trusted
-          </span>
-          <span class="block text-navy-ink">Traditions.</span>
-        </h1>
-
-        <p class="max-w-[430px] text-[14.5px] font-normal leading-[23px] text-ink-muted sm:text-[15.5px] sm:leading-[25px]">
-          Mugo Plumbing Solutions offers reliable, expert plumbing for homes and businesses. From
-          quick repairs to full installations, we’re your trusted local partner for quality service
-          and peace of mind.
-        </p>
-
-        <!-- Signature Rounded Pill CTA + Quick Call -->
-        <div class="flex flex-wrap items-center gap-3 pt-1">
-          <a
-            href="#book"
-            class="group inline-flex items-center gap-3 rounded-full bg-gradient-to-r from-[#174FD3] to-[#0284C7] px-7 py-3 text-[14px] font-bold text-white shadow-[0_10px_24px_-8px_rgba(23,79,211,0.5)] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_14px_28px_-8px_rgba(23,79,211,0.6)]"
+          <span>Book Now</span>
+          <span
+            class="inline-block text-[15px] leading-none transition-transform duration-200 group-hover:translate-x-1"
+            aria-hidden="true"
           >
-            <span>Book Now</span>
-            <span
-              class="inline-block text-[15px] leading-none transition-transform duration-200 group-hover:translate-x-1"
-              aria-hidden="true"
-            >
-              »
-            </span>
-          </a>
+            »
+          </span>
+        </a>
 
-          <a
-            href={siteConfig.business.phoneHref}
-            class="inline-flex items-center gap-2 rounded-full border border-border-subtle bg-white px-5 py-3 text-[13.5px] font-bold text-navy-ink transition-colors hover:border-blue-brand hover:text-blue-brand"
-          >
-            <svg class="size-3.5 shrink-0 text-blue-brand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.86 19.86 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.86 19.86 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.35 1.9.68 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.33 1.85.56 2.81.68A2 2 0 0 1 22 16.92z" />
-            </svg>
-            <span>{siteConfig.business.phoneDisplay}</span>
-          </a>
-        </div>
+        <a
+          href={siteConfig.business.phoneHref}
+          class="inline-flex items-center gap-2 rounded-full border border-border-subtle bg-white px-5 py-3 text-[13.5px] font-bold text-navy-ink transition-colors hover:border-blue-brand hover:text-blue-brand"
+        >
+          <svg class="size-3.5 shrink-0 text-blue-brand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.86 19.86 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.86 19.86 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.35 1.9.68 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.33 1.85.56 2.81.68A2 2 0 0 1 22 16.92z" />
+          </svg>
+          <span>{siteConfig.business.phoneDisplay}</span>
+        </a>
+      </div>
 
-        <!-- Clean Micro Trust Signals -->
-        <div class="flex flex-wrap items-center gap-x-5 gap-y-2 pt-1 text-[12px] font-medium text-ink-muted">
-          <span class="inline-flex items-center gap-1.5">
-            <span class="font-bold text-blue-brand" aria-hidden="true">✓</span>
-            Upfront quotes
-          </span>
-          <span class="inline-flex items-center gap-1.5">
-            <span class="font-bold text-blue-brand" aria-hidden="true">✓</span>
-            Licensed technicians
-          </span>
-          <span class="inline-flex items-center gap-1.5">
-            <span class="font-bold text-blue-brand" aria-hidden="true">✓</span>
-            Homes &amp; businesses
-          </span>
-        </div>
+      <!-- Trust Micro Signals -->
+      <div class="flex flex-wrap items-center gap-x-5 gap-y-2 pt-1 text-[12px] font-medium text-ink-muted">
+        <span class="inline-flex items-center gap-1.5">
+          <span class="font-bold text-blue-brand" aria-hidden="true">✓</span>
+          Upfront quotes
+        </span>
+        <span class="inline-flex items-center gap-1.5">
+          <span class="font-bold text-blue-brand" aria-hidden="true">✓</span>
+          Licensed technicians
+        </span>
+        <span class="inline-flex items-center gap-1.5">
+          <span class="font-bold text-blue-brand" aria-hidden="true">✓</span>
+          Homes &amp; businesses
+        </span>
       </div>
     </div>
 
-    <!-- Right Column: Full-Bleed Edge-to-Edge Technician Portrait -->
-    <div class="relative min-h-[360px] w-full overflow-hidden bg-white sm:min-h-[450px] lg:min-h-full">
-      <Image
-        src={heroTechnician}
-        alt="Mugo Plumbing Solutions technician smiling in a modern kitchen"
-        width={900}
-        height={780}
-        widths={[480, 768, 960]}
-        sizes="(max-width: 1023px) 100vw, 50vw"
-        loading="eager"
-        fetchpriority="high"
-        decoding="sync"
-        class="absolute inset-0 size-full object-cover object-center"
-      />
-
-      <!-- Subtle soft left-edge feather blend on desktop -->
+    <!-- Right Column: Cutout Mugo Technician Gesturing Toward Headline -->
+    <div class="relative flex items-end justify-center lg:col-span-7 lg:-ml-10 lg:justify-end xl:-ml-16">
+      <!-- Subtle soft architectural circle behind technician -->
       <div
-        class="pointer-events-none hidden lg:block lg:absolute lg:inset-y-0 lg:left-0 lg:w-16 lg:bg-gradient-to-r lg:from-[#EFF5FF] lg:via-[#EFF5FF]/45 lg:to-transparent"
+        class="pointer-events-none absolute bottom-0 right-[6%] h-[78%] w-[64%] rounded-t-full bg-gradient-to-t from-blue-tint/80 via-blue-tint/35 to-transparent"
         aria-hidden="true"
       ></div>
 
-      <!-- Subtle Glass Dispatch Badge -->
-      <div class="absolute bottom-4 right-4 flex items-center gap-2.5 rounded-full border border-white/70 bg-white/90 px-4 py-2 shadow-md backdrop-blur-md sm:bottom-6 sm:right-6">
-        <span class="inline-block size-2 rounded-full bg-[#16A34A]" aria-hidden="true"></span>
-        <span class="text-[11.5px] font-bold tracking-[0.04em] text-navy-ink">
-          Mugo Plumbing Solutions · Harare
-        </span>
-      </div>
+      <Image
+        src={heroMugoTechnician}
+        alt="Mugo Plumbing Solutions technician in branded navy uniform gesturing toward booking options"
+        width={1024}
+        height={916}
+        widths={[480, 768, 1024]}
+        sizes="(max-width: 1023px) 100vw, 58vw"
+        loading="eager"
+        fetchpriority="high"
+        decoding="sync"
+        class="relative z-10 block h-auto w-full max-w-[540px] object-contain object-bottom drop-shadow-[0_18px_28px_rgba(16,36,58,0.12)] lg:max-w-[660px] xl:max-w-[740px]"
+      />
     </div>
   </div>
 
   <!-- Service at a Glance Stats Strip -->
-  <div class="bg-blue-brand text-white">
-    <div class="mx-auto grid max-w-[1440px] grid-cols-2 gap-x-6 gap-y-4 px-5 py-[20px] sm:px-8 lg:flex lg:items-center lg:justify-between lg:px-20">
+  <div class="relative z-20 bg-blue-brand text-white">
+    <div class="mx-auto grid max-w-[1440px] grid-cols-2 gap-x-6 gap-y-4 px-5 py-[20px] sm:px-8 lg:flex lg:items-center lg:justify-between lg:px-16">
       {siteConfig.heroStats.map((stat) => (
         <div class="flex flex-col gap-0.5 sm:flex-row sm:items-center sm:gap-[11px]">
           <p class="font-heading text-[22px] font-extrabold leading-[30px] sm:text-[25px] sm:leading-[34px]">
