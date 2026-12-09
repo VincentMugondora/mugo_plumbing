@@ -5,37 +5,36 @@ import heroBg from '../assets/hero-bg.jpg';
 import { siteConfig } from '../data/siteConfig';
 ---
 
-<section aria-labelledby="hero-heading" class="relative w-full overflow-hidden bg-white">
-  <!-- Full-Bleed Natural Minimalist Kitchen Background -->
+<section aria-labelledby="hero-heading" class="relative w-full overflow-hidden bg-navy-ink">
+  <!-- Full-Bleed Dramatic Running Faucet & Steam Background -->
   <div class="pointer-events-none absolute inset-0" aria-hidden="true">
     <Image
       src={heroBg}
       alt=""
       width={1440}
-      height={810}
+      height={960}
       widths={[640, 1024, 1440]}
       sizes="100vw"
       loading="eager"
       decoding="async"
-      class="size-full object-cover object-right lg:object-center"
+      class="size-full object-cover object-center"
     />
-    <!-- Subtle airy white daylight veil on left for crisp typography contrast -->
-    <div class="absolute inset-0 bg-gradient-to-r from-white/80 via-white/45 to-white/10 lg:from-white/65 lg:via-white/25 lg:to-transparent"></div>
-    <!-- Soft bottom edge tie-in on mobile so stacked layout feels clean -->
-    <div class="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-white/40 to-transparent lg:hidden"></div>
+    <!-- Subtle dark navy veil so steam & running water shine vividly behind the frosted glass -->
+    <div class="absolute inset-0 bg-gradient-to-r from-[#0B1E40]/55 via-[#102C57]/38 to-[#102C57]/20"></div>
+    <div class="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#0B1E40]/65 to-transparent"></div>
   </div>
 
   <!-- Responsive Hero Container -->
   <div class="relative z-10 mx-auto grid max-w-[1440px] grid-cols-1 items-end gap-6 px-5 pt-10 sm:px-8 sm:pt-12 lg:grid-cols-12 lg:gap-0 lg:px-16 lg:pt-10">
-    <!-- Left Column: Copy & CTAs -->
-    <div class="relative z-20 flex flex-col items-start gap-5 pb-2 lg:col-span-5 lg:self-center lg:pb-16 lg:pt-6">
+    <!-- Left Column: Frosted Glass Panel with Copy & CTAs -->
+    <div class="relative z-20 flex flex-col items-start gap-5 rounded-2xl border border-white/20 bg-[#0B1E40]/42 p-6 shadow-[0_24px_60px_-15px_rgba(0,0,0,0.45)] ring-1 ring-inset ring-white/15 backdrop-blur-xl sm:p-8 lg:col-span-5 lg:my-12 lg:self-center">
       <!-- Live 24/7 Availability Badge -->
-      <div class="inline-flex items-center gap-2 rounded-full border border-blue-brand/15 bg-white/90 px-3.5 py-1.5 shadow-2xs backdrop-blur-xs">
+      <div class="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3.5 py-1.5 backdrop-blur-md">
         <span class="relative flex size-2" aria-hidden="true">
-          <span class="absolute inline-flex size-full animate-ping rounded-full bg-[#16A34A] opacity-65"></span>
-          <span class="relative inline-flex size-2 rounded-full bg-[#16A34A]"></span>
+          <span class="absolute inline-flex size-full animate-ping rounded-full bg-[#22C55E] opacity-75"></span>
+          <span class="relative inline-flex size-2 rounded-full bg-[#22C55E]"></span>
         </span>
-        <span class="text-[11px] font-bold uppercase tracking-[1.2px] text-blue-brand">
+        <span class="text-[11px] font-bold uppercase tracking-[1.2px] text-blue-soft">
           24/7 Emergency Plumbing · Harare
         </span>
       </div>
@@ -45,17 +44,17 @@ import { siteConfig } from '../data/siteConfig';
         id="hero-heading"
         class="font-heading text-[36px] font-extrabold leading-[1.06] tracking-[-0.035em] sm:text-[44px] lg:text-[46px] xl:text-[54px]"
       >
-        <span class="block text-navy-ink">Precision</span>
-        <span class="block bg-gradient-to-r from-[#174FD3] to-[#0284C7] bg-clip-text text-transparent">
+        <span class="block text-white">Precision</span>
+        <span class="block bg-gradient-to-r from-[#7DD3FC] to-[#38BDF8] bg-clip-text text-transparent">
           Plumbing,
         </span>
-        <span class="block bg-gradient-to-r from-[#174FD3] to-[#0284C7] bg-clip-text text-transparent">
+        <span class="block bg-gradient-to-r from-[#7DD3FC] to-[#38BDF8] bg-clip-text text-transparent">
           Trusted
         </span>
-        <span class="block text-navy-ink">Traditions.</span>
+        <span class="block text-white">Traditions.</span>
       </h1>
 
-      <p class="max-w-[430px] text-[14.5px] font-normal leading-[23px] text-ink-muted sm:text-[15.5px] sm:leading-[25px]">
+      <p class="max-w-[430px] text-[14.5px] font-normal leading-[23px] text-blue-soft/95 sm:text-[15.5px] sm:leading-[25px]">
         Mugo Plumbing Solutions offers reliable, expert plumbing for homes and businesses. From
         quick repairs to full installations, we’re your trusted local partner for quality service
         and peace of mind.
@@ -65,7 +64,7 @@ import { siteConfig } from '../data/siteConfig';
       <div class="flex flex-wrap items-center gap-3 pt-1">
         <a
           href="#book"
-          class="group inline-flex items-center gap-3 rounded-full bg-gradient-to-r from-[#174FD3] to-[#0284C7] px-7 py-3 text-[14px] font-bold text-white shadow-[0_10px_24px_-8px_rgba(23,79,211,0.5)] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_14px_28px_-8px_rgba(23,79,211,0.6)]"
+          class="group inline-flex items-center gap-3 rounded-full bg-gradient-to-r from-[#174FD3] to-[#0EA5E9] px-7 py-3 text-[14px] font-bold text-white shadow-[0_10px_24px_-6px_rgba(14,165,233,0.45)] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_14px_28px_-6px_rgba(14,165,233,0.6)]"
         >
           <span>Book Now</span>
           <span
@@ -78,9 +77,9 @@ import { siteConfig } from '../data/siteConfig';
 
         <a
           href={siteConfig.business.phoneHref}
-          class="inline-flex items-center gap-2 rounded-full border border-border-subtle bg-white/95 px-5 py-3 text-[13.5px] font-bold text-navy-ink shadow-2xs backdrop-blur-xs transition-colors hover:border-blue-brand hover:text-blue-brand"
+          class="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-5 py-3 text-[13.5px] font-bold text-white backdrop-blur-md transition-colors hover:border-white/50 hover:bg-white/20"
         >
-          <svg class="size-3.5 shrink-0 text-blue-brand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <svg class="size-3.5 shrink-0 text-[#7DD3FC]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.86 19.86 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.86 19.86 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.35 1.9.68 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.33 1.85.56 2.81.68A2 2 0 0 1 22 16.92z" />
           </svg>
           <span>{siteConfig.business.phoneDisplay}</span>
@@ -88,17 +87,17 @@ import { siteConfig } from '../data/siteConfig';
       </div>
 
       <!-- Trust Micro Signals -->
-      <div class="flex flex-wrap items-center gap-x-5 gap-y-2 pt-1 text-[12px] font-medium text-ink-muted">
+      <div class="flex flex-wrap items-center gap-x-5 gap-y-2 pt-1 text-[12px] font-medium text-blue-soft/90">
         <span class="inline-flex items-center gap-1.5">
-          <span class="font-bold text-blue-brand" aria-hidden="true">✓</span>
+          <span class="font-bold text-[#7DD3FC]" aria-hidden="true">✓</span>
           Upfront quotes
         </span>
         <span class="inline-flex items-center gap-1.5">
-          <span class="font-bold text-blue-brand" aria-hidden="true">✓</span>
+          <span class="font-bold text-[#7DD3FC]" aria-hidden="true">✓</span>
           Licensed technicians
         </span>
         <span class="inline-flex items-center gap-1.5">
-          <span class="font-bold text-blue-brand" aria-hidden="true">✓</span>
+          <span class="font-bold text-[#7DD3FC]" aria-hidden="true">✓</span>
           Homes &amp; businesses
         </span>
       </div>
@@ -116,7 +115,7 @@ import { siteConfig } from '../data/siteConfig';
         loading="eager"
         fetchpriority="high"
         decoding="sync"
-        class="relative z-10 block h-auto w-full max-w-[520px] object-contain object-bottom drop-shadow-[0_14px_24px_rgba(16,36,58,0.14)] lg:max-w-[650px] xl:max-w-[730px]"
+        class="relative z-10 block h-auto w-full max-w-[520px] object-contain object-bottom drop-shadow-[0_18px_32px_rgba(0,0,0,0.45)] lg:max-w-[650px] xl:max-w-[730px]"
       />
     </div>
   </div>
