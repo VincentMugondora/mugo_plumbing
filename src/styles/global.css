@@ -20,6 +20,7 @@
 @layer base {
   html {
     scroll-behavior: smooth;
+    scroll-padding-top: 88px;
     font-family: var(--font-sans);
     color: var(--color-navy);
     background-color: #ffffff;

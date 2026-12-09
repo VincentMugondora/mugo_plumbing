@@ -76,13 +76,11 @@ export const siteConfig = {
   },
 
   navLinks: [
-    { label: 'Home', href: '#top' },
-    { label: 'Services', href: '#services' },
-    { label: 'About', href: '#about' },
-    { label: 'Service Areas', href: '#areas' },
-    { label: 'Plans', href: '#plans' },
-    { label: 'FAQ', href: '#faq' },
-    { label: 'Contact', href: '#contact' },
+    { label: 'Services', href: '#services', sectionId: 'services' },
+    { label: 'Areas', href: '#areas', sectionId: 'areas' },
+    { label: 'Plans', href: '#plans', sectionId: 'plans' },
+    { label: 'FAQ', href: '#faq', sectionId: 'faq' },
+    { label: 'Contact', href: '#contact', sectionId: 'contact' },
   ],
 
   heroStats: [
