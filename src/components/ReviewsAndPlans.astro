@@ -71,7 +71,7 @@ import { siteConfig } from '../data/siteConfig';
             <p
               class:list={[
                 'text-[11px] font-bold leading-[16px] tracking-[1.3px]',
-                plan.highlighted ? 'text-gold-accent' : 'text-blue-brand',
+                plan.highlighted ? 'text-blue-soft' : 'text-blue-brand',
               ]}
             >
               {plan.code}
@@ -123,8 +123,8 @@ import { siteConfig } from '../data/siteConfig';
               class:list={[
                 'mt-2 inline-flex items-center rounded-[7px] px-[16px] py-[10px] text-[13px] font-bold leading-[19px] transition-colors',
                 plan.highlighted
-                  ? 'bg-gold-accent text-navy-ink hover:bg-gold-hover'
-                  : 'border border-border-subtle bg-white text-navy-ink hover:border-blue-brand hover:text-blue-brand',
+                  ? 'bg-blue-soft text-navy-ink hover:bg-cyan-water hover:text-white'
+                  : 'border border-border-subtle bg-white text-navy-ink hover:border-cyan-water hover:text-blue-brand',
               ]}
             >
               {plan.ctaLabel} &nbsp;↗
