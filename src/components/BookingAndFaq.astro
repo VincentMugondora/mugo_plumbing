@@ -1,348 +1,487 @@
 ---
-import { siteConfig } from '../data/siteConfig';
+import { siteConfig, buildWhatsAppUrl } from '../data/siteConfig';
 
 const formEndpoint = import.meta.env.PUBLIC_FORM_ENDPOINT || '';
 const web3FormsKey = import.meta.env.PUBLIC_WEB3FORMS_ACCESS_KEY || '';
+const bookingServices = [
+  'Burst Pipe or Urgent Leak',
+  'Solar or Electric Geyser',
+  'Borehole Pump & JoJo Tank',
+  'Blocked Drain or General Plumbing',
+] as const;
+
+const defaultWaHref = buildWhatsAppUrl(
+  'Hello Mugo Plumbing Solutions, I need to book a plumber in Harare. Please assist with dispatch or a quote.'
+);
 ---
 
-<section id="book" aria-labelledby="booking-heading" class="bg-navy-band text-white">
-  <div class="mx-auto grid max-w-[1440px] grid-cols-1 items-start gap-12 px-5 py-14 sm:px-8 lg:grid-cols-2 lg:gap-[56px] lg:px-20 lg:py-[70px]">
-    <!-- 06 / Book a Service Form -->
-    <div class="flex flex-col items-start gap-[16px]">
-      <p class="text-[11px] font-bold leading-[16px] tracking-[1.3px] text-blue-soft">
-        06 / BOOK A SERVICE
-      </p>
-      <h2
-        id="booking-heading"
-        class="font-heading text-[28px] font-extrabold leading-[1.12] tracking-[-0.035em] text-white sm:text-[34px] lg:text-[38px] lg:leading-[44px] lg:tracking-[-1.4px]"
-      >
-        Get a plumber now.
-      </h2>
-      <p class="text-[14.5px] font-normal leading-[22px] text-blue-soft sm:text-[15px]">
-        Tell us what’s happening and we’ll help arrange the right service. For urgent issues, call{' '}
-        <a href={siteConfig.business.phoneHref} class="font-semibold text-white hover:underline">
-          {siteConfig.business.phoneDisplay}
-        </a>.
-      </p>
-
-      <form
-        id="mugo-quote-form"
-        data-endpoint={formEndpoint}
-        data-web3forms-key={web3FormsKey}
-        data-whatsapp-digits={siteConfig.business.whatsappDigits}
-        class="flex w-full flex-col gap-[14px] rounded-[10px] bg-white p-[22px] text-navy-ink"
-        novalidate
-      >
-        <input type="checkbox" name="botcheck" class="hidden" tabindex="-1" autocomplete="off" />
-
-        <div class="grid grid-cols-1 gap-[12px] sm:grid-cols-2">
-          <div class="flex flex-col gap-[5px]">
-            <label for="quote-name" class="text-[13px] font-semibold leading-[19px] text-navy-ink">
-              Full name *
-            </label>
-            <input
-              id="quote-name"
-              name="name"
-              type="text"
-              required
-              autocomplete="name"
-              placeholder="Your name"
-              class="min-h-[44px] w-full rounded-[6px] border border-border-subtle bg-input-bg px-[14px] py-[11px] text-[14px] leading-[20px] text-navy-ink placeholder:text-ink-muted focus:border-blue-brand focus:bg-white focus:outline-none"
-            />
-          </div>
-
-          <div class="flex flex-col gap-[5px]">
-            <label for="quote-phone" class="text-[13px] font-semibold leading-[19px] text-navy-ink">
-              Phone number *
-            </label>
-            <input
-              id="quote-phone"
-              name="phone"
-              type="tel"
-              required
-              autocomplete="tel"
-              placeholder="Your phone"
-              class="min-h-[44px] w-full rounded-[6px] border border-border-subtle bg-input-bg px-[14px] py-[11px] text-[14px] leading-[20px] text-navy-ink placeholder:text-ink-muted focus:border-blue-brand focus:bg-white focus:outline-none"
-            />
-          </div>
-        </div>
-
-        <div class="grid grid-cols-1 gap-[12px] sm:grid-cols-2">
-          <div class="flex flex-col gap-[5px]">
-            <label for="quote-email" class="text-[13px] font-semibold leading-[19px] text-navy-ink">
-              Email *
-            </label>
-            <input
-              id="quote-email"
-              name="email"
-              type="email"
-              required
-              autocomplete="email"
-              placeholder="Your email"
-              class="min-h-[44px] w-full rounded-[6px] border border-border-subtle bg-input-bg px-[14px] py-[11px] text-[14px] leading-[20px] text-navy-ink placeholder:text-ink-muted focus:border-blue-brand focus:bg-white focus:outline-none"
-            />
-          </div>
-
-          <div class="flex flex-col gap-[5px]">
-            <label for="quote-service" class="text-[13px] font-semibold leading-[19px] text-navy-ink">
-              Subject
-            </label>
-            <input
-              id="quote-service"
-              name="service"
-              type="text"
-              placeholder="e.g. Leaking tap"
-              class="min-h-[44px] w-full rounded-[6px] border border-border-subtle bg-input-bg px-[14px] py-[11px] text-[14px] leading-[20px] text-navy-ink placeholder:text-ink-muted focus:border-blue-brand focus:bg-white focus:outline-none"
-            />
-          </div>
-        </div>
-
-        <div class="flex flex-col gap-[5px]">
-          <label for="quote-message" class="text-[13px] font-semibold leading-[19px] text-navy-ink">
-            Message
-          </label>
-          <textarea
-            id="quote-message"
-            name="message"
-            rows="3"
-            placeholder="Tell us what needs fixing"
-            class="min-h-[92px] w-full rounded-[6px] border border-border-subtle bg-input-bg px-[14px] py-[11px] text-[14px] leading-[20px] text-navy-ink placeholder:text-ink-muted focus:border-blue-brand focus:bg-white focus:outline-none"
-          ></textarea>
-        </div>
-
-        <div
-          id="quote-form-status"
-          role="status"
-          aria-live="polite"
-          class="hidden rounded-[6px] px-3.5 py-2.5 text-sm font-medium"
-        ></div>
-
-        <div class="flex flex-wrap items-center gap-2.5">
-          <button
-            id="quote-submit-btn"
-            type="submit"
-            class="inline-flex items-center rounded-[7px] bg-blue-brand px-[16px] py-[10px] text-[13.5px] font-bold leading-[19px] text-white transition-colors hover:bg-blue-brand-hover disabled:opacity-70"
+<section id="book" aria-labelledby="booking-heading" class="bg-white">
+  <div class="mx-auto max-w-[1280px] px-5 py-14 sm:px-8 lg:px-16 lg:py-[80px]">
+    <!-- Clean Architectural 50/50 Split Container -->
+    <div class="grid grid-cols-1 overflow-hidden rounded-[20px] border border-[#DCEAF4] shadow-sm lg:grid-cols-12">
+      <!-- Left 6 Cols: Pure White Interactive 2-Step Booking Wizard -->
+      <div class="flex flex-col justify-between gap-8 bg-white p-7 sm:p-11 lg:col-span-6 lg:p-14">
+        <div>
+          <h2
+            id="booking-heading"
+            class="font-heading text-[28px] font-extrabold leading-[1.12] tracking-[-0.03em] text-[#0F2854] sm:text-[34px]"
           >
-            Request an appointment &nbsp;↗
-          </button>
+            Book a Mugo Plumber
+          </h2>
+          <p class="mt-2.5 max-w-md text-[14.5px] font-normal leading-[1.6] text-ink-muted">
+            Select the service you need and we’ll confirm your written quote upfront before any work starts.
+          </p>
 
-          <button
-            id="quote-whatsapp-btn"
-            type="button"
-            class="inline-flex items-center gap-2 rounded-[7px] bg-whatsapp px-[16px] py-[10px] text-[13.5px] font-bold leading-[19px] text-navy-ink transition-colors hover:bg-whatsapp-hover"
-          >
-            <svg class="size-4 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <path d="M12.03 2C6.51 2 2.02 6.48 2.02 12c0 1.97.57 3.81 1.56 5.36L2 22l4.78-1.53A9.94 9.94 0 0 0 12.03 22C17.55 22 22 17.52 22 12S17.55 2 12.03 2zm5.79 14.22c-.24.68-1.42 1.3-1.95 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.26-4.79-4.18-4.94-4.38-.14-.19-1.18-1.57-1.18-2.99s.75-2.12 1.01-2.41c.27-.29.58-.36.77-.36h.56c.18 0 .42-.07.66.5.24.58.82 2.01.9 2.15.07.15.12.32.02.51-.1.19-.14.32-.29.49-.15.17-.31.38-.44.51-.14.15-.3.31-.13.6.17.29.76 1.25 1.63 2.03 1.12 1 2.06 1.31 2.35 1.46.29.15.46.12.63-.07.17-.2.73-.85.92-1.14.19-.29.39-.24.65-.15.27.1 1.69.8 1.98.94.29.15.48.22.55.34.08.12.08.7-.16 1.38z" />
-            </svg>
-            <span>Send via WhatsApp</span>
-          </button>
-        </div>
-      </form>
-    </div>
+          <!-- Step 1: Service Radio Rows -->
+          <div id="mugo-book-step-1" class="mt-8 space-y-3">
+            <p class="text-[13px] font-semibold text-[#0F2854]">What do you need fixed?</p>
 
-    <!-- 07 / Frequently Asked Questions -->
-    <div id="faq" class="flex flex-col items-start gap-[14px] pt-[2px]">
-      <p class="text-[11px] font-bold leading-[16px] tracking-[1.3px] text-blue-soft">
-        07 / BEFORE YOU BOOK
-      </p>
-      <h2 class="font-heading text-[26px] font-extrabold leading-[1.12] tracking-[-0.035em] text-white sm:text-[30px] lg:text-[34px] lg:leading-[40px] lg:tracking-[-1.2px]">
-        Common questions
-      </h2>
-
-      <div class="flex w-full flex-col gap-[13px]" data-faq-accordion>
-        {siteConfig.faqs.map((faq, index) => {
-          const isOpen = index === 0;
-          const panelId = `faq-panel-${faq.id}`;
-          const triggerId = `faq-trigger-${faq.id}`;
-          return (
-            <div
-              data-faq-item
-              data-open={String(isOpen)}
-              class:list={[
-                'w-full rounded-[7px] px-[16px] py-[14px] transition-colors',
-                isOpen ? 'bg-blue-tint text-navy-ink' : 'bg-navy-faq text-white',
-              ]}
-            >
-              <h3>
-                <button
-                  id={triggerId}
-                  type="button"
-                  data-faq-trigger
-                  aria-expanded={String(isOpen)}
-                  aria-controls={panelId}
-                  class="flex w-full items-center justify-between gap-4 text-left font-sans text-[14.5px] font-bold leading-[21px]"
-                >
-                  <span>{faq.question}</span>
-                  <span
-                    data-faq-symbol
-                    aria-hidden="true"
+            <div class="space-y-2.5" role="radiogroup" aria-label="Select plumbing service">
+              {bookingServices.map((label, idx) => {
+                const isFirst = idx === 0;
+                return (
+                  <button
+                    type="button"
+                    data-book-option={label}
+                    role="radio"
+                    aria-checked={String(isFirst)}
                     class:list={[
-                      'shrink-0 text-[17px] font-semibold leading-[24px]',
-                      isOpen ? 'text-blue-brand' : 'text-blue-soft',
+                      'flex w-full cursor-pointer items-center justify-between rounded-[10px] border px-4 py-3.5 text-left text-[14px] transition-colors',
+                      isFirst
+                        ? 'border-[#1C4D8D] bg-[#F2F9FD] font-semibold text-[#0F2854]'
+                        : 'border-[#E2ECF4] bg-white font-medium text-[#0F2854] hover:border-[#4988C4]',
                     ]}
                   >
-                    {isOpen ? '−' : '+'}
-                  </span>
-                </button>
-              </h3>
-              <div
-                id={panelId}
-                role="region"
-                aria-labelledby={triggerId}
-                data-faq-panel
-                class:list={['mt-[8px] text-[13.5px] font-normal leading-[20px] text-ink-muted', !isOpen && 'hidden']}
-              >
-                <p>{faq.answer}</p>
-              </div>
+                    <span>{label}</span>
+                    <span
+                      data-book-radio
+                      aria-hidden="true"
+                      class:list={[
+                        'flex size-4 shrink-0 items-center justify-center rounded-full',
+                        isFirst ? 'border-2 border-[#1C4D8D]' : 'border border-[#B9D0E3]',
+                      ]}
+                    >
+                      {isFirst && <span class="size-2 rounded-full bg-[#1C4D8D]"></span>}
+                    </span>
+                  </button>
+                );
+              })}
             </div>
-          );
-        })}
+
+            <div class="flex flex-col items-stretch gap-3 pt-3 sm:flex-row sm:items-center">
+              <button
+                id="mugo-book-continue"
+                type="button"
+                class="flex-1 cursor-pointer rounded-full bg-[#0F2854] px-6 py-3 text-[13.5px] font-semibold text-white transition-colors hover:bg-[#1C4D8D]"
+              >
+                Continue
+              </button>
+              <a
+                id="mugo-book-step1-wa"
+                href={defaultWaHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center justify-center rounded-full bg-[#25D366] px-6 py-3 text-[13.5px] font-semibold text-white transition-opacity hover:opacity-95"
+              >
+                WhatsApp Now
+              </a>
+            </div>
+          </div>
+
+          <!-- Step 2: Harare Contact & Suburb Form -->
+          <div id="mugo-book-step-2" class="mt-8 hidden space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#EBF3F9] pb-2.5">
+              <span
+                id="mugo-chosen-service-chip"
+                class="inline-flex items-center rounded-full border border-[#D4EAF7] bg-[#F2F9FD] px-3.5 py-1 text-[12px] font-semibold text-[#1C4D8D]"
+              >
+                {bookingServices[0]}
+              </span>
+              <button
+                id="mugo-book-back"
+                type="button"
+                class="cursor-pointer text-[12.5px] font-semibold text-ink-muted transition-colors hover:text-[#0F2854]"
+              >
+                ← Change service
+              </button>
+            </div>
+
+            <form
+              id="mugo-quote-form"
+              data-endpoint={formEndpoint}
+              data-web3forms-key={web3FormsKey}
+              data-whatsapp-digits={siteConfig.business.whatsappDigits}
+              class="space-y-3"
+              novalidate
+            >
+              <input type="checkbox" name="botcheck" class="hidden" tabindex="-1" autocomplete="off" />
+              <input id="quote-service" name="service" type="hidden" value={bookingServices[0]} />
+
+              <div>
+                <label for="quote-name" class="sr-only">Full name</label>
+                <input
+                  id="quote-name"
+                  name="name"
+                  type="text"
+                  required
+                  autocomplete="name"
+                  placeholder="Full name *"
+                  class="min-h-[46px] w-full rounded-[10px] border border-[#DCE8F2] bg-[#FAFCFE] px-4 py-3 text-[14px] text-[#0F2854] placeholder:text-ink-muted focus:border-[#1C4D8D] focus:bg-white focus:outline-none"
+                />
+              </div>
+
+              <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                <div>
+                  <label for="quote-phone" class="sr-only">Phone or WhatsApp</label>
+                  <input
+                    id="quote-phone"
+                    name="phone"
+                    type="tel"
+                    required
+                    autocomplete="tel"
+                    placeholder="Phone or WhatsApp *"
+                    class="min-h-[46px] w-full rounded-[10px] border border-[#DCE8F2] bg-[#FAFCFE] px-4 py-3 text-[14px] text-[#0F2854] placeholder:text-ink-muted focus:border-[#1C4D8D] focus:bg-white focus:outline-none"
+                  />
+                </div>
+                <div>
+                  <label for="quote-suburb" class="sr-only">Harare Suburb</label>
+                  <input
+                    id="quote-suburb"
+                    name="suburb"
+                    type="text"
+                    required
+                    placeholder="Harare Suburb *"
+                    class="min-h-[46px] w-full rounded-[10px] border border-[#DCE8F2] bg-[#FAFCFE] px-4 py-3 text-[14px] text-[#0F2854] placeholder:text-ink-muted focus:border-[#1C4D8D] focus:bg-white focus:outline-none"
+                  />
+                </div>
+              </div>
+
+              <div>
+                <label for="quote-message" class="sr-only">Briefly describe what needs fixing</label>
+                <textarea
+                  id="quote-message"
+                  name="message"
+                  rows="2"
+                  placeholder="Briefly describe what needs fixing (optional)"
+                  class="min-h-[82px] w-full rounded-[10px] border border-[#DCE8F2] bg-[#FAFCFE] px-4 py-3 text-[14px] text-[#0F2854] placeholder:text-ink-muted focus:border-[#1C4D8D] focus:bg-white focus:outline-none"
+                ></textarea>
+              </div>
+
+              <div
+                id="quote-form-status"
+                role="status"
+                aria-live="polite"
+                class="hidden rounded-[10px] px-4 py-3 text-[13px] font-medium"
+              ></div>
+
+              <div class="flex flex-col gap-3 pt-1 sm:flex-row">
+                <button
+                  id="quote-submit-btn"
+                  type="submit"
+                  class="flex-1 cursor-pointer rounded-full bg-[#0F2854] px-6 py-3 text-[13.5px] font-semibold text-white transition-colors hover:bg-[#1C4D8D] disabled:opacity-70"
+                >
+                  Request Appointment
+                </button>
+                <button
+                  id="quote-whatsapp-btn"
+                  type="button"
+                  class="cursor-pointer rounded-full bg-[#25D366] px-6 py-3 text-[13.5px] font-semibold text-white transition-opacity hover:opacity-95"
+                >
+                  Send via WhatsApp
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <!-- Quiet Emergency Direct Line -->
+        <div class="flex flex-wrap items-center justify-between gap-2 border-t border-[#EDF4F9] pt-5 text-[12.5px] text-ink-muted">
+          <span>Urgent leak or burst pipe?</span>
+          <a
+            href={siteConfig.business.phoneHref}
+            class="font-bold text-[#0F2854] transition-colors hover:text-[#1C4D8D]"
+          >
+            {siteConfig.business.phoneDisplay}
+          </a>
+        </div>
+      </div>
+
+      <!-- Right 6 Cols: Solid Deep Navy (#0F2854) FAQ Panel -->
+      <div id="faq" class="flex flex-col justify-between gap-8 bg-[#0F2854] p-7 text-white sm:p-11 lg:col-span-6 lg:p-14">
+        <div>
+          <h3 class="font-heading text-[26px] font-extrabold leading-[1.14] tracking-[-0.03em] text-white sm:text-[30px]">
+            Common Questions
+          </h3>
+          <p class="mt-2 text-[14px] leading-[1.6] text-[#BDE8F5]/80">
+            Straight answers from our Bank St plumbing crew before you book.
+          </p>
+
+          <!-- 4 Clean Hairline-Separated AEO FAQs -->
+          <div class="mt-7 divide-y divide-white/15 border-b border-t border-white/15" data-faq-accordion>
+            {siteConfig.faqs.map((faq, index) => {
+              const isOpen = index === 0;
+              const panelId = `faq-panel-${faq.id}`;
+              const triggerId = `faq-trigger-${faq.id}`;
+              return (
+                <div data-faq-item data-open={String(isOpen)} class="py-4">
+                  <h4>
+                    <button
+                      id={triggerId}
+                      type="button"
+                      data-faq-trigger
+                      aria-expanded={String(isOpen)}
+                      aria-controls={panelId}
+                      class="flex w-full cursor-pointer items-center justify-between gap-4 text-left font-sans text-[14.5px] font-semibold leading-[1.45] text-white"
+                    >
+                      <span>{faq.question}</span>
+                      <span
+                        data-faq-symbol
+                        aria-hidden="true"
+                        class:list={[
+                          'shrink-0 text-lg font-medium',
+                          isOpen ? 'text-[#BDE8F5]' : 'text-[#4988C4]',
+                        ]}
+                      >
+                        {isOpen ? '−' : '+'}
+                      </span>
+                    </button>
+                  </h4>
+                  <div
+                    id={panelId}
+                    role="region"
+                    aria-labelledby={triggerId}
+                    data-faq-panel
+                    class:list={['mt-2.5 text-[13.5px] font-normal leading-[1.65] text-[#BDE8F5]/85', !isOpen && 'hidden']}
+                  >
+                    <p>{faq.answer}</p>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+
+        <!-- Quiet Assurance Line -->
+        <div class="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 text-[12.5px] text-[#BDE8F5]/80">
+          <span>24/7 Emergency Dispatch</span>
+          <span>Bank St, Harare CBD</span>
+          <span class="font-semibold text-white">Written Quotes Upfront</span>
+        </div>
       </div>
     </div>
   </div>
 </section>
 
-<script>
-  const serviceInput = document.getElementById('quote-service') as HTMLInputElement | null;
+<script is:inline>
+  (function initMugoBookingAndFaq() {
+    const step1 = document.getElementById('mugo-book-step-1');
+    const step2 = document.getElementById('mugo-book-step-2');
+    const continueBtn = document.getElementById('mugo-book-continue');
+    const backBtn = document.getElementById('mugo-book-back');
+    const chosenChip = document.getElementById('mugo-chosen-service-chip');
+    const serviceInput = document.getElementById('quote-service');
+    const step1Wa = document.getElementById('mugo-book-step1-wa');
+    const optionBtns = document.querySelectorAll('[data-book-option]');
+    const form = document.getElementById('mugo-quote-form');
+    const statusEl = document.getElementById('quote-form-status');
+    const submitBtn = document.getElementById('quote-submit-btn');
+    const waBtn = document.getElementById('quote-whatsapp-btn');
 
-  document.querySelectorAll<HTMLElement>('[data-prefill-service]').forEach((el) => {
-    el.addEventListener('click', () => {
-      if (serviceInput && el.dataset.prefillService) {
-        serviceInput.value = el.dataset.prefillService;
-      }
-    });
-  });
+    let selectedService = serviceInput ? serviceInput.value : 'Burst Pipe or Urgent Leak';
+    const waDigits = (form && form.dataset.whatsappDigits) || '263776477958';
 
-  const faqItems = document.querySelectorAll<HTMLElement>('[data-faq-item]');
+    const updateStep1WaHref = () => {
+      if (!step1Wa) return;
+      const msg =
+        'Hello Mugo Plumbing Solutions, I need help with: ' +
+        selectedService +
+        ' in Harare. Please assist with dispatch or a quote.';
+      step1Wa.href = 'https://wa.me/' + waDigits + '?text=' + encodeURIComponent(msg);
+    };
 
-  faqItems.forEach((item) => {
-    const trigger = item.querySelector<HTMLButtonElement>('[data-faq-trigger]');
-    const panel = item.querySelector<HTMLElement>('[data-faq-panel]');
-    const symbol = item.querySelector<HTMLElement>('[data-faq-symbol]');
-    if (!trigger || !panel || !symbol) return;
+    const setSelectedOption = (label) => {
+      selectedService = label;
+      if (serviceInput) serviceInput.value = label;
+      if (chosenChip) chosenChip.textContent = label;
+      updateStep1WaHref();
 
-    trigger.addEventListener('click', () => {
-      const currentlyOpen = trigger.getAttribute('aria-expanded') === 'true';
+      optionBtns.forEach((btn) => {
+        const active = btn.getAttribute('data-book-option') === label;
+        btn.setAttribute('aria-checked', String(active));
+        btn.className = active
+          ? 'flex w-full cursor-pointer items-center justify-between rounded-[10px] border border-[#1C4D8D] bg-[#F2F9FD] px-4 py-3.5 text-left text-[14px] font-semibold text-[#0F2854] transition-colors'
+          : 'flex w-full cursor-pointer items-center justify-between rounded-[10px] border border-[#E2ECF4] bg-white px-4 py-3.5 text-left text-[14px] font-medium text-[#0F2854] hover:border-[#4988C4] transition-colors';
 
-      faqItems.forEach((other) => {
-        const otherTrigger = other.querySelector<HTMLButtonElement>('[data-faq-trigger]');
-        const otherPanel = other.querySelector<HTMLElement>('[data-faq-panel]');
-        const otherSymbol = other.querySelector<HTMLElement>('[data-faq-symbol]');
-        if (!otherTrigger || !otherPanel || !otherSymbol) return;
+        const dot = btn.querySelector('[data-book-radio]');
+        if (dot) {
+          dot.className = active
+            ? 'flex size-4 shrink-0 items-center justify-center rounded-full border-2 border-[#1C4D8D]'
+            : 'flex size-4 shrink-0 items-center justify-center rounded-full border border-[#B9D0E3]';
+          dot.innerHTML = active ? '<span class="size-2 rounded-full bg-[#1C4D8D]"></span>' : '';
+        }
+      });
+    };
 
-        const shouldOpen = other === item ? !currentlyOpen : false;
-        other.dataset.open = String(shouldOpen);
-        otherTrigger.setAttribute('aria-expanded', String(shouldOpen));
-        otherPanel.classList.toggle('hidden', !shouldOpen);
-        otherSymbol.textContent = shouldOpen ? '−' : '+';
+    const showStep = (stepNumber) => {
+      if (step1) step1.classList.toggle('hidden', stepNumber !== 1);
+      if (step2) step2.classList.toggle('hidden', stepNumber !== 2);
+      if (statusEl) statusEl.classList.add('hidden');
+      if (chosenChip) chosenChip.textContent = selectedService;
+      if (serviceInput) serviceInput.value = selectedService;
+    };
 
-        other.classList.toggle('bg-blue-tint', shouldOpen);
-        other.classList.toggle('text-navy-ink', shouldOpen);
-        other.classList.toggle('bg-navy-faq', !shouldOpen);
-        other.classList.toggle('text-white', !shouldOpen);
-
-        otherSymbol.classList.toggle('text-blue-brand', shouldOpen);
-        otherSymbol.classList.toggle('text-blue-soft', !shouldOpen);
+    optionBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const label = btn.getAttribute('data-book-option');
+        if (label) setSelectedOption(label);
       });
     });
-  });
 
-  const form = document.getElementById('mugo-quote-form') as HTMLFormElement | null;
-  const statusEl = document.getElementById('quote-form-status');
-  const submitBtn = document.getElementById('quote-submit-btn') as HTMLButtonElement | null;
-  const waBtn = document.getElementById('quote-whatsapp-btn') as HTMLButtonElement | null;
-
-  function buildFormWaUrl(formEl: HTMLFormElement): string {
-    const digits = formEl.dataset.whatsappDigits || '263776477958';
-    const data = new FormData(formEl);
-    const name = String(data.get('name') || '').trim();
-    const phone = String(data.get('phone') || '').trim();
-    const email = String(data.get('email') || '').trim();
-    const service = String(data.get('service') || '').trim();
-    const message = String(data.get('message') || '').trim();
-
-    const waLines = [
-      'Hello Mugo Plumbing Solutions, I would like to book an appointment:',
-      name ? `Name: ${name}` : null,
-      phone ? `Phone: ${phone}` : null,
-      email ? `Email: ${email}` : null,
-      service ? `Subject: ${service}` : null,
-      message ? `Message: ${message}` : null,
-    ].filter(Boolean);
-
-    return `https://wa.me/${digits}?text=${encodeURIComponent(waLines.join('\n'))}`;
-  }
-
-  if (form && waBtn) {
-    waBtn.addEventListener('click', () => {
-      window.open(buildFormWaUrl(form), '_blank', 'noopener,noreferrer');
-    });
-  }
-
-  function showStatus(message: string, kind: 'success' | 'error' | 'info') {
-    if (!statusEl) return;
-    statusEl.textContent = message;
-    statusEl.className = 'rounded-[6px] px-3.5 py-2.5 text-sm font-medium';
-    if (kind === 'success') {
-      statusEl.classList.add('bg-[#E6F7EE]', 'text-[#115E3C]');
-    } else if (kind === 'error') {
-      statusEl.classList.add('bg-[#FEF2F2]', 'text-[#991B1B]');
-    } else {
-      statusEl.classList.add('bg-blue-tint', 'text-navy-ink');
+    if (continueBtn) {
+      continueBtn.addEventListener('click', () => {
+        showStep(2);
+        const nameInput = document.getElementById('quote-name');
+        if (nameInput) nameInput.focus();
+      });
     }
-  }
 
-  if (form) {
-    form.addEventListener('submit', async (event) => {
-      event.preventDefault();
+    if (backBtn) {
+      backBtn.addEventListener('click', () => showStep(1));
+    }
+
+    // Wire external Service & Commercial SLA buttons to prefill and open Step 2 immediately
+    document.querySelectorAll('[data-prefill-service]').forEach((el) => {
+      el.addEventListener('click', () => {
+        const svc = el.getAttribute('data-prefill-service');
+        if (svc) {
+          setSelectedOption(svc);
+          showStep(2);
+        }
+      });
+    });
+
+    const buildFormWaUrl = () => {
+      if (!form) return 'https://wa.me/' + waDigits;
       const data = new FormData(form);
       const name = String(data.get('name') || '').trim();
       const phone = String(data.get('phone') || '').trim();
-      const email = String(data.get('email') || '').trim();
-      const service = String(data.get('service') || '').trim();
+      const suburb = String(data.get('suburb') || '').trim();
+      const service = String(data.get('service') || selectedService).trim();
       const message = String(data.get('message') || '').trim();
 
-      if (!name || !phone || !email) {
-        showStatus('Please fill in your name, phone number, and email address.', 'error');
-        return;
+      const lines = [
+        'Hello Mugo Plumbing Solutions, I would like to book a plumber:',
+        service ? 'Service: ' + service : null,
+        name ? 'Name: ' + name : null,
+        phone ? 'Phone: ' + phone : null,
+        suburb ? 'Suburb: ' + suburb : null,
+        message ? 'Details: ' + message : null,
+      ].filter(Boolean);
+
+      return 'https://wa.me/' + waDigits + '?text=' + encodeURIComponent(lines.join('\n'));
+    };
+
+    if (waBtn) {
+      waBtn.addEventListener('click', () => {
+        window.open(buildFormWaUrl(), '_blank', 'noopener,noreferrer');
+      });
+    }
+
+    const showStatus = (message, kind) => {
+      if (!statusEl) return;
+      statusEl.textContent = message;
+      statusEl.className = 'rounded-[10px] px-4 py-3 text-[13px] font-medium';
+      if (kind === 'success') {
+        statusEl.classList.add('bg-[#E6F7EE]', 'text-[#115E3C]');
+      } else if (kind === 'error') {
+        statusEl.classList.add('bg-[#FEF2F2]', 'text-[#991B1B]');
+      } else {
+        statusEl.classList.add('bg-[#F2F9FD]', 'text-[#0F2854]');
       }
+    };
 
-      const endpoint = (form.dataset.endpoint || '').trim();
-      const web3FormsKey = (form.dataset.web3formsKey || '').trim();
+    if (form) {
+      form.addEventListener('submit', async (event) => {
+        event.preventDefault();
+        const data = new FormData(form);
+        const name = String(data.get('name') || '').trim();
+        const phone = String(data.get('phone') || '').trim();
+        const suburb = String(data.get('suburb') || '').trim();
+        const service = String(data.get('service') || selectedService).trim();
+        const message = String(data.get('message') || '').trim();
 
-      if (!endpoint || endpoint.includes('your-form-id')) {
-        showStatus('Opening WhatsApp with your appointment request...', 'info');
-        window.open(buildFormWaUrl(form), '_blank', 'noopener,noreferrer');
-        return;
-      }
-
-      if (submitBtn) submitBtn.disabled = true;
-      showStatus('Submitting your appointment request...', 'info');
-
-      try {
-        const payload: Record<string, string> = {
-          name,
-          phone,
-          email,
-          subject: service || 'Plumbing Appointment Request',
-          message,
-        };
-        if (web3FormsKey && !web3FormsKey.includes('your-web3forms')) {
-          payload.access_key = web3FormsKey;
+        if (!name || !phone || !suburb) {
+          showStatus('Please enter your name, phone number, and Harare suburb.', 'error');
+          return;
         }
-        const res = await fetch(endpoint, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-          body: JSON.stringify(payload),
+
+        const endpoint = (form.dataset.endpoint || '').trim();
+        const web3FormsKey = (form.dataset.web3formsKey || '').trim();
+
+        if (!endpoint || endpoint.includes('your-form-id')) {
+          showStatus('Opening WhatsApp with your booking details...', 'info');
+          window.open(buildFormWaUrl(), '_blank', 'noopener,noreferrer');
+          return;
+        }
+
+        if (submitBtn) submitBtn.disabled = true;
+        showStatus('Submitting your booking request...', 'info');
+
+        try {
+          const payload = {
+            name,
+            phone,
+            suburb,
+            subject: service || 'Plumbing Booking Request',
+            message,
+          };
+          if (web3FormsKey && !web3FormsKey.includes('your-web3forms')) {
+            payload.access_key = web3FormsKey;
+          }
+          const res = await fetch(endpoint, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+            body: JSON.stringify(payload),
+          });
+          if (!res.ok) throw new Error('Submission error');
+          form.reset();
+          showStatus('Booking request received! Our Bank St crew will reach out shortly.', 'success');
+        } catch {
+          showStatus('Unable to submit online right now. Please call +263 776 477 958.', 'error');
+        } finally {
+          if (submitBtn) submitBtn.disabled = false;
+        }
+      });
+    }
+
+    // FAQ Accordion
+    const faqItems = document.querySelectorAll('[data-faq-item]');
+    faqItems.forEach((item) => {
+      const trigger = item.querySelector('[data-faq-trigger]');
+      const panel = item.querySelector('[data-faq-panel]');
+      const symbol = item.querySelector('[data-faq-symbol]');
+      if (!trigger || !panel || !symbol) return;
+
+      trigger.addEventListener('click', () => {
+        const currentlyOpen = trigger.getAttribute('aria-expanded') === 'true';
+
+        faqItems.forEach((other) => {
+          const oTrigger = other.querySelector('[data-faq-trigger]');
+          const oPanel = other.querySelector('[data-faq-panel]');
+          const oSymbol = other.querySelector('[data-faq-symbol]');
+          if (!oTrigger || !oPanel || !oSymbol) return;
+
+          const shouldOpen = other === item ? !currentlyOpen : false;
+          other.setAttribute('data-open', String(shouldOpen));
+          oTrigger.setAttribute('aria-expanded', String(shouldOpen));
+          oPanel.classList.toggle('hidden', !shouldOpen);
+          oSymbol.textContent = shouldOpen ? '−' : '+';
+          oSymbol.classList.toggle('text-[#BDE8F5]', shouldOpen);
+          oSymbol.classList.toggle('text-[#4988C4]', !shouldOpen);
         });
-        if (!res.ok) throw new Error('Submission error');
-        form.reset();
-        showStatus('Appointment request received! Our team will contact you shortly.', 'success');
-      } catch {
-        showStatus('Unable to submit online right now. Please call +263 776 477 958.', 'error');
-      } finally {
-        if (submitBtn) submitBtn.disabled = false;
-      }
+      });
     });
-  }
+
+    updateStep1WaHref();
+  })();
 </script>

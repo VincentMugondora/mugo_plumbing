@@ -66,18 +66,18 @@ export const siteConfig = {
     whatsappDigits: '263776477958',
     email: 'dispatch@mugoplumbing.co.zw',
     address: {
-      streetAddress: '22 Murambaonde St',
+      streetAddress: 'Bank St',
       addressLocality: 'Harare',
       addressRegion: 'Harare',
       addressCountry: 'ZW',
-      full: '22 Murambaonde St, Harare, Zimbabwe',
+      full: 'Bank St, Harare, Zimbabwe',
     },
     geo: {
-      latitude: -17.8655,
-      longitude: 30.9412,
+      latitude: -17.8318,
+      longitude: 31.0456,
     },
     mapsUrl:
-      'https://www.google.com/maps/search/?api=1&query=22+Murambaonde+St,+Harare,+Zimbabwe',
+      'https://www.google.com/maps/search/?api=1&query=Bank+St,+Harare,+Zimbabwe',
     workingHours: {
       weekdays: 'Mon–Fri · 8:00 AM–6:00 PM',
       saturday: 'Saturday · 9:00 AM–5:00 PM',
