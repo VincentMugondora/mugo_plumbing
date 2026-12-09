@@ -1,184 +1,127 @@
 ---
 import { Image } from 'astro:assets';
 import harareMap from '../assets/harare-map.png';
-import { siteConfig, buildWhatsAppUrl } from '../data/siteConfig';
-
-const whatsappHref = buildWhatsAppUrl(
-  'Hello Mugo Plumbing Solutions, I would like to book a plumber in Harare.'
-);
-const currentYear = new Date().getFullYear();
+import { siteConfig } from '../data/siteConfig';
 ---
 
 <!-- 08 / Contact Section -->
-<section id="contact" aria-labelledby="contact-heading" class="bg-tint-ice/20">
-  <div class="mx-auto grid max-w-[1440px] grid-cols-1 items-center gap-10 px-5 py-14 sm:px-8 sm:py-16 lg:grid-cols-12 lg:gap-14 lg:px-20 lg:py-[64px]">
-    <!-- Left Contact Details -->
-    <div class="flex flex-col items-start gap-3.5 lg:col-span-6">
-      <p class="text-xs font-bold uppercase tracking-[0.12em] text-royal">
+<section id="contact" aria-labelledby="contact-heading" class="bg-warm-band">
+  <div class="mx-auto flex max-w-[1440px] flex-col items-center gap-10 px-5 py-14 sm:px-8 lg:flex-row lg:gap-[64px] lg:px-20 lg:py-[62px]">
+    <!-- Left Contact Info -->
+    <div class="flex w-full flex-1 flex-col items-start gap-[13px]">
+      <p class="text-[12px] font-bold leading-[17px] tracking-[1.44px] text-blue-brand">
         08 / CONTACT
       </p>
       <h2
         id="contact-heading"
-        class="font-heading text-[34px] font-extrabold leading-[1.1] tracking-[-0.04em] text-navy sm:text-[42px] lg:text-[46px]"
+        class="font-heading text-[34px] font-extrabold leading-[1.1] tracking-[-0.04em] text-navy-ink sm:text-[42px] lg:text-[46px] lg:leading-[50px] lg:tracking-[-1.84px]"
       >
         Talk to Mugo.
       </h2>
-      <p class="max-w-[520px] text-base leading-relaxed text-ink-muted sm:text-[17px]">
-        Call for 24/7 emergency plumbing dispatch and upfront quotes, or visit our dispatch base on
-        Bank St in Harare CBD.
+      <p class="text-[16px] font-normal leading-[25px] text-ink-muted sm:text-[17px]">
+        Call for bookings and emergency plumbing, or find us in Harare.
       </p>
 
-      <div class="my-1 h-px w-full bg-border-subtle" aria-hidden="true"></div>
+      <div class="h-px w-full bg-border-subtle" aria-hidden="true"></div>
 
       <a
         href={siteConfig.business.phoneHref}
-        class="font-heading text-[24px] font-extrabold text-navy transition-colors hover:text-royal"
+        class="font-sans text-[23px] font-bold leading-[33px] text-navy-ink transition-colors hover:text-blue-brand"
       >
         {siteConfig.business.phoneDisplay}
       </a>
 
-      <address class="not-italic text-base font-medium text-ink-muted">
+      <address class="not-italic text-[16px] font-medium leading-[23px] text-ink-muted">
         {siteConfig.business.address.full}
       </address>
 
-      <p class="text-sm font-semibold text-royal">
-        {siteConfig.business.workingHours.emergency}
-      </p>
-
-      <div class="mt-2 flex flex-wrap gap-3">
-        <a
-          href={siteConfig.business.mapsUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          class="inline-flex items-center gap-2 rounded-[7px] border border-border-subtle bg-white px-5 py-3 text-sm font-bold text-navy transition-colors hover:border-cyan-water hover:bg-tint-ice/15"
-        >
-          <span>Open in Maps</span>
-          <span aria-hidden="true">↗</span>
-        </a>
-
-        <a
-          href={whatsappHref}
-          target="_blank"
-          rel="noopener noreferrer"
-          class="inline-flex items-center gap-2 rounded-[7px] bg-whatsapp px-5 py-3 text-sm font-bold text-navy transition-colors hover:bg-whatsapp-hover"
-        >
-          <span>WhatsApp Dispatch</span>
-        </a>
-      </div>
-    </div>
-
-    <!-- Right Map Visual -->
-    <div class="lg:col-span-6">
       <a
         href={siteConfig.business.mapsUrl}
         target="_blank"
         rel="noopener noreferrer"
-        aria-label="Open Mugo Plumbing Solutions at Bank St, Harare, Zimbabwe in Google Maps"
-        class="group relative block overflow-hidden rounded-[12px] border border-border-subtle bg-white shadow-sm"
+        class="inline-flex items-center rounded-[7px] border border-border-subtle bg-white px-[18px] py-[12px] text-[14px] font-bold leading-[20px] text-navy-ink transition-colors hover:border-blue-brand hover:text-blue-brand"
+      >
+        Open in Maps &nbsp;↗
+      </a>
+    </div>
+
+    <!-- Right Map Image -->
+    <div class="w-full shrink-0 lg:w-[440px] xl:w-[495px]">
+      <a
+        href={siteConfig.business.mapsUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Open Mugo Plumbing Solutions Harare location in Google Maps"
+        class="block overflow-hidden rounded-[10px]"
       >
         <Image
           src={harareMap}
-          alt="Map showing Mugo Plumbing Solutions Harare dispatch service area"
+          alt="Map of Mugo’s Harare location"
           width={495}
           height={469}
-          widths={[400, 560, 800]}
-          sizes="(max-width: 1023px) 100vw, 560px"
+          widths={[400, 495, 760]}
+          sizes="(max-width: 1023px) 100vw, 495px"
           loading="lazy"
           decoding="async"
-          class="aspect-[495/380] h-auto w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
+          class="aspect-[495/469] h-auto w-full object-cover"
         />
-        <div class="absolute bottom-4 left-4 right-4 flex items-center justify-between gap-3 rounded-[8px] border border-border-subtle bg-white/95 px-4 py-3 shadow-md backdrop-blur sm:right-auto">
-          <div>
-            <p class="font-heading text-sm font-extrabold text-navy">
-              Mugo Plumbing Solutions
-            </p>
-            <p class="text-xs text-ink-muted">Bank St, Harare, Zimbabwe</p>
-          </div>
-          <span class="rounded-[6px] bg-royal px-3 py-1.5 text-xs font-bold text-white">
-            Directions ↗
-          </span>
-        </div>
       </a>
     </div>
   </div>
 </section>
 
 <!-- Main Dark Footer -->
-<footer class="bg-navy pb-24 text-white md:pb-10">
-  <div class="mx-auto max-w-[1440px] px-5 pt-12 sm:px-8 lg:px-20">
-    <div class="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4 lg:gap-10">
-      <!-- Column 1: Monochrome White Logo + Contact -->
-      <div class="flex flex-col gap-3">
-        <a href="#top" class="w-fit" aria-label="Mugo Plumbing Solutions">
-          <img
-            src="/logo-white.svg"
-            alt="Mugo Plumbing Solutions"
-            width="168"
-            height="50"
-            class="h-11 w-auto"
-            loading="lazy"
-            decoding="async"
-          />
-        </a>
-        <p class="text-sm leading-relaxed text-tint-ice/85">
-          24/7 residential and commercial plumbing across Harare, Zimbabwe.
+<footer class="bg-navy-ink pb-24 pt-[38px] text-white md:pb-[38px]">
+  <div class="mx-auto flex max-w-[1440px] flex-col gap-[22px] px-5 sm:px-8 lg:px-20">
+    <div class="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4 lg:gap-[40px]">
+      <!-- Column 1 -->
+      <div class="flex flex-col gap-[8px]">
+        <p class="font-sans text-[20px] font-bold leading-[29px] text-white">
+          Mugo Plumbing Solutions
         </p>
-        <p class="text-sm text-tint-ice/85">
-          {siteConfig.business.address.full}
+        <p class="text-[14px] font-normal leading-[20px] text-blue-soft">
+          Plumbing for homes and businesses.
         </p>
         <a
           href={siteConfig.business.phoneHref}
-          class="text-sm font-bold text-white transition-colors hover:text-tint-ice"
+          class="text-[14px] font-normal leading-[20px] text-blue-soft transition-colors hover:text-white"
         >
-          24/7 dispatch: {siteConfig.business.phoneDisplay}
+          24/7 emergency help: {siteConfig.business.phoneDisplay}
         </a>
       </div>
 
       <!-- Column 2: Explore -->
-      <div>
-        <h3 class="font-heading text-base font-extrabold text-white">Explore</h3>
-        <ul class="mt-3 flex flex-col gap-2 text-sm text-tint-ice/85">
-          <li><a href="#about" class="transition-colors hover:text-white">About Mugo</a></li>
-          <li><a href="#areas" class="transition-colors hover:text-white">Harare Service Areas</a></li>
-          <li><a href="#plans" class="transition-colors hover:text-white">Maintenance Plans</a></li>
-          <li><a href="#faq" class="transition-colors hover:text-white">Common Questions (FAQ)</a></li>
-          <li><a href="#book" class="transition-colors hover:text-white">Request a Quote</a></li>
-        </ul>
+      <div class="flex flex-col gap-[8px]">
+        <p class="font-sans text-[16px] font-bold leading-[23px] text-white">Explore</p>
+        <a href="#about" class="text-[14px] leading-[20px] text-blue-soft transition-colors hover:text-white">About Mugo</a>
+        <a href="#plumbers" class="text-[14px] leading-[20px] text-blue-soft transition-colors hover:text-white">Our plumbers</a>
+        <a href="#plans" class="text-[14px] leading-[20px] text-blue-soft transition-colors hover:text-white">Maintenance plans</a>
+        <a href="#faq" class="text-[14px] leading-[20px] text-blue-soft transition-colors hover:text-white">FAQ</a>
       </div>
 
-      <!-- Column 3: Core Services -->
-      <div>
-        <h3 class="font-heading text-base font-extrabold text-white">Services</h3>
-        <ul class="mt-3 flex flex-col gap-2 text-sm text-tint-ice/85">
-          {siteConfig.services.slice(0, 4).map((service) => (
-            <li>
-              <a href={`#${service.id}`} class="transition-colors hover:text-white">
-                {service.shortTitle}
-              </a>
-            </li>
-          ))}
-        </ul>
+      <!-- Column 3: Services -->
+      <div class="flex flex-col gap-[8px]">
+        <p class="font-sans text-[16px] font-bold leading-[23px] text-white">Services</p>
+        <a href="#emergency-plumbing" class="text-[14px] leading-[20px] text-blue-soft transition-colors hover:text-white">Emergency plumbing</a>
+        <a href="#drain-pipe-cleaning" class="text-[14px] leading-[20px] text-blue-soft transition-colors hover:text-white">Drain &amp; pipe cleaning</a>
+        <a href="#pipe-installation-repair" class="text-[14px] leading-[20px] text-blue-soft transition-colors hover:text-white">Pipe installation &amp; repair</a>
+        <a href="#bathroom-remodeling" class="text-[14px] leading-[20px] text-blue-soft transition-colors hover:text-white">Bathroom remodeling</a>
       </div>
 
-      <!-- Column 4: Hours -->
-      <div>
-        <h3 class="font-heading text-base font-extrabold text-white">Dispatch &amp; Hours</h3>
-        <ul class="mt-3 flex flex-col gap-2 text-sm text-tint-ice/85">
-          <li class="font-semibold text-white">{siteConfig.business.workingHours.emergency}</li>
-          <li>{siteConfig.business.workingHours.weekdays}</li>
-          <li>{siteConfig.business.workingHours.saturday}</li>
-          <li>{siteConfig.business.workingHours.sunday}</li>
-        </ul>
+      <!-- Column 4: Working hours -->
+      <div class="flex flex-col gap-[8px]">
+        <p class="font-sans text-[16px] font-bold leading-[23px] text-white">Working hours</p>
+        <p class="text-[14px] leading-[20px] text-blue-soft">{siteConfig.business.workingHours.weekdays}</p>
+        <p class="text-[14px] leading-[20px] text-blue-soft">{siteConfig.business.workingHours.saturday}</p>
+        <p class="text-[14px] leading-[20px] text-blue-soft">{siteConfig.business.workingHours.sunday}</p>
       </div>
     </div>
 
-    <div class="my-8 h-px w-full bg-cyan-water/30" aria-hidden="true"></div>
+    <div class="h-px w-full bg-navy-divider" aria-hidden="true"></div>
 
-    <div class="flex flex-col items-start justify-between gap-2 text-[13px] text-tint-ice/80 sm:flex-row sm:items-center">
-      <p class="font-semibold text-white">
-        © {currentYear} {siteConfig.business.name} · {siteConfig.business.domain}
-      </p>
-      <p>{siteConfig.business.address.full}</p>
+    <div class="flex flex-col items-start justify-between gap-2 text-[13px] leading-[19px] text-blue-soft sm:flex-row sm:items-center">
+      <p class="font-semibold">Mugo Plumbing Solutions</p>
+      <p>Harare, Zimbabwe</p>
     </div>
   </div>
 </footer>

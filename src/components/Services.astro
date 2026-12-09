@@ -19,74 +19,67 @@ const iconMap: Record<ServiceItem['iconKey'], ImageMetadata> = {
 ---
 
 <section id="services" aria-labelledby="services-heading" class="bg-white">
-  <div class="mx-auto max-w-[1440px] px-5 py-14 sm:px-8 sm:py-16 lg:px-20 lg:py-[78px]">
-    <!-- Section Header -->
-    <div class="flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
-      <div>
-        <p class="text-xs font-bold uppercase tracking-[0.12em] text-royal">
+  <div class="mx-auto flex max-w-[1440px] flex-col gap-[28px] px-5 py-14 sm:px-8 lg:px-20 lg:py-[78px]">
+    <!-- Services Heading -->
+    <div class="flex flex-col justify-between gap-4 lg:flex-row lg:items-center">
+      <div class="flex flex-col gap-[7px]">
+        <p class="text-[12px] font-bold leading-[17px] tracking-[1.44px] text-blue-brand">
           01 / WHAT WE FIX
         </p>
         <h2
           id="services-heading"
-          class="mt-2 font-heading text-[34px] font-extrabold leading-[1.1] tracking-[-0.04em] text-navy sm:text-[44px] lg:text-[50px]"
+          class="font-heading text-[36px] font-extrabold leading-[1.1] tracking-[-0.04em] text-navy-ink sm:text-[44px] lg:text-[50px] lg:leading-[55px] lg:tracking-[-2px]"
         >
           Plumbing that works.
         </h2>
       </div>
-      <p class="max-w-[440px] text-base leading-relaxed text-ink-muted sm:text-[17px]">
-        Direct, code-compliant plumbing solutions for Harare homeowners, landlords, and commercial
-        facilities—backed by SABS-approved fittings.
+      <p class="max-w-[430px] text-[16px] font-normal leading-[25px] text-ink-muted sm:text-[17px]">
+        Get the right help for a leaky pipe, a stubborn drain, or a full installation.
       </p>
     </div>
 
-    <!-- 6-Card Grid (Exact Figma 3x2 Hierarchy) -->
-    <div class="mt-8 grid grid-cols-1 gap-4 md:grid-cols-2 lg:mt-10 lg:grid-cols-3 lg:gap-5">
+    <!-- 3x2 Service Cards -->
+    <div class="grid grid-cols-1 gap-[16px] md:grid-cols-2 lg:grid-cols-3 lg:gap-x-[16px] lg:gap-y-[28px]">
       {siteConfig.services.map((service) => (
         <article
           id={service.id}
           class:list={[
-            'group flex flex-col justify-between rounded-[10px] border p-6 transition-colors',
+            'group flex flex-col gap-[12px] rounded-[10px] border border-border-subtle p-[24px] transition-colors',
             service.featured
-              ? 'border-cyan-water/45 bg-tint-ice/25'
-              : 'border-border-subtle bg-white hover:border-cyan-water',
+              ? 'bg-blue-tint'
+              : 'bg-white hover:border-blue-brand/40',
           ]}
         >
-          <div>
-            <div class="flex items-center justify-between">
-              <div class="flex size-10 items-center justify-center rounded-[8px] bg-tint-ice/35">
-                <Image
-                  src={iconMap[service.iconKey]}
-                  alt=""
-                  width={23}
-                  height={23}
-                  loading="lazy"
-                  aria-hidden="true"
-                />
-              </div>
-              <span class="text-xs font-bold tracking-[0.12em] text-ink-muted">
-                {service.number}
-              </span>
-            </div>
-
-            <h3 class="mt-4 font-heading text-[21px] font-extrabold leading-snug text-navy">
-              {service.title}
-            </h3>
-
-            <p class="mt-2.5 text-[15px] leading-[23px] text-ink-muted">
-              {service.description}
-            </p>
+          <div class="flex items-center justify-between">
+            <Image
+              src={iconMap[service.iconKey]}
+              alt=""
+              width={23}
+              height={23}
+              loading="lazy"
+              aria-hidden="true"
+              class="size-[23px] shrink-0"
+            />
+            <span class="text-[12px] font-bold leading-[17px] tracking-[1.44px] text-ink-muted">
+              {service.number}
+            </span>
           </div>
 
-          <div class="mt-5 pt-2">
-            <a
-              href="#book"
-              data-prefill-service={service.title}
-              class="inline-flex items-center gap-1.5 text-sm font-bold text-royal transition-colors group-hover:text-navy"
-            >
-              <span>Request quote</span>
-              <span aria-hidden="true">↗</span>
-            </a>
-          </div>
+          <h3 class="font-heading text-[21px] font-extrabold leading-[31px] text-navy-ink sm:text-[23px] sm:leading-[33px]">
+            {service.title}
+          </h3>
+
+          <p class="text-[15px] font-normal leading-[22px] text-ink-muted">
+            {service.description}
+          </p>
+
+          <a
+            href="#book"
+            data-prefill-service={service.title}
+            class="mt-auto inline-flex items-center text-[14px] font-bold leading-[20px] text-blue-brand transition-colors group-hover:text-navy-ink"
+          >
+            Explore service &nbsp;↗
+          </a>
         </article>
       ))}
     </div>

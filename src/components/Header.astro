@@ -1,218 +1,130 @@
 ---
-import { siteConfig, buildWhatsAppUrl } from '../data/siteConfig';
-
-const whatsappHref = buildWhatsAppUrl(
-  'Hello Mugo Plumbing Solutions, I need a plumber in Harare.'
-);
+import { siteConfig } from '../data/siteConfig';
 ---
 
-<header
-  id="site-header"
-  class="sticky top-0 z-40 w-full border-b border-border-subtle/85 bg-white/92 backdrop-blur-md transition-shadow duration-200 data-[scrolled=true]:shadow-[0_8px_24px_-12px_rgba(15,40,84,0.16)]"
->
-  <div class="mx-auto flex h-[72px] max-w-[1440px] items-center justify-between gap-4 px-5 sm:px-8 lg:h-[78px] lg:px-20">
-    <!-- Left: Brand Logo + Compact 24/7 Live Status Pill -->
-    <div class="flex items-center gap-4">
+<header class="sticky top-0 z-40 w-full bg-white shadow-[0_1px_0_0_#D7E0EA]">
+  <!-- Top Emergency Bar -->
+  <div class="bg-navy-band text-white">
+    <div class="mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-2 px-5 py-2.5 sm:px-8 lg:px-20">
+      <p class="text-[11px] font-bold uppercase tracking-[1.44px] text-blue-soft sm:text-[12px] sm:leading-[17px]">
+        LOCAL PLUMBING FOR HOMES &amp; BUSINESSES
+      </p>
       <a
-        href="#top"
-        class="shrink-0 focus-visible:rounded-md"
-        aria-label="Mugo Plumbing Solutions — Back to top"
+        href={siteConfig.business.phoneHref}
+        class="text-[12px] font-semibold leading-[19px] text-white transition-colors hover:text-blue-soft sm:text-[13px]"
       >
-        <img
-          src="/logo.svg"
-          alt="Mugo Plumbing Solutions"
-          width="156"
-          height="46"
-          class="h-9 w-auto sm:h-10"
-          decoding="async"
-        />
+        24/7 emergency help &nbsp;·&nbsp; {siteConfig.business.phoneDisplay}
       </a>
-
-      <div class="hidden h-5 w-px bg-border-subtle xl:block" aria-hidden="true"></div>
-
-      <span
-        class="hidden items-center gap-2 rounded-full border border-cyan-water/30 bg-tint-ice/30 px-3 py-1 text-[11px] font-bold uppercase tracking-[0.08em] text-royal xl:inline-flex"
-      >
-        <span class="relative flex size-2" aria-hidden="true">
-          <span class="absolute inline-flex size-full animate-ping rounded-full bg-[#16A34A] opacity-60"></span>
-          <span class="relative inline-flex size-2 rounded-full bg-[#16A34A]"></span>
-        </span>
-        <span>24/7 Harare</span>
-      </span>
     </div>
+  </div>
 
-    <!-- Center: 5 Streamlined Links with Active Scroll State -->
-    <nav aria-label="Primary navigation" class="hidden items-center gap-1 lg:flex">
-      {siteConfig.navLinks.map((link) => (
+  <!-- Main Navigation -->
+  <div class="mx-auto flex max-w-[1440px] items-center justify-between gap-4 px-5 py-3.5 sm:px-8 lg:px-20 lg:py-4">
+    <a href="#top" class="shrink-0 focus-visible:rounded-md" aria-label="Mugo Plumbing Solutions Home">
+      <img
+        src="/logo.svg"
+        alt="Mugo Plumbing Solutions"
+        width="146"
+        height="41"
+        class="h-9 w-auto sm:h-[41px]"
+        decoding="async"
+      />
+    </a>
+
+    <nav aria-label="Primary navigation" class="hidden items-center gap-[30px] lg:flex">
+      {siteConfig.navLinks.map((link, index) => (
         <a
           href={link.href}
           data-nav-link={link.sectionId}
-          class="rounded-full px-3.5 py-2 text-[14.5px] font-semibold text-ink-muted transition-colors hover:bg-tint-ice/25 hover:text-navy data-[active=true]:bg-tint-ice/40 data-[active=true]:font-bold data-[active=true]:text-royal"
+          class:list={[
+            'text-[15px] leading-[22px] transition-colors',
+            index === 0
+              ? 'font-bold text-blue-brand'
+              : 'font-medium text-navy-ink hover:text-blue-brand',
+          ]}
         >
           {link.label}
         </a>
       ))}
     </nav>
 
-    <!-- Right: Call + Primary Book CTA -->
-    <div class="flex items-center gap-2.5">
-      <a
-        href={siteConfig.business.phoneHref}
-        class="hidden items-center gap-2 rounded-[8px] border border-border-subtle bg-white px-3.5 py-2.5 text-sm font-bold text-navy transition-colors hover:border-cyan-water hover:bg-tint-ice/15 md:inline-flex"
-      >
-        <svg
-          class="size-4 shrink-0 text-royal"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="2.2"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          aria-hidden="true"
-        >
-          <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.86 19.86 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.86 19.86 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.35 1.9.68 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.33 1.85.56 2.81.68A2 2 0 0 1 22 16.92z" />
-        </svg>
-        <span class="hidden sm:inline">{siteConfig.business.phoneDisplay}</span>
-      </a>
-
+    <div class="hidden items-center gap-[21px] lg:flex">
       <a
         href="#book"
-        class="hidden items-center gap-1.5 rounded-[8px] bg-royal px-4 py-2.5 text-sm font-bold text-white shadow-xs transition-colors hover:bg-royal-hover sm:inline-flex"
+        class="text-[14px] font-semibold leading-[20px] text-navy-ink transition-colors hover:text-blue-brand"
       >
-        <span>Book a plumber</span>
-        <span aria-hidden="true">↗</span>
+        Log in
       </a>
-
-      <!-- Mobile Live Badge + Menu Toggle -->
-      <span
-        class="inline-flex items-center gap-1.5 rounded-full bg-tint-ice/35 px-2.5 py-1 text-[11px] font-bold uppercase tracking-[0.06em] text-royal sm:hidden"
+      <a
+        href="#book"
+        class="inline-flex items-center rounded-[7px] border border-border-subtle bg-white px-[20px] py-[13px] text-[15px] font-bold leading-[22px] text-navy-ink transition-colors hover:border-blue-brand hover:text-blue-brand"
       >
-        <span class="inline-block size-1.5 rounded-full bg-[#16A34A]" aria-hidden="true"></span>
-        <span>24/7</span>
-      </span>
-
-      <button
-        id="mobile-menu-toggle"
-        type="button"
-        class="inline-flex items-center justify-center rounded-[8px] border border-border-subtle bg-white p-2 text-navy transition-colors hover:border-cyan-water hover:bg-tint-ice/20 lg:hidden"
-        aria-controls="mobile-nav-drawer"
-        aria-expanded="false"
-        aria-label="Open navigation menu"
-      >
-        <svg id="menu-icon-open" class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
-          <path d="M4 7h16M4 12h16M4 17h16" />
-        </svg>
-        <svg id="menu-icon-close" class="hidden size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
-          <path d="M6 6l12 12M18 6L6 18" />
-        </svg>
-      </button>
+        Create account ↗
+      </a>
     </div>
+
+    <!-- Mobile Menu Toggle -->
+    <button
+      id="mobile-menu-toggle"
+      type="button"
+      class="inline-flex items-center justify-center rounded-[7px] border border-border-subtle p-2 text-navy-ink transition-colors hover:border-blue-brand hover:bg-blue-tint/50 lg:hidden"
+      aria-controls="mobile-nav-drawer"
+      aria-expanded="false"
+      aria-label="Open navigation menu"
+    >
+      <svg id="menu-icon-open" class="size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+        <path d="M4 7h16M4 12h16M4 17h16" />
+      </svg>
+      <svg id="menu-icon-close" class="hidden size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+        <path d="M6 6l12 12M18 6L6 18" />
+      </svg>
+    </button>
   </div>
 
-  <!-- Mobile Navigation Drawer -->
+  <!-- Mobile Nav Drawer -->
   <div
     id="mobile-nav-drawer"
-    class="hidden border-t border-border-subtle bg-white px-5 pb-6 pt-4 shadow-xl lg:hidden"
+    class="hidden border-t border-border-subtle bg-white px-5 pb-6 pt-4 shadow-lg lg:hidden"
   >
-    <div class="mb-3 flex items-center justify-between rounded-[8px] bg-tint-ice/25 px-3.5 py-2.5 text-xs">
-      <span class="inline-flex items-center gap-2 font-bold uppercase tracking-[0.08em] text-royal">
-        <span class="inline-block size-2 rounded-full bg-[#16A34A]" aria-hidden="true"></span>
-        24/7 Emergency Dispatch
-      </span>
-      <span class="font-semibold text-ink-muted">Bank St, Harare</span>
-    </div>
-
     <nav aria-label="Mobile navigation" class="flex flex-col gap-1">
-      {siteConfig.navLinks.map((link) => (
+      {siteConfig.navLinks.map((link, index) => (
         <a
           href={link.href}
           data-mobile-nav-link
-          class="flex items-center justify-between rounded-[8px] px-3.5 py-3 text-[15px] font-semibold text-navy transition-colors hover:bg-tint-ice/25 hover:text-royal"
+          class:list={[
+            'rounded-[7px] px-3 py-2.5 text-[15px] transition-colors hover:bg-blue-tint hover:text-blue-brand',
+            index === 0 ? 'font-bold text-blue-brand' : 'font-medium text-navy-ink',
+          ]}
         >
-          <span>{link.label}</span>
-          <span class="text-xs text-cyan-water" aria-hidden="true">→</span>
+          {link.label}
         </a>
       ))}
     </nav>
-
-    <div class="mt-4 grid grid-cols-1 gap-2.5 border-t border-border-subtle pt-4 sm:grid-cols-2">
+    <div class="mt-4 flex flex-col gap-2.5 border-t border-border-subtle pt-4 sm:flex-row">
       <a
         href="#book"
         data-mobile-nav-link
-        class="inline-flex items-center justify-center gap-1.5 rounded-[8px] bg-royal px-4 py-3 text-sm font-bold text-white transition-colors hover:bg-royal-hover"
+        class="inline-flex flex-1 items-center justify-center rounded-[7px] bg-blue-brand px-4 py-3 text-sm font-bold text-white transition-colors hover:bg-blue-brand-hover"
       >
-        <span>Book a plumber</span>
-        <span aria-hidden="true">↗</span>
+        Book a plumber ↗
       </a>
       <a
-        href={whatsappHref}
-        target="_blank"
-        rel="noopener noreferrer"
-        class="inline-flex items-center justify-center gap-2 rounded-[8px] bg-whatsapp px-4 py-3 text-sm font-bold text-navy transition-colors hover:bg-whatsapp-hover"
+        href="#book"
+        data-mobile-nav-link
+        class="inline-flex flex-1 items-center justify-center rounded-[7px] border border-border-subtle bg-white px-4 py-3 text-sm font-bold text-navy-ink transition-colors hover:border-blue-brand"
       >
-        <span>WhatsApp Dispatch</span>
+        Create account ↗
       </a>
     </div>
   </div>
 </header>
 
 <script>
-  const header = document.getElementById('site-header');
   const toggleBtn = document.getElementById('mobile-menu-toggle');
   const drawer = document.getElementById('mobile-nav-drawer');
   const iconOpen = document.getElementById('menu-icon-open');
   const iconClose = document.getElementById('menu-icon-close');
-  const navLinks = Array.from(document.querySelectorAll<HTMLAnchorElement>('[data-nav-link]'));
 
-  // Subtle shadow on scroll
-  if (header) {
-    const onScroll = () => {
-      header.dataset.scrolled = window.scrollY > 12 ? 'true' : 'false';
-    };
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-  }
-
-  // Active section scroll spy via IntersectionObserver
-  if (navLinks.length > 0 && 'IntersectionObserver' in window) {
-    const sections = navLinks
-      .map((link) => {
-        const id = link.dataset.navLink;
-        return id ? document.getElementById(id) : null;
-      })
-      .filter((el): el is HTMLElement => el !== null);
-
-    const setActive = (activeId: string | null) => {
-      navLinks.forEach((link) => {
-        const isActive = link.dataset.navLink === activeId;
-        link.dataset.active = String(isActive);
-        if (isActive) {
-          link.setAttribute('aria-current', 'location');
-        } else {
-          link.removeAttribute('aria-current');
-        }
-      });
-    };
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
-        if (visible.length > 0) {
-          setActive(visible[0].target.id);
-        }
-      },
-      {
-        rootMargin: '-25% 0px -55% 0px',
-        threshold: [0.1, 0.25, 0.5],
-      }
-    );
-
-    sections.forEach((section) => observer.observe(section));
-  }
-
-  // Mobile drawer toggle
   if (toggleBtn && drawer && iconOpen && iconClose) {
     const setOpen = (isOpen: boolean) => {
       drawer.classList.toggle('hidden', !isOpen);
