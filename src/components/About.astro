@@ -1,6 +1,6 @@
 ---
 import { Image } from 'astro:assets';
-import aboutTechnician from '../assets/about-technician.png';
+import whyChooseSolarJob from '../assets/why-choose-solar-job.jpg';
 import { siteConfig } from '../data/siteConfig';
 
 const { whyChooseBento } = siteConfig;
@@ -101,15 +101,15 @@ const { whyChooseBento } = siteConfig;
       <div class="lg:col-span-4">
         <div class="relative h-full min-h-[320px] overflow-hidden rounded-[14px] bg-[#0F2854] lg:min-h-[422px]">
           <Image
-            src={aboutTechnician}
-            alt="Mugo Plumbing Solutions technician inspecting pipework"
-            width={530}
-            height={428}
-            widths={[400, 530, 800]}
+            src={whyChooseSolarJob}
+            alt="Mugo Plumbing Solutions plumber installing copper pipework on a solar geyser in Harare"
+            width={480}
+            height={640}
+            widths={[400, 560, 800]}
             sizes="(max-width: 1023px) 100vw, 420px"
             loading="lazy"
             decoding="async"
-            class="h-full w-full object-cover object-center"
+            class="h-full w-full object-cover object-[50%_28%]"
           />
           <svg
             class="pointer-events-none absolute -bottom-6 -right-6 h-52 w-52 opacity-45"
