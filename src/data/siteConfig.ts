@@ -192,6 +192,34 @@ export const siteConfig = {
     },
   ],
 
+  whyChooseBento: {
+    heading: 'Why Choose Mugo',
+    subtitle:
+      'Licensed Harare plumbers dispatched from Bank St CBD with stocked vans, written upfront quotes, and pressure-tested workmanship.',
+    primaryMetric: {
+      value: '45 min',
+      label: 'Average Harare Dispatch',
+    },
+    secondaryMetric: {
+      value: '10+',
+      label: 'Harare Suburbs Served Daily',
+    },
+    supportMetric: {
+      value: '24/7',
+      label: 'Emergency Support',
+    },
+    promiseCard: {
+      title: 'Upfront Written Quotes',
+      quote:
+        '“We diagnose every fault on site, explain the parts required, and confirm the price in writing before any work begins.”',
+      attribution: 'Mugo Plumbing · Bank St, Harare',
+    },
+    accentMetric: {
+      value: '100%',
+      label: 'Pressure-Tested Work',
+    },
+  },
+
   serviceAreas: ['Harare', 'Bulawayo', 'Gweru', 'Mutare', 'Masvingo', 'Chinhoyi'] as const,
 
   harareSuburbsSchema: [
