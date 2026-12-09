@@ -1,0 +1,152 @@
+---
+import '@fontsource/plus-jakarta-sans/700.css';
+import '@fontsource/plus-jakarta-sans/800.css';
+import '@fontsource/inter/400.css';
+import '@fontsource/inter/500.css';
+import '@fontsource/inter/600.css';
+import '@fontsource/inter/700.css';
+import '../styles/global.css';
+import { siteConfig } from '../data/siteConfig';
+import heroTechnicianImg from '../assets/hero-technician.png';
+
+interface Props {
+  title?: string;
+  description?: string;
+  canonicalPath?: string;
+}
+
+const {
+  title = `${siteConfig.business.name} | 24/7 Emergency Plumber in Harare, Zimbabwe`,
+  description = siteConfig.business.description,
+  canonicalPath = '/',
+} = Astro.props;
+
+const canonicalUrl = new URL(canonicalPath, siteConfig.business.url).toString();
+const ogImageUrl = new URL(heroTechnicianImg.src, siteConfig.business.url).toString();
+
+const offerCatalogServices = siteConfig.services.filter((service) => service.inOfferCatalog);
+
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': ['Plumber', 'LocalBusiness'],
+      '@id': `${siteConfig.business.url}/#business`,
+      name: siteConfig.business.name,
+      legalName: siteConfig.business.legalName,
+      description: siteConfig.business.description,
+      url: siteConfig.business.url,
+      logo: `${siteConfig.business.url}/logo.svg`,
+      image: ogImageUrl,
+      telephone: siteConfig.business.phoneDisplay,
+      email: siteConfig.business.email,
+      priceRange: siteConfig.business.priceRange,
+      address: {
+        '@type': 'PostalAddress',
+        streetAddress: siteConfig.business.address.streetAddress,
+        addressLocality: siteConfig.business.address.addressLocality,
+        addressRegion: siteConfig.business.address.addressRegion,
+        addressCountry: siteConfig.business.address.addressCountry,
+      },
+      geo: {
+        '@type': 'GeoCoordinates',
+        latitude: siteConfig.business.geo.latitude,
+        longitude: siteConfig.business.geo.longitude,
+      },
+      openingHoursSpecification: [
+        {
+          '@type': 'OpeningHoursSpecification',
+          dayOfWeek: [
+            'Monday',
+            'Tuesday',
+            'Wednesday',
+            'Thursday',
+            'Friday',
+            'Saturday',
+            'Sunday',
+          ],
+          opens: '00:00',
+          closes: '23:59',
+        },
+      ],
+      areaServed: siteConfig.harareSuburbs.map((suburb) => ({
+        '@type': 'Place',
+        name: `${suburb.name}, Harare, Zimbabwe`,
+      })),
+      hasOfferCatalog: {
+        '@type': 'OfferCatalog',
+        name: 'Harare Residential & Commercial Plumbing Services',
+        itemListElement: offerCatalogServices.map((service) => ({
+          '@type': 'Offer',
+          itemOffered: {
+            '@type': 'Service',
+            name: service.title,
+            description: service.description,
+            areaServed: 'Harare, Zimbabwe',
+          },
+        })),
+      },
+    },
+    {
+      '@type': 'FAQPage',
+      '@id': `${siteConfig.business.url}/#faq`,
+      mainEntity: siteConfig.faqs.map((faq) => ({
+        '@type': 'Question',
+        name: faq.question,
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: faq.answer,
+        },
+      })),
+    },
+  ],
+};
+---
+
+<!doctype html>
+<html lang="en-ZW">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content="index, follow" />
+    <meta name="theme-color" content="#0F2854" />
+    <link rel="canonical" href={canonicalUrl} />
+
+    <!-- Favicons -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" sizes="32x32" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="en_ZW" />
+    <meta property="og:site_name" content={siteConfig.business.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:image:alt" content="Licensed Mugo Plumbing Solutions technician in Harare" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
+
+    <!-- Sitemap discovery -->
+    <link rel="sitemap" href="/sitemap-index.xml" />
+
+    <!-- Schema.org JSON-LD: Plumber/LocalBusiness + FAQPage -->
+    <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
+  </head>
+  <body id="top" class="bg-white text-navy antialiased selection:bg-tint-ice selection:text-navy">
+    <a
+      href="#main-content"
+      class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-navy focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white"
+    >
+      Skip to main content
+    </a>
+    <slot />
+  </body>
+</html>
