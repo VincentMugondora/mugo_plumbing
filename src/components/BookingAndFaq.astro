@@ -24,11 +24,11 @@ const defaultWaHref = buildWhatsAppUrl(
         <div>
           <h2
             id="booking-heading"
-            class="font-heading text-[28px] font-extrabold leading-[1.12] tracking-[-0.03em] text-[#0F2854] sm:text-[34px]"
+            class="font-heading text-[26px] font-extrabold leading-[1.16] tracking-[-0.025em] text-[#0F2854] sm:text-[30px]"
           >
             Book a Mugo Plumber
           </h2>
-          <p class="mt-2.5 max-w-md text-[14.5px] font-normal leading-[1.6] text-ink-muted">
+          <p class="mt-2.5 max-w-md text-[14px] font-normal leading-[1.6] text-ink-muted sm:text-[15px]">
             Select the service you need and we’ll confirm your written quote upfront before any work starts.
           </p>
 
@@ -209,10 +209,10 @@ const defaultWaHref = buildWhatsAppUrl(
       <!-- Right 6 Cols: Solid Deep Navy (#0F2854) FAQ Panel -->
       <div id="faq" class="flex flex-col justify-between gap-8 bg-[#0F2854] p-7 text-white sm:p-11 lg:col-span-6 lg:p-14">
         <div>
-          <h3 class="font-heading text-[26px] font-extrabold leading-[1.14] tracking-[-0.03em] text-white sm:text-[30px]">
+          <h3 class="font-heading text-[26px] font-extrabold leading-[1.16] tracking-[-0.025em] text-white sm:text-[30px]">
             Common Questions
           </h3>
-          <p class="mt-2 text-[14px] leading-[1.6] text-[#BDE8F5]/80">
+          <p class="mt-2 text-[14px] font-normal leading-[1.6] text-[#BDE8F5]/80 sm:text-[15px]">
             Straight answers from our Bank St plumbing crew before you book.
           </p>
 
@@ -231,7 +231,7 @@ const defaultWaHref = buildWhatsAppUrl(
                       data-faq-trigger
                       aria-expanded={String(isOpen)}
                       aria-controls={panelId}
-                      class="flex w-full cursor-pointer items-center justify-between gap-4 text-left font-sans text-[14.5px] font-semibold leading-[1.45] text-white"
+                      class="flex w-full cursor-pointer items-center justify-between gap-4 text-left font-sans text-[14px] font-semibold leading-[1.45] text-white"
                     >
                       <span>{faq.question}</span>
                       <span
@@ -251,7 +251,7 @@ const defaultWaHref = buildWhatsAppUrl(
                     role="region"
                     aria-labelledby={triggerId}
                     data-faq-panel
-                    class:list={['mt-2.5 text-[13.5px] font-normal leading-[1.65] text-[#BDE8F5]/85', !isOpen && 'hidden']}
+                    class:list={['mt-2.5 text-[14px] font-normal leading-[1.6] text-[#BDE8F5]/85', !isOpen && 'hidden']}
                   >
                     <p>{faq.answer}</p>
                   </div>
