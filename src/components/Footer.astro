@@ -1,0 +1,89 @@
+---
+import { siteConfig } from '../data/siteConfig';
+
+const currentYear = new Date().getFullYear();
+---
+
+<footer class="bg-navy pb-24 pt-12 text-white md:pb-10">
+  <div class="mx-auto max-w-[1360px] px-5 sm:px-8 lg:px-14">
+    <div class="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
+      <!-- Brand -->
+      <div class="flex flex-col gap-3">
+        <a href="#top" class="w-fit" aria-label="Mugo Plumbing Solutions">
+          <img
+            src="/logo-white.svg"
+            alt="Mugo Plumbing Solutions"
+            width="156"
+            height="46"
+            class="h-10 w-auto"
+            loading="lazy"
+            decoding="async"
+          />
+        </a>
+        <p class="text-[13.5px] leading-relaxed text-ice/85">
+          {siteConfig.business.address.full}
+        </p>
+        <a
+          href={siteConfig.business.phoneHref}
+          class="text-[14px] font-bold text-white hover:text-ice"
+        >
+          {siteConfig.business.phoneDisplay}
+        </a>
+      </div>
+
+      <!-- Navigation -->
+      <div class="flex flex-col gap-2 text-[13.5px] text-ice/85">
+        <p class="font-heading text-[14.5px] font-extrabold text-white">Quick Links</p>
+        {siteConfig.navLinks.map((link) => (
+          <a href={link.href} class="w-fit transition-colors hover:text-white">
+            {link.label}
+          </a>
+        ))}
+      </div>
+
+      <!-- Core Services -->
+      <div class="flex flex-col gap-2 text-[13.5px] text-ice/85">
+        <p class="font-heading text-[14.5px] font-extrabold text-white">Services</p>
+        {siteConfig.services.slice(0, 4).map((service) => (
+          <a href={`#${service.id}`} class="w-fit transition-colors hover:text-white">
+            {service.title}
+          </a>
+        ))}
+      </div>
+
+      <!-- Hours -->
+      <div class="flex flex-col gap-2 text-[13.5px] text-ice/85">
+        <p class="font-heading text-[14.5px] font-extrabold text-white">Dispatch Hours</p>
+        <p class="font-semibold text-white">{siteConfig.business.hours.emergency}</p>
+        <p>{siteConfig.business.hours.weekdays}</p>
+        <p>{siteConfig.business.hours.saturday}</p>
+      </div>
+    </div>
+
+    <div class="my-8 h-px w-full bg-cyan-accent/30" aria-hidden="true"></div>
+
+    <div class="flex flex-col items-start justify-between gap-2 text-[12.5px] text-ice/85 sm:flex-row sm:items-center">
+      <p>© {currentYear} {siteConfig.business.name} · {siteConfig.business.domain}</p>
+      <p>
+        Developed by{' '}
+        <a
+          href="https://zimnovate.co.zw"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="font-semibold text-white underline decoration-cyan-accent/70 underline-offset-4 transition-colors hover:text-ice"
+        >
+          Zimnovate
+        </a>
+        <span aria-hidden="true"> · </span>
+        <a
+          href="https://vincentmugondora.com"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="font-semibold text-white underline decoration-cyan-accent/70 underline-offset-4 transition-colors hover:text-ice"
+        >
+          vincentmugondora.com
+        </a>
+      </p>
+    </div>
+  </div>
+</footer>

@@ -1,29 +1,9 @@
 export interface ServiceItem {
-  number: string;
   id: string;
   title: string;
-  description: string;
-  iconKey: 'emergency' | 'drain' | 'pipe' | 'bathroom' | 'kitchen' | 'leak';
-  featured?: boolean;
-}
-
-export interface PlumberProfile {
-  id: string;
-  name: string;
-  specialty: string;
-  city: string;
-  photoIndex: 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10;
-  available: boolean;
-}
-
-export interface MaintenancePlan {
-  code: string;
-  name: string;
-  priceUsd: number;
-  cadence: string;
-  highlighted?: boolean;
-  benefits: string[];
-  ctaLabel: string;
+  summary: string;
+  details: string;
+  inOfferCatalog: boolean;
 }
 
 export interface FaqItem {
@@ -36,9 +16,8 @@ export const siteConfig = {
   business: {
     name: 'Mugo Plumbing Solutions',
     legalName: 'Mugo Plumbing Solutions (Pvt) Ltd',
-    tagline: 'Precision plumbing, trusted traditions.',
     description:
-      'Reliable 24/7 residential and commercial plumbing in Harare, Zimbabwe. Emergency burst pipes, drain cleaning, leak detection, pipe installation, solar geysers, and borehole systems.',
+      '24/7 residential and commercial plumbers based at Bank St, Harare, Zimbabwe. Burst pipe repairs, leak detection, solar geysers, borehole pumps, JoJo tanks, and blocked drains.',
     url: 'https://mugoplumbing.co.zw',
     domain: 'mugoplumbing.co.zw',
     phoneDisplay: '+263 776 477 958',
@@ -46,111 +25,34 @@ export const siteConfig = {
     whatsappDigits: '263776477958',
     email: 'dispatch@mugoplumbing.co.zw',
     address: {
-      streetAddress: '22 Murambaonde St',
+      streetAddress: 'Bank St',
       addressLocality: 'Harare',
       addressRegion: 'Harare',
       addressCountry: 'ZW',
-      full: '22 Murambaonde St, Harare, Zimbabwe',
+      full: 'Bank St, Harare, Zimbabwe',
     },
     geo: {
-      latitude: -17.8655,
-      longitude: 30.9412,
+      latitude: -17.8318,
+      longitude: 31.0456,
     },
-    mapsUrl:
-      'https://www.google.com/maps/search/?api=1&query=22+Murambaonde+St,+Harare,+Zimbabwe',
-    workingHours: {
+    mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Bank+St,+Harare,+Zimbabwe',
+    hours: {
+      emergency: '24/7 Emergency Callouts (Harare)',
       weekdays: 'Mon–Fri · 8:00 AM–6:00 PM',
       saturday: 'Saturday · 9:00 AM–5:00 PM',
-      sunday: 'Sunday · Closed',
+      sunday: 'Sunday · Emergency Dispatch Only',
     },
     priceRange: '$$',
   },
 
   navLinks: [
-    { label: 'Home', href: '#top', sectionId: 'top' },
-    { label: 'Services', href: '#services', sectionId: 'services' },
-    { label: 'About', href: '#about', sectionId: 'about' },
-    { label: 'Our plumbers', href: '#plumbers', sectionId: 'plumbers' },
-    { label: 'Contact', href: '#contact', sectionId: 'contact' },
+    { label: 'Services', href: '#services' },
+    { label: 'Our Work', href: '#proof' },
+    { label: 'FAQ', href: '#faq' },
+    { label: 'Contact', href: '#quote' },
   ],
 
-  heroStats: [
-    { value: '560+', label: 'Projects completed' },
-    { value: '180+', label: 'Technicians' },
-    { value: '24/7', label: 'Emergency response' },
-    { value: 'Upfront', label: 'Pricing before work' },
-  ],
-
-  services: [
-    {
-      number: '01',
-      id: 'emergency-plumbing',
-      title: 'Emergency plumbing',
-      description:
-        'Around-the-clock help for urgent leaks, bursts, and other plumbing problems.',
-      iconKey: 'emergency',
-      featured: true,
-    },
-    {
-      number: '02',
-      id: 'drain-pipe-cleaning',
-      title: 'Drain & pipe cleaning',
-      description:
-        'Clear stubborn clogs with high-pressure water jetting and CCTV inspections.',
-      iconKey: 'drain',
-    },
-    {
-      number: '03',
-      id: 'pipe-installation-repair',
-      title: 'Pipe installation & repair',
-      description:
-        'Install new pipework or repair leaks, corrosion, and damaged lines.',
-      iconKey: 'pipe',
-    },
-    {
-      number: '04',
-      id: 'bathroom-remodeling',
-      title: 'Bathroom remodeling',
-      description:
-        'Update fixtures and plumbing for a bathroom that works better every day.',
-      iconKey: 'bathroom',
-    },
-    {
-      number: '05',
-      id: 'kitchen-plumbing',
-      title: 'Kitchen plumbing',
-      description:
-        'Get help with sinks, taps, appliance connections, and water supply lines.',
-      iconKey: 'kitchen',
-    },
-    {
-      number: '06',
-      id: 'leak-detection',
-      title: 'Leak detection',
-      description:
-        'Find the source of unexplained moisture, pressure loss, or rising water use.',
-      iconKey: 'leak',
-    },
-  ] satisfies ServiceItem[],
-
-  aboutPillars: [
-    {
-      title: 'Tailored solutions',
-      description: 'We recommend the work your property actually needs.',
-    },
-    {
-      title: 'Upfront pricing',
-      description: 'Know the cost before work begins.',
-    },
-    {
-      title: 'Expert technicians',
-      description: 'One team for installation, repairs, and ongoing care.',
-    },
-  ],
-
-  serviceAreas: ['Harare', 'Bulawayo', 'Gweru', 'Mutare', 'Masvingo', 'Chinhoyi'] as const,
-
-  harareSuburbsSchema: [
+  harareSuburbs: [
     'Harare CBD',
     'Borrowdale',
     'Avondale',
@@ -161,169 +63,108 @@ export const siteConfig = {
     'Hatfield',
   ] as const,
 
-  offerCatalogSchema: [
-    'Emergency Burst Pipes & Leak Detection',
-    'Solar Geyser Installations & Repairs',
-    'Borehole Pumps & JoJo Tank Systems',
-    'Blocked Drains & Sewer Lines',
-  ] as const,
+  services: [
+    {
+      id: 'emergency-burst-pipes',
+      title: 'Emergency Burst Pipes & Leak Detection',
+      summary:
+        'Rapid stopcock shutoff, burst copper or PPR line repairs, and non-invasive underground leak tracing across Harare.',
+      details:
+        'Dispatched 24/7 from Bank St to stop active leaks, replace failed isolation valves, and find hidden under-slab or yard leaks before your City of Harare water bill climbs.',
+      inOfferCatalog: true,
+    },
+    {
+      id: 'solar-geyser-systems',
+      title: 'Solar Geyser Installations & Repairs',
+      summary:
+        'High-pressure and low-pressure evacuated-tube solar geysers installed, piped in copper, and repaired same day.',
+      details:
+        'We replace shattered glass tubes, faulty thermostats, backup heating elements, pressure-control valves, and leaking copper manifolds so hot water stays reliable through load shedding.',
+      inOfferCatalog: true,
+    },
+    {
+      id: 'borehole-pumps-jojo-tanks',
+      title: 'Borehole Pumps & JoJo Tank Systems',
+      summary:
+        'Complete backup water systems connecting borehole feeds, JoJo storage tanks, float switches, and automatic booster pumps.',
+      details:
+        'We install non-return valves and clean council-to-tank changeovers so your showers and taps keep steady pressure whenever municipal water is cut.',
+      inOfferCatalog: true,
+    },
+    {
+      id: 'blocked-drains-sewer-lines',
+      title: 'Blocked Drains & Sewer Lines',
+      summary:
+        'Mechanical rodding and high-pressure water jetting for kitchen gullies, toilets, and root-blocked main sewer lines.',
+      details:
+        'Clears grease, silt, and tree-root intrusions on the first visit without pouring caustic drain chemicals that damage PVC joints.',
+      inOfferCatalog: true,
+    },
+    {
+      id: 'bathroom-kitchen-plumbing',
+      title: 'Bathroom, Kitchen & Commercial Pipework',
+      summary:
+        'Concealed cisterns, shower mixers, tap replacements, grease traps, and full rough-in pipework for Harare properties.',
+      details:
+        'Pressure-tested residential renovations and commercial maintenance for offices, restaurants, and apartment blocks around Harare CBD and northern suburbs.',
+      inOfferCatalog: false,
+    },
+  ] satisfies ServiceItem[],
 
-  plumbers: [
+  proofPoints: [
     {
-      id: 'john-doe',
-      name: 'John Doe',
-      specialty: 'Residential plumbing',
-      city: 'Harare',
-      photoIndex: 1,
-      available: true,
+      label: 'Bank St Central Base',
+      detail:
+        'Technicians dispatch directly from Harare CBD with stocked copper, PPR, valves, and drain equipment—cutting wait times across Avondale, Borrowdale, Greendale, Hatfield, and Waterfalls.',
     },
     {
-      id: 'jane-smith',
-      name: 'Jane Smith',
-      specialty: 'Commercial plumbing',
-      city: 'Harare',
-      photoIndex: 2,
-      available: true,
+      label: 'Written Quote Before Work Starts',
+      detail:
+        'Send a WhatsApp photo of the leak, geyser, or tank setup—or book an on-site check. You approve an itemized labor and SABS-parts cost before any repair begins.',
     },
     {
-      id: 'sam-wilson',
-      name: 'Sam Wilson',
-      specialty: 'Emergency plumbing',
-      city: 'Harare',
-      photoIndex: 3,
-      available: true,
+      label: 'Built for Harare Water Conditions',
+      detail:
+        'From municipal pressure surges and galvanized-to-PPR repiping to solar thermal valves during ZESA outages, every repair is engineered for local pipes and rooftops.',
     },
-    {
-      id: 'emily-johnson',
-      name: 'Emily Johnson',
-      specialty: 'Water heater installation',
-      city: 'Harare',
-      photoIndex: 4,
-      available: true,
-    },
-    {
-      id: 'michael-brown',
-      name: 'Michael Brown',
-      specialty: 'Sewer line repair',
-      city: 'Bulawayo',
-      photoIndex: 5,
-      available: true,
-    },
-    {
-      id: 'sarah-lee',
-      name: 'Sarah Lee',
-      specialty: 'Pipe inspection & leak detection',
-      city: 'Gweru',
-      photoIndex: 6,
-      available: true,
-    },
-    {
-      id: 'david-white',
-      name: 'David White',
-      specialty: 'Drain cleaning',
-      city: 'Mutare',
-      photoIndex: 7,
-      available: true,
-    },
-    {
-      id: 'anna-green',
-      name: 'Anna Green',
-      specialty: 'Gas fitting',
-      city: 'Masvingo',
-      photoIndex: 8,
-      available: true,
-    },
-    {
-      id: 'chris-black',
-      name: 'Chris Black',
-      specialty: 'Leak repair',
-      city: 'Chinhoyi',
-      photoIndex: 9,
-      available: true,
-    },
-    {
-      id: 'linda-brown',
-      name: 'Linda Brown',
-      specialty: 'Bathroom remodeling',
-      city: 'Harare',
-      photoIndex: 10,
-      available: true,
-    },
-  ] satisfies PlumberProfile[],
-
-  maintenancePlans: [
-    {
-      code: 'PLAN 01',
-      name: 'Basic Plan',
-      priceUsd: 150,
-      cadence: '/ month',
-      benefits: [
-        'Equipment maintenance',
-        '10% discount on repairs',
-        'Two inspections per month',
-        'Unlimited free call-ins',
-        'No charge for checks',
-        'New coupons',
-      ],
-      ctaLabel: 'Choose Basic',
-    },
-    {
-      code: 'PLAN 02',
-      name: 'Silver Plan',
-      priceUsd: 180,
-      cadence: '/ month',
-      highlighted: true,
-      benefits: [
-        'Equipment maintenance',
-        '10% discount on repairs',
-        'Two inspections per month',
-        'Unlimited free call-ins',
-        'No charge for checks',
-        'New coupons',
-      ],
-      ctaLabel: 'Choose Silver',
-    },
-    {
-      code: 'PLAN 03',
-      name: 'Golden Plan',
-      priceUsd: 200,
-      cadence: '/ month',
-      benefits: [
-        'Equipment maintenance',
-        '10% discount on repairs',
-        'Two inspections per month',
-        'Unlimited free call-ins',
-        'No charge for checks',
-        'New coupons',
-      ],
-      ctaLabel: 'Choose Golden',
-    },
-  ] satisfies MaintenancePlan[],
+  ],
 
   faqs: [
     {
-      id: 'clogged-drain',
-      question: 'What should I do if my drain is clogged?',
+      id: 'harare-emergency-response-time',
+      question: 'How fast can Mugo Plumbing Solutions reach a plumbing emergency in Harare?',
       answer:
-        'Stop using the affected fixture. If water is backing up or the clog keeps returning, book a drain inspection so a plumber can find the cause.',
+        'Our Bank St dispatch team reaches Harare CBD, Avondale, and Hatfield within 20 to 35 minutes, and Borrowdale, Mount Pleasant, Greendale, Waterfalls, or Marlborough within 30 to 45 minutes. Our licensed plumbers operate 24/7 with stocked vans for immediate burst-pipe isolation, stopcock replacement, and emergency leak repairs.',
     },
     {
-      id: 'chemical-drain-cleaners',
-      question: 'Can I use chemical drain cleaners?',
+      id: 'solar-geyser-repairs-harare',
+      question: 'Do you repair and install solar geysers in Harare?',
       answer:
-        'We advise against harsh chemical drain cleaners because they corrode PVC joints, weaken older metal pipes, and rarely clear solid root or grease blockages. Mechanical rodding or high-pressure water jetting clears the line safely without damaging your plumbing.',
+        'Yes. We supply, install, and repair both high-pressure and low-pressure evacuated-tube solar geysers across Harare. Our technicians replace broken glass tubes, faulty thermostats, electrical backup elements, pressure-control valves, and leaking copper manifolds, ensuring reliable hot water during ZESA load shedding and winter mornings without unnecessary full-unit replacements.',
     },
     {
-      id: 'plumbing-leak-signs',
-      question: 'How can I tell if I have a plumbing leak?',
+      id: 'borehole-pump-jojo-tank-setup',
+      question: 'Can you install borehole booster pumps and JoJo water tank systems?',
       answer:
-        'Turn off every tap and cistern, then check your water meter for fifteen minutes—any movement indicates a hidden leak. Damp walls, warm floor patches, sudden pressure drops, or rising monthly water bills are also strong warning signs.',
+        'Yes. We design and install complete Harare backup water systems, including submersible borehole pumps, elevated or ground-level JoJo tanks, float valves, automated booster pumps, and non-return check valves. Every installation switches smoothly between municipal council water and tank supply while protecting your household pipes from pressure spikes.',
     },
     {
-      id: 'when-to-call-plumber',
-      question: 'How do I know when to call a plumber?',
+      id: 'upfront-quoting-pricing',
+      question: 'Do you provide upfront quotes before starting plumbing work?',
       answer:
-        'Call a licensed plumber immediately for burst pipes, sewage backups, no hot water, recurring drain clogs, or unexplained water loss. Prompt professional repairs prevent structural water damage and give you an upfront quote before work starts.',
+        'Yes. Every job begins with an on-site or WhatsApp photo assessment followed by a clear, itemized written quote covering labor and SABS-approved fittings. We never start chargeable repairs without your approval, and we confirm emergency callout fees upfront before dispatching a technician to your Harare property.',
+    },
+    {
+      id: 'blocked-drains-chemical-cleaners',
+      question: 'What should I do if my drain or sewer line is blocked?',
+      answer:
+        'Stop running water into the affected sink, shower, or toilet to prevent sewage overflow, and avoid pouring harsh chemical cleaners that corrode PVC joints. Book a Mugo drain technician for mechanical rodding or high-pressure water jetting, which clears grease, roots, and silt safely on the first visit.',
+    },
+    {
+      id: 'hidden-underground-water-leak',
+      question: 'How can I tell if I have a hidden underground water leak?',
+      answer:
+        'Turn off every tap, toilet cistern, and borehole feed, then watch your municipal water meter dial for fifteen minutes. Any movement indicates a hidden leak. Other warning signs include damp perimeter walls, warm floor tiles, sudden drops in shower pressure, or unexplained spikes in your monthly Harare City water bill.',
     },
   ] satisfies FaqItem[],
 } as const;
@@ -331,6 +172,6 @@ export const siteConfig = {
 export function buildWhatsAppUrl(message?: string): string {
   const text =
     message ??
-    'Hello Mugo Plumbing Solutions, I need plumbing assistance in Harare. Please assist with a quote or dispatch.';
+    'Hello Mugo Plumbing Solutions, I need plumbing assistance in Harare.';
   return `https://wa.me/${siteConfig.business.whatsappDigits}?text=${encodeURIComponent(text)}`;
 }

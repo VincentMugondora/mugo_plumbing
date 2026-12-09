@@ -1,0 +1,99 @@
+---
+import { siteConfig } from '../data/siteConfig';
+---
+
+<section id="faq" aria-labelledby="faq-heading" class="border-y border-line bg-ice-tint">
+  <div class="mx-auto grid max-w-[1360px] grid-cols-1 gap-10 px-5 py-16 sm:px-8 lg:grid-cols-12 lg:gap-16 lg:px-14 lg:py-24">
+    <!-- Left Heading -->
+    <div class="flex flex-col items-start gap-4 lg:col-span-4">
+      <h2
+        id="faq-heading"
+        class="font-heading text-[28px] font-extrabold leading-[1.12] tracking-[-0.03em] text-navy sm:text-[34px]"
+      >
+        Straight answers before you call.
+      </h2>
+      <p class="text-[15px] leading-[1.65] text-ink-body">
+        Common questions Harare homeowners and property managers ask about response times, solar
+        geysers, borehole setups, and upfront pricing.
+      </p>
+      <p class="pt-1 text-[14px] text-ink-body">
+        Need urgent help? Call{' '}
+        <a
+          href={siteConfig.business.phoneHref}
+          class="font-bold text-royal underline decoration-cyan-accent underline-offset-4 hover:text-navy"
+        >
+          {siteConfig.business.phoneDisplay}
+        </a>.
+      </p>
+    </div>
+
+    <!-- Right Clean Hairline Accordion (Matches FAQPage JSON-LD Verbatim) -->
+    <div class="divide-y divide-line border-y border-line lg:col-span-8" data-faq-accordion>
+      {siteConfig.faqs.map((faq, index) => {
+        const isOpen = index === 0;
+        const panelId = `faq-panel-${faq.id}`;
+        const triggerId = `faq-trigger-${faq.id}`;
+        return (
+          <div data-faq-item data-open={String(isOpen)} class="py-5">
+            <h3>
+              <button
+                id={triggerId}
+                type="button"
+                data-faq-trigger
+                aria-expanded={String(isOpen)}
+                aria-controls={panelId}
+                class="flex w-full items-start justify-between gap-6 text-left font-heading text-[16.5px] font-extrabold leading-[1.35] text-navy transition-colors hover:text-royal sm:text-[17.5px]"
+              >
+                <span>{faq.question}</span>
+                <span
+                  data-faq-symbol
+                  aria-hidden="true"
+                  class="shrink-0 font-sans text-[20px] font-medium leading-none text-royal"
+                >
+                  {isOpen ? '−' : '+'}
+                </span>
+              </button>
+            </h3>
+            <div
+              id={panelId}
+              role="region"
+              aria-labelledby={triggerId}
+              data-faq-panel
+              class:list={['mt-3 pr-8 text-[14.5px] leading-[1.68] text-ink-body', !isOpen && 'hidden']}
+            >
+              <p>{faq.answer}</p>
+            </div>
+          </div>
+        );
+      })}
+    </div>
+  </div>
+</section>
+
+<script>
+  const faqItems = document.querySelectorAll<HTMLElement>('[data-faq-item]');
+
+  faqItems.forEach((item) => {
+    const trigger = item.querySelector<HTMLButtonElement>('[data-faq-trigger]');
+    const panel = item.querySelector<HTMLElement>('[data-faq-panel]');
+    const symbol = item.querySelector<HTMLElement>('[data-faq-symbol]');
+    if (!trigger || !panel || !symbol) return;
+
+    trigger.addEventListener('click', () => {
+      const currentlyOpen = trigger.getAttribute('aria-expanded') === 'true';
+
+      faqItems.forEach((other) => {
+        const otherTrigger = other.querySelector<HTMLButtonElement>('[data-faq-trigger]');
+        const otherPanel = other.querySelector<HTMLElement>('[data-faq-panel]');
+        const otherSymbol = other.querySelector<HTMLElement>('[data-faq-symbol]');
+        if (!otherTrigger || !otherPanel || !otherSymbol) return;
+
+        const shouldOpen = other === item ? !currentlyOpen : false;
+        other.dataset.open = String(shouldOpen);
+        otherTrigger.setAttribute('aria-expanded', String(shouldOpen));
+        otherPanel.classList.toggle('hidden', !shouldOpen);
+        otherSymbol.textContent = shouldOpen ? '−' : '+';
+      });
+    });
+  });
+</script>
