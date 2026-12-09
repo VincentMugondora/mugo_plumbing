@@ -4,15 +4,25 @@
   --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --font-heading: "Plus Jakarta Sans", "Inter", ui-sans-serif, system-ui, sans-serif;
 
-  /* 3-Role Brand Palette: #0F2854, #1C4D8D, #4988C4, #BDE8F5 (+ WhatsApp #25D366) */
-  --color-navy: #0F2854;
-  --color-royal: #1C4D8D;
-  --color-royal-hover: #153D73;
-  --color-cyan-accent: #4988C4;
-  --color-ice: #BDE8F5;
-  --color-ice-tint: #ECF8FC;
-  --color-ink-body: #334863;
-  --color-line: #D4E4F0;
+  /* Official Brand Color Palette (#0F2854, #1C4D8D, #4988C4, #BDE8F5) */
+  --color-navy-band: #0F2854;
+  --color-navy-ink: #0F2854;
+  --color-navy-faq: #16376B;
+  --color-navy-divider: #2A5792;
+  --color-blue-brand: #1C4D8D;
+  --color-blue-brand-hover: #163E73;
+  --color-cyan-water: #4988C4;
+  --color-cyan-water-hover: #3B76AF;
+  --color-blue-tint: #E8F7FC;
+  --color-blue-soft: #BDE8F5;
+  --color-warm-band: #FFFFFF;
+  --color-surface-subtle: #F2F8FC;
+  --color-ink-muted: #465B75;
+  --color-border-subtle: #D5E4F0;
+  --color-input-bg: #F6FAFD;
+  --color-gold-accent: #4988C4;
+  --color-gold-hover: #3B76AF;
+  --color-status-green: #16684F;
   --color-whatsapp: #25D366;
   --color-whatsapp-hover: #20BE5B;
 }
@@ -22,7 +32,7 @@
     scroll-behavior: smooth;
     scroll-padding-top: 84px;
     font-family: var(--font-sans);
-    color: var(--color-navy);
+    color: var(--color-navy-ink);
     background-color: #ffffff;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
@@ -37,7 +47,27 @@
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-cyan-accent);
+    outline: 2px solid var(--color-cyan-water);
     outline-offset: 2px;
+  }
+}
+
+@keyframes heroFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .animate-hero-in {
+    animation: heroFadeUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .animate-hero-in-delay {
+    animation: heroFadeUp 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both;
   }
 }

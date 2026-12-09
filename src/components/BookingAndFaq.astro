@@ -1,0 +1,348 @@
+---
+import { siteConfig } from '../data/siteConfig';
+
+const formEndpoint = import.meta.env.PUBLIC_FORM_ENDPOINT || '';
+const web3FormsKey = import.meta.env.PUBLIC_WEB3FORMS_ACCESS_KEY || '';
+---
+
+<section id="book" aria-labelledby="booking-heading" class="bg-navy-band text-white">
+  <div class="mx-auto grid max-w-[1440px] grid-cols-1 items-start gap-12 px-5 py-14 sm:px-8 lg:grid-cols-2 lg:gap-[56px] lg:px-20 lg:py-[70px]">
+    <!-- 06 / Book a Service Form -->
+    <div class="flex flex-col items-start gap-[16px]">
+      <p class="text-[11px] font-bold leading-[16px] tracking-[1.3px] text-blue-soft">
+        06 / BOOK A SERVICE
+      </p>
+      <h2
+        id="booking-heading"
+        class="font-heading text-[28px] font-extrabold leading-[1.12] tracking-[-0.035em] text-white sm:text-[34px] lg:text-[38px] lg:leading-[44px] lg:tracking-[-1.4px]"
+      >
+        Get a plumber now.
+      </h2>
+      <p class="text-[14.5px] font-normal leading-[22px] text-blue-soft sm:text-[15px]">
+        Tell us what’s happening and we’ll help arrange the right service. For urgent issues, call{' '}
+        <a href={siteConfig.business.phoneHref} class="font-semibold text-white hover:underline">
+          {siteConfig.business.phoneDisplay}
+        </a>.
+      </p>
+
+      <form
+        id="mugo-quote-form"
+        data-endpoint={formEndpoint}
+        data-web3forms-key={web3FormsKey}
+        data-whatsapp-digits={siteConfig.business.whatsappDigits}
+        class="flex w-full flex-col gap-[14px] rounded-[10px] bg-white p-[22px] text-navy-ink"
+        novalidate
+      >
+        <input type="checkbox" name="botcheck" class="hidden" tabindex="-1" autocomplete="off" />
+
+        <div class="grid grid-cols-1 gap-[12px] sm:grid-cols-2">
+          <div class="flex flex-col gap-[5px]">
+            <label for="quote-name" class="text-[13px] font-semibold leading-[19px] text-navy-ink">
+              Full name *
+            </label>
+            <input
+              id="quote-name"
+              name="name"
+              type="text"
+              required
+              autocomplete="name"
+              placeholder="Your name"
+              class="min-h-[44px] w-full rounded-[6px] border border-border-subtle bg-input-bg px-[14px] py-[11px] text-[14px] leading-[20px] text-navy-ink placeholder:text-ink-muted focus:border-blue-brand focus:bg-white focus:outline-none"
+            />
+          </div>
+
+          <div class="flex flex-col gap-[5px]">
+            <label for="quote-phone" class="text-[13px] font-semibold leading-[19px] text-navy-ink">
+              Phone number *
+            </label>
+            <input
+              id="quote-phone"
+              name="phone"
+              type="tel"
+              required
+              autocomplete="tel"
+              placeholder="Your phone"
+              class="min-h-[44px] w-full rounded-[6px] border border-border-subtle bg-input-bg px-[14px] py-[11px] text-[14px] leading-[20px] text-navy-ink placeholder:text-ink-muted focus:border-blue-brand focus:bg-white focus:outline-none"
+            />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 gap-[12px] sm:grid-cols-2">
+          <div class="flex flex-col gap-[5px]">
+            <label for="quote-email" class="text-[13px] font-semibold leading-[19px] text-navy-ink">
+              Email *
+            </label>
+            <input
+              id="quote-email"
+              name="email"
+              type="email"
+              required
+              autocomplete="email"
+              placeholder="Your email"
+              class="min-h-[44px] w-full rounded-[6px] border border-border-subtle bg-input-bg px-[14px] py-[11px] text-[14px] leading-[20px] text-navy-ink placeholder:text-ink-muted focus:border-blue-brand focus:bg-white focus:outline-none"
+            />
+          </div>
+
+          <div class="flex flex-col gap-[5px]">
+            <label for="quote-service" class="text-[13px] font-semibold leading-[19px] text-navy-ink">
+              Subject
+            </label>
+            <input
+              id="quote-service"
+              name="service"
+              type="text"
+              placeholder="e.g. Leaking tap"
+              class="min-h-[44px] w-full rounded-[6px] border border-border-subtle bg-input-bg px-[14px] py-[11px] text-[14px] leading-[20px] text-navy-ink placeholder:text-ink-muted focus:border-blue-brand focus:bg-white focus:outline-none"
+            />
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-[5px]">
+          <label for="quote-message" class="text-[13px] font-semibold leading-[19px] text-navy-ink">
+            Message
+          </label>
+          <textarea
+            id="quote-message"
+            name="message"
+            rows="3"
+            placeholder="Tell us what needs fixing"
+            class="min-h-[92px] w-full rounded-[6px] border border-border-subtle bg-input-bg px-[14px] py-[11px] text-[14px] leading-[20px] text-navy-ink placeholder:text-ink-muted focus:border-blue-brand focus:bg-white focus:outline-none"
+          ></textarea>
+        </div>
+
+        <div
+          id="quote-form-status"
+          role="status"
+          aria-live="polite"
+          class="hidden rounded-[6px] px-3.5 py-2.5 text-sm font-medium"
+        ></div>
+
+        <div class="flex flex-wrap items-center gap-2.5">
+          <button
+            id="quote-submit-btn"
+            type="submit"
+            class="inline-flex items-center rounded-[7px] bg-blue-brand px-[16px] py-[10px] text-[13.5px] font-bold leading-[19px] text-white transition-colors hover:bg-blue-brand-hover disabled:opacity-70"
+          >
+            Request an appointment &nbsp;↗
+          </button>
+
+          <button
+            id="quote-whatsapp-btn"
+            type="button"
+            class="inline-flex items-center gap-2 rounded-[7px] bg-whatsapp px-[16px] py-[10px] text-[13.5px] font-bold leading-[19px] text-navy-ink transition-colors hover:bg-whatsapp-hover"
+          >
+            <svg class="size-4 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12.03 2C6.51 2 2.02 6.48 2.02 12c0 1.97.57 3.81 1.56 5.36L2 22l4.78-1.53A9.94 9.94 0 0 0 12.03 22C17.55 22 22 17.52 22 12S17.55 2 12.03 2zm5.79 14.22c-.24.68-1.42 1.3-1.95 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.26-4.79-4.18-4.94-4.38-.14-.19-1.18-1.57-1.18-2.99s.75-2.12 1.01-2.41c.27-.29.58-.36.77-.36h.56c.18 0 .42-.07.66.5.24.58.82 2.01.9 2.15.07.15.12.32.02.51-.1.19-.14.32-.29.49-.15.17-.31.38-.44.51-.14.15-.3.31-.13.6.17.29.76 1.25 1.63 2.03 1.12 1 2.06 1.31 2.35 1.46.29.15.46.12.63-.07.17-.2.73-.85.92-1.14.19-.29.39-.24.65-.15.27.1 1.69.8 1.98.94.29.15.48.22.55.34.08.12.08.7-.16 1.38z" />
+            </svg>
+            <span>Send via WhatsApp</span>
+          </button>
+        </div>
+      </form>
+    </div>
+
+    <!-- 07 / Frequently Asked Questions -->
+    <div id="faq" class="flex flex-col items-start gap-[14px] pt-[2px]">
+      <p class="text-[11px] font-bold leading-[16px] tracking-[1.3px] text-blue-soft">
+        07 / BEFORE YOU BOOK
+      </p>
+      <h2 class="font-heading text-[26px] font-extrabold leading-[1.12] tracking-[-0.035em] text-white sm:text-[30px] lg:text-[34px] lg:leading-[40px] lg:tracking-[-1.2px]">
+        Common questions
+      </h2>
+
+      <div class="flex w-full flex-col gap-[13px]" data-faq-accordion>
+        {siteConfig.faqs.map((faq, index) => {
+          const isOpen = index === 0;
+          const panelId = `faq-panel-${faq.id}`;
+          const triggerId = `faq-trigger-${faq.id}`;
+          return (
+            <div
+              data-faq-item
+              data-open={String(isOpen)}
+              class:list={[
+                'w-full rounded-[7px] px-[16px] py-[14px] transition-colors',
+                isOpen ? 'bg-blue-tint text-navy-ink' : 'bg-navy-faq text-white',
+              ]}
+            >
+              <h3>
+                <button
+                  id={triggerId}
+                  type="button"
+                  data-faq-trigger
+                  aria-expanded={String(isOpen)}
+                  aria-controls={panelId}
+                  class="flex w-full items-center justify-between gap-4 text-left font-sans text-[14.5px] font-bold leading-[21px]"
+                >
+                  <span>{faq.question}</span>
+                  <span
+                    data-faq-symbol
+                    aria-hidden="true"
+                    class:list={[
+                      'shrink-0 text-[17px] font-semibold leading-[24px]',
+                      isOpen ? 'text-blue-brand' : 'text-blue-soft',
+                    ]}
+                  >
+                    {isOpen ? '−' : '+'}
+                  </span>
+                </button>
+              </h3>
+              <div
+                id={panelId}
+                role="region"
+                aria-labelledby={triggerId}
+                data-faq-panel
+                class:list={['mt-[8px] text-[13.5px] font-normal leading-[20px] text-ink-muted', !isOpen && 'hidden']}
+              >
+                <p>{faq.answer}</p>
+              </div>
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const serviceInput = document.getElementById('quote-service') as HTMLInputElement | null;
+
+  document.querySelectorAll<HTMLElement>('[data-prefill-service]').forEach((el) => {
+    el.addEventListener('click', () => {
+      if (serviceInput && el.dataset.prefillService) {
+        serviceInput.value = el.dataset.prefillService;
+      }
+    });
+  });
+
+  const faqItems = document.querySelectorAll<HTMLElement>('[data-faq-item]');
+
+  faqItems.forEach((item) => {
+    const trigger = item.querySelector<HTMLButtonElement>('[data-faq-trigger]');
+    const panel = item.querySelector<HTMLElement>('[data-faq-panel]');
+    const symbol = item.querySelector<HTMLElement>('[data-faq-symbol]');
+    if (!trigger || !panel || !symbol) return;
+
+    trigger.addEventListener('click', () => {
+      const currentlyOpen = trigger.getAttribute('aria-expanded') === 'true';
+
+      faqItems.forEach((other) => {
+        const otherTrigger = other.querySelector<HTMLButtonElement>('[data-faq-trigger]');
+        const otherPanel = other.querySelector<HTMLElement>('[data-faq-panel]');
+        const otherSymbol = other.querySelector<HTMLElement>('[data-faq-symbol]');
+        if (!otherTrigger || !otherPanel || !otherSymbol) return;
+
+        const shouldOpen = other === item ? !currentlyOpen : false;
+        other.dataset.open = String(shouldOpen);
+        otherTrigger.setAttribute('aria-expanded', String(shouldOpen));
+        otherPanel.classList.toggle('hidden', !shouldOpen);
+        otherSymbol.textContent = shouldOpen ? '−' : '+';
+
+        other.classList.toggle('bg-blue-tint', shouldOpen);
+        other.classList.toggle('text-navy-ink', shouldOpen);
+        other.classList.toggle('bg-navy-faq', !shouldOpen);
+        other.classList.toggle('text-white', !shouldOpen);
+
+        otherSymbol.classList.toggle('text-blue-brand', shouldOpen);
+        otherSymbol.classList.toggle('text-blue-soft', !shouldOpen);
+      });
+    });
+  });
+
+  const form = document.getElementById('mugo-quote-form') as HTMLFormElement | null;
+  const statusEl = document.getElementById('quote-form-status');
+  const submitBtn = document.getElementById('quote-submit-btn') as HTMLButtonElement | null;
+  const waBtn = document.getElementById('quote-whatsapp-btn') as HTMLButtonElement | null;
+
+  function buildFormWaUrl(formEl: HTMLFormElement): string {
+    const digits = formEl.dataset.whatsappDigits || '263776477958';
+    const data = new FormData(formEl);
+    const name = String(data.get('name') || '').trim();
+    const phone = String(data.get('phone') || '').trim();
+    const email = String(data.get('email') || '').trim();
+    const service = String(data.get('service') || '').trim();
+    const message = String(data.get('message') || '').trim();
+
+    const waLines = [
+      'Hello Mugo Plumbing Solutions, I would like to book an appointment:',
+      name ? `Name: ${name}` : null,
+      phone ? `Phone: ${phone}` : null,
+      email ? `Email: ${email}` : null,
+      service ? `Subject: ${service}` : null,
+      message ? `Message: ${message}` : null,
+    ].filter(Boolean);
+
+    return `https://wa.me/${digits}?text=${encodeURIComponent(waLines.join('\n'))}`;
+  }
+
+  if (form && waBtn) {
+    waBtn.addEventListener('click', () => {
+      window.open(buildFormWaUrl(form), '_blank', 'noopener,noreferrer');
+    });
+  }
+
+  function showStatus(message: string, kind: 'success' | 'error' | 'info') {
+    if (!statusEl) return;
+    statusEl.textContent = message;
+    statusEl.className = 'rounded-[6px] px-3.5 py-2.5 text-sm font-medium';
+    if (kind === 'success') {
+      statusEl.classList.add('bg-[#E6F7EE]', 'text-[#115E3C]');
+    } else if (kind === 'error') {
+      statusEl.classList.add('bg-[#FEF2F2]', 'text-[#991B1B]');
+    } else {
+      statusEl.classList.add('bg-blue-tint', 'text-navy-ink');
+    }
+  }
+
+  if (form) {
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const data = new FormData(form);
+      const name = String(data.get('name') || '').trim();
+      const phone = String(data.get('phone') || '').trim();
+      const email = String(data.get('email') || '').trim();
+      const service = String(data.get('service') || '').trim();
+      const message = String(data.get('message') || '').trim();
+
+      if (!name || !phone || !email) {
+        showStatus('Please fill in your name, phone number, and email address.', 'error');
+        return;
+      }
+
+      const endpoint = (form.dataset.endpoint || '').trim();
+      const web3FormsKey = (form.dataset.web3formsKey || '').trim();
+
+      if (!endpoint || endpoint.includes('your-form-id')) {
+        showStatus('Opening WhatsApp with your appointment request...', 'info');
+        window.open(buildFormWaUrl(form), '_blank', 'noopener,noreferrer');
+        return;
+      }
+
+      if (submitBtn) submitBtn.disabled = true;
+      showStatus('Submitting your appointment request...', 'info');
+
+      try {
+        const payload: Record<string, string> = {
+          name,
+          phone,
+          email,
+          subject: service || 'Plumbing Appointment Request',
+          message,
+        };
+        if (web3FormsKey && !web3FormsKey.includes('your-web3forms')) {
+          payload.access_key = web3FormsKey;
+        }
+        const res = await fetch(endpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify(payload),
+        });
+        if (!res.ok) throw new Error('Submission error');
+        form.reset();
+        showStatus('Appointment request received! Our team will contact you shortly.', 'success');
+      } catch {
+        showStatus('Unable to submit online right now. Please call +263 776 477 958.', 'error');
+      } finally {
+        if (submitBtn) submitBtn.disabled = false;
+      }
+    });
+  }
+</script>

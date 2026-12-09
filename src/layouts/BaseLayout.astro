@@ -7,7 +7,7 @@ import '@fontsource/inter/600.css';
 import '@fontsource/inter/700.css';
 import '../styles/global.css';
 import { siteConfig } from '../data/siteConfig';
-import solarGeyserJobImg from '../assets/solar-geyser-job.jpg';
+import heroTechnicianImg from '../assets/hero-technician.png';
 
 interface Props {
   title?: string;
@@ -16,14 +16,13 @@ interface Props {
 }
 
 const {
-  title = `${siteConfig.business.name} | 24/7 Plumbers in Harare, Zimbabwe`,
+  title = `${siteConfig.business.name} | 24/7 Emergency Plumbing in Harare, Zimbabwe`,
   description = siteConfig.business.description,
   canonicalPath = '/',
 } = Astro.props;
 
 const canonicalUrl = new URL(canonicalPath, siteConfig.business.url).toString();
-const ogImageUrl = new URL(solarGeyserJobImg.src, siteConfig.business.url).toString();
-const offerCatalogServices = siteConfig.services.filter((s) => s.inOfferCatalog);
+const ogImageUrl = new URL(heroTechnicianImg.src, siteConfig.business.url).toString();
 
 const structuredData = {
   '@context': 'https://schema.org',
@@ -68,19 +67,18 @@ const structuredData = {
           closes: '23:59',
         },
       ],
-      areaServed: siteConfig.harareSuburbs.map((suburb) => ({
+      areaServed: siteConfig.harareSuburbsSchema.map((suburb) => ({
         '@type': 'Place',
         name: `${suburb}, Harare, Zimbabwe`,
       })),
       hasOfferCatalog: {
         '@type': 'OfferCatalog',
         name: 'Harare Residential & Commercial Plumbing Services',
-        itemListElement: offerCatalogServices.map((service) => ({
+        itemListElement: siteConfig.offerCatalogSchema.map((serviceName) => ({
           '@type': 'Offer',
           itemOffered: {
             '@type': 'Service',
-            name: service.title,
-            description: service.details,
+            name: serviceName,
             areaServed: 'Harare, Zimbabwe',
           },
         })),
@@ -113,11 +111,9 @@ const structuredData = {
     <meta name="theme-color" content="#0F2854" />
     <link rel="canonical" href={canonicalUrl} />
 
-    <!-- Favicons -->
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" sizes="32x32" />
     <link rel="icon" href="/favicon.ico" sizes="any" />
 
-    <!-- Open Graph -->
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="en_ZW" />
     <meta property="og:site_name" content={siteConfig.business.name} />
@@ -125,24 +121,21 @@ const structuredData = {
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonicalUrl} />
     <meta property="og:image" content={ogImageUrl} />
-    <meta property="og:image:alt" content="Twin rooftop solar geyser installation in Harare by Mugo Plumbing Solutions" />
+    <meta property="og:image:alt" content="Mugo Plumbing Solutions technician" />
 
-    <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImageUrl} />
 
-    <!-- Sitemap -->
     <link rel="sitemap" href="/sitemap-index.xml" />
 
-    <!-- Schema.org JSON-LD -->
     <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
   </head>
-  <body id="top" class="bg-white text-navy antialiased selection:bg-ice selection:text-navy">
+  <body id="top" class="bg-white text-navy-ink antialiased selection:bg-blue-tint selection:text-navy-ink">
     <a
       href="#main-content"
-      class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[200] focus:rounded focus:bg-navy focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white"
+      class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[200] focus:rounded-md focus:bg-navy-band focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white"
     >
       Skip to main content
     </a>

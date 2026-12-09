@@ -1,0 +1,166 @@
+---
+import { Image } from 'astro:assets';
+import plumber1 from '../assets/plumbers/plumber-1.png';
+import plumber2 from '../assets/plumbers/plumber-2.png';
+import plumber3 from '../assets/plumbers/plumber-3.png';
+import plumber4 from '../assets/plumbers/plumber-4.png';
+import plumber5 from '../assets/plumbers/plumber-5.png';
+import plumber6 from '../assets/plumbers/plumber-6.png';
+import plumber7 from '../assets/plumbers/plumber-7.png';
+import plumber8 from '../assets/plumbers/plumber-8.png';
+import plumber9 from '../assets/plumbers/plumber-9.png';
+import plumber10 from '../assets/plumbers/plumber-10.png';
+import { siteConfig, type PlumberProfile } from '../data/siteConfig';
+
+const plumberPhotoMap: Record<PlumberProfile['photoIndex'], ImageMetadata> = {
+  1: plumber1,
+  2: plumber2,
+  3: plumber3,
+  4: plumber4,
+  5: plumber5,
+  6: plumber6,
+  7: plumber7,
+  8: plumber8,
+  9: plumber9,
+  10: plumber10,
+};
+---
+
+<section id="plumbers" aria-labelledby="plumbers-heading" class="bg-white">
+  <div class="mx-auto flex max-w-[1440px] flex-col gap-[26px] px-5 py-14 sm:px-8 lg:px-20 lg:py-[76px]">
+    <!-- Directory Header -->
+    <div class="flex flex-col justify-between gap-4 lg:flex-row lg:items-center">
+      <div class="flex flex-col gap-[6px]">
+        <p class="text-[11px] font-bold leading-[16px] tracking-[1.3px] text-blue-brand">
+          03 / FIND LOCAL HELP
+        </p>
+        <h2
+          id="plumbers-heading"
+          class="font-heading text-[28px] font-extrabold leading-[1.12] tracking-[-0.035em] text-navy-ink sm:text-[34px] lg:text-[40px] lg:leading-[45px] lg:tracking-[-1.4px]"
+        >
+          Find a plumber near you.
+        </h2>
+        <p class="text-[14.5px] font-normal leading-[22px] text-ink-muted sm:text-[15px]">
+          Choose your area and browse plumbers by specialty.
+        </p>
+      </div>
+
+      <a
+        href="#book"
+        class="inline-flex w-fit items-center rounded-[7px] border border-border-subtle bg-white px-[16px] py-[10px] text-[13px] font-bold leading-[19px] text-navy-ink transition-colors hover:border-blue-brand hover:text-blue-brand"
+      >
+        Book an appointment &nbsp;↗
+      </a>
+    </div>
+
+    <!-- Service Areas Pills -->
+    <div class="flex flex-wrap items-center gap-[10px]" role="group" aria-label="Service areas">
+      {siteConfig.serviceAreas.map((area, index) => {
+        const isFirst = index === 0;
+        return (
+          <button
+            type="button"
+            data-area-pill={area}
+            aria-pressed={String(isFirst)}
+            class:list={[
+              'inline-flex items-center gap-2 rounded-[20px] px-[15px] py-[7px] text-[13px] font-semibold leading-[19px] transition-colors',
+              isFirst
+                ? 'bg-blue-tint text-blue-brand'
+                : 'bg-surface-subtle text-navy-ink hover:bg-blue-tint/70',
+            ]}
+          >
+            <span
+              data-area-dot
+              class:list={[isFirst ? 'inline' : 'hidden']}
+              aria-hidden="true"
+            >
+              ●
+            </span>
+            <span>{area}</span>
+          </button>
+        );
+      })}
+    </div>
+
+    <div class="h-px w-full bg-border-subtle" aria-hidden="true"></div>
+
+    <!-- Plumber Directory -->
+    <div class="flex flex-col gap-[15px]">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h3 class="font-heading text-[20px] font-extrabold leading-[28px] text-navy-ink sm:text-[22px] sm:leading-[32px]">
+          Top plumbers to book
+        </h3>
+        <p id="plumber-count-label" class="text-[11px] font-bold leading-[16px] tracking-[1.3px] text-ink-muted">
+          10 PLUMBER PROFILES
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 gap-[14px] sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5">
+        {siteConfig.plumbers.map((plumber) => (
+          <article
+            data-plumber-card
+            data-plumber-city={plumber.city}
+            class="flex flex-col overflow-hidden rounded-[10px] border border-border-subtle bg-white transition-shadow hover:shadow-sm"
+          >
+            <div class="aspect-[243/325] w-full overflow-hidden bg-surface-subtle">
+              <Image
+                src={plumberPhotoMap[plumber.photoIndex]}
+                alt={`${plumber.name} — ${plumber.specialty}`}
+                width={243}
+                height={325}
+                widths={[243, 360]}
+                sizes="(max-width: 639px) 100vw, (max-width: 1023px) 33vw, 243px"
+                loading="lazy"
+                decoding="async"
+                class="size-full object-cover object-top"
+              />
+            </div>
+            <div class="flex min-h-[100px] flex-col gap-[4px] px-[13px] py-[13px]">
+              <p class="text-[11px] font-semibold leading-[16px] text-status-green">
+                ● &nbsp;Available
+              </p>
+              <h4 class="font-sans text-[16px] font-bold leading-[23px] text-navy-ink">
+                {plumber.name}
+              </h4>
+              <p class="text-[13px] font-normal leading-[18px] text-ink-muted">
+                {plumber.specialty}
+              </p>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const areaPills = document.querySelectorAll<HTMLButtonElement>('[data-area-pill]');
+  const countLabel = document.getElementById('plumber-count-label');
+
+  areaPills.forEach((pill) => {
+    pill.addEventListener('click', () => {
+      const selectedArea = pill.dataset.areaPill || 'Harare';
+
+      areaPills.forEach((btn) => {
+        const isActive = btn === pill;
+        btn.setAttribute('aria-pressed', String(isActive));
+        btn.classList.toggle('bg-blue-tint', isActive);
+        btn.classList.toggle('text-blue-brand', isActive);
+        btn.classList.toggle('bg-surface-subtle', !isActive);
+        btn.classList.toggle('text-navy-ink', !isActive);
+        const dot = btn.querySelector('[data-area-dot]');
+        if (dot) {
+          dot.classList.toggle('inline', isActive);
+          dot.classList.toggle('hidden', !isActive);
+        }
+      });
+
+      if (countLabel) {
+        countLabel.textContent =
+          selectedArea === 'Harare'
+            ? '10 PLUMBER PROFILES'
+            : `10 PLUMBER PROFILES · ${selectedArea.toUpperCase()}`;
+      }
+    });
+  });
+</script>
