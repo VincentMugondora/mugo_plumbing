@@ -14,7 +14,7 @@ const rawPhotos: Record<TestimonialItem['photoKey'], ImageMetadata> = {
 };
 
 const testimonials = await Promise.all(
-  siteConfig.testimonials.map(async (item) => {
+  siteConfig.testimonials.map(async (item, index) => {
     const optimized = await getImage({
       src: rawPhotos[item.photoKey],
       width: 640,
@@ -24,18 +24,15 @@ const testimonials = await Promise.all(
       ...item,
       photoSrc: optimized.src,
       photoPos: item.photoKey === 'solarJob' ? '50% 28%' : '50% 50%',
+      isSpotlight: index % 2 === 0,
     };
   })
 );
-
-const initialPrev = testimonials[testimonials.length - 1];
-const initialCurr = testimonials[0];
-const initialNext = testimonials[1];
 ---
 
-<!-- Spotlight Testimonials Section -->
-<section id="reviews" aria-labelledby="reviews-heading" class="bg-[#F8FBFD]">
-  <div class="mx-auto max-w-[1280px] px-5 py-16 sm:px-8 lg:px-16 lg:py-[88px]">
+<!-- Infinite Scroll Spotlight Testimonials Section -->
+<section id="reviews" aria-labelledby="reviews-heading" class="overflow-hidden bg-[#F8FBFD]">
+  <div class="mx-auto max-w-[1280px] px-5 pt-16 sm:px-8 lg:px-16 lg:pt-[88px]">
     <!-- Centered Header Block -->
     <div class="mx-auto mb-12 max-w-xl text-center lg:mb-14">
       <span class="inline-flex items-center rounded-full border border-[#E2ECF4] bg-white px-4 py-1 text-[12px] font-semibold text-[#1C4D8D] shadow-2xs">
@@ -60,205 +57,116 @@ const initialNext = testimonials[1];
         </a>
       </div>
     </div>
+  </div>
 
-    <!-- 3-Card Spotlight Carousel Stage -->
-    <div
-      class="mx-auto grid max-w-[1040px] grid-cols-1 items-center gap-5 lg:grid-cols-12"
-      data-testimonials-carousel
-      data-testimonials={JSON.stringify(testimonials)}
-    >
-      <!-- Left Flank Card (Desktop — clickable to focus) -->
-      <article
-        data-t-flank-left
-        role="button"
-        tabindex="0"
-        aria-label="Focus previous testimonial"
-        class="hidden min-h-[300px] cursor-pointer flex-col justify-between rounded-[16px] border border-[#E6F0F7] bg-white/85 p-6 opacity-80 transition-all duration-300 hover:border-[#CBE2F2] hover:opacity-100 lg:col-span-4 lg:flex"
-      >
-        <div>
-          <div class="flex items-center justify-between gap-3">
-            <div class="flex items-center gap-3">
-              <div
-                data-t-l-avatar
-                class="flex size-10 shrink-0 items-center justify-center rounded-full bg-[#E2F2FA] text-xs font-bold text-[#0F2854]"
-              >
-                {initialPrev.initials}
-              </div>
-              <div>
-                <p data-t-l-name class="text-[13.5px] font-bold text-[#0F2854]">
-                  {initialPrev.name}
-                </p>
-                <p data-t-l-role class="text-[12px] text-ink-muted">
-                  {initialPrev.role}
-                </p>
-              </div>
-            </div>
-            <span class="text-[#4988C4]" aria-hidden="true">
-              <svg class="size-4" viewBox="0 0 24 24" fill="currentColor">
-                <path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm-1 14.5-4-4 1.4-1.4 2.6 2.6 5.6-5.6L18 9.5z" />
-              </svg>
-            </span>
-          </div>
-
-          <p class="mt-7 text-[13.5px] leading-[1.6] text-ink-muted">
-            <strong data-t-l-lead class="mb-1 block font-semibold text-[#0F2854]">
-              {initialPrev.lead}
-            </strong>
-            <span data-t-l-body>{initialPrev.body}</span>
-          </p>
-        </div>
-
-        <div class="mt-6 flex items-center justify-between pt-4 text-xs">
-          <span class="text-sm tracking-tight text-[#F59E0B]" aria-label="5 out of 5 stars">★★★★★</span>
-          <span data-t-l-date class="tabular-nums text-[#94A3B8]">{initialPrev.date}</span>
-        </div>
-      </article>
-
-      <!-- Center Spotlight Card with Straddling Arrows -->
-      <div class="relative lg:col-span-4">
-        <button
-          type="button"
-          data-t-prev
-          aria-label="Previous testimonial"
-          class="absolute -left-3 top-1/2 z-20 flex size-9 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-[#0F2854] text-white shadow-lg transition-colors hover:bg-[#1C4D8D] sm:-left-4"
+  <!-- Seamless Infinite Horizontal Scroll Track -->
+  <div
+    class="mugo-marquee-wrapper relative mx-auto max-w-[1440px] pb-16 pt-2 lg:pb-[88px]"
+    style="-webkit-mask-image: linear-gradient(to right, transparent 0%, black 7%, black 93%, transparent 100%); mask-image: linear-gradient(to right, transparent 0%, black 7%, black 93%, transparent 100%);"
+    aria-label="Client testimonials infinite carousel"
+  >
+    <div class="mugo-marquee-track items-center">
+      {[0, 1].map((dupIndex) => (
+        <div
+          class="flex shrink-0 items-center gap-5 pr-5"
+          aria-hidden={dupIndex === 1 ? 'true' : undefined}
         >
-          <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="m15 18-6-6 6-6" />
-          </svg>
-        </button>
+          {testimonials.map((item) =>
+            item.isSpotlight ? (
+              <!-- Tall Deep Navy Photo Spotlight Card -->
+              <article class="relative flex min-h-[372px] w-[310px] shrink-0 flex-col justify-between overflow-hidden rounded-[18px] bg-[#0F2854] text-white shadow-xl sm:w-[348px]">
+                <img
+                  src={item.photoSrc}
+                  alt={dupIndex === 0 ? item.photoAlt : ''}
+                  width="640"
+                  height="480"
+                  loading="lazy"
+                  decoding="async"
+                  style={`object-position: ${item.photoPos};`}
+                  class="absolute inset-0 h-full w-full object-cover"
+                />
+                <div
+                  class="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#0F2854]/85 via-[#0F2854]/55 to-[#0F2854]/92"
+                  aria-hidden="true"
+                ></div>
 
-        <article
-          data-t-spotlight-card
-          class="relative flex min-h-[378px] flex-col justify-between overflow-hidden rounded-[18px] bg-[#0F2854] text-white shadow-2xl transition-all duration-300"
-        >
-          <img
-            data-t-c-photo
-            src={initialCurr.photoSrc}
-            alt={initialCurr.photoAlt}
-            width="640"
-            height="480"
-            loading="lazy"
-            decoding="async"
-            style={`object-position: ${initialCurr.photoPos};`}
-            class="absolute inset-0 h-full w-full object-cover"
-          />
-          <div
-            class="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#0F2854]/85 via-[#0F2854]/55 to-[#0F2854]/92"
-            aria-hidden="true"
-          ></div>
+                <div class="relative z-10 flex items-start justify-between gap-3 p-6">
+                  <div>
+                    <p class="font-heading text-[17px] font-bold leading-tight text-white">
+                      {item.name}
+                    </p>
+                    <p class="mt-0.5 text-[12.5px] text-[#BDE8F5]">
+                      {item.role}
+                    </p>
+                  </div>
+                  <span
+                    class="flex size-8 shrink-0 items-center justify-center rounded-[8px] bg-white text-[#1C4D8D] shadow-sm"
+                    title="Verified Harare Client"
+                  >
+                    <svg class="size-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                      <path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm-1 14.5-4-4 1.4-1.4 2.6 2.6 5.6-5.6L18 9.5z" />
+                    </svg>
+                  </span>
+                </div>
 
-          <!-- Top Row -->
-          <div class="relative z-10 flex items-start justify-between gap-3 p-6">
-            <div>
-              <p data-t-c-name class="font-heading text-[17px] font-bold leading-tight text-white">
-                {initialCurr.name}
-              </p>
-              <p data-t-c-role class="mt-0.5 text-[12.5px] text-[#BDE8F5]">
-                {initialCurr.role}
-              </p>
-            </div>
-            <span
-              class="flex size-8 shrink-0 items-center justify-center rounded-[8px] bg-white text-[#1C4D8D] shadow-sm"
-              title="Verified Harare Client"
-            >
-              <svg class="size-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                <path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm-1 14.5-4-4 1.4-1.4 2.6 2.6 5.6-5.6L18 9.5z" />
-              </svg>
-            </span>
-          </div>
+                <div class="relative z-10 my-auto px-6">
+                  <div
+                    class="mb-4 inline-flex size-10 items-center justify-center rounded-full bg-white text-[#0F2854] shadow-md"
+                    aria-hidden="true"
+                  >
+                    <svg class="size-4" viewBox="0 0 24 24" fill="currentColor">
+                      <path d="M7.17 6A5.17 5.17 0 0 0 2 11.17V18h6v-6H5.17a2.17 2.17 0 0 1 2-2.16V6zm10 0A5.17 5.17 0 0 0 12 11.17V18h6v-6h-2.83a2.17 2.17 0 0 1 2-2.16V6z" />
+                    </svg>
+                  </div>
+                  <p class="text-[14.5px] font-medium leading-[1.6] text-white">
+                    {item.spotlightQuote}
+                  </p>
+                </div>
 
-          <!-- Center Featured Quote -->
-          <div class="relative z-10 my-auto px-6">
-            <div class="mb-4 inline-flex size-10 items-center justify-center rounded-full bg-white text-[#0F2854] shadow-md" aria-hidden="true">
-              <svg class="size-4" viewBox="0 0 24 24" fill="currentColor">
-                <path d="M7.17 6A5.17 5.17 0 0 0 2 11.17V18h6v-6H5.17a2.17 2.17 0 0 1 2-2.16V6zm10 0A5.17 5.17 0 0 0 12 11.17V18h6v-6h-2.83a2.17 2.17 0 0 1 2-2.16V6z" />
-              </svg>
-            </div>
-            <p data-t-c-quote class="text-[14.5px] font-medium leading-[1.6] text-white">
-              {initialCurr.spotlightQuote}
-            </p>
-          </div>
+                <div class="relative z-10 flex items-center justify-between px-6 pb-5 pt-4 text-xs">
+                  <span class="text-base tracking-tight text-[#FBBF24]" aria-label="5 out of 5 stars">
+                    ★★★★★
+                  </span>
+                  <span class="font-medium tabular-nums text-white/85">{item.date}</span>
+                </div>
+              </article>
+            ) : (
+              <!-- Crisp White Review Card -->
+              <article class="flex min-h-[320px] w-[300px] shrink-0 flex-col justify-between rounded-[16px] border border-[#E6F0F7] bg-white p-6 shadow-xs sm:w-[336px]">
+                <div>
+                  <div class="flex items-center justify-between gap-3">
+                    <div class="flex items-center gap-3">
+                      <div class="flex size-10 shrink-0 items-center justify-center rounded-full bg-[#E2F2FA] text-xs font-bold text-[#0F2854]">
+                        {item.initials}
+                      </div>
+                      <div>
+                        <p class="text-[13.5px] font-bold text-[#0F2854]">{item.name}</p>
+                        <p class="text-[12px] text-ink-muted">{item.role}</p>
+                      </div>
+                    </div>
+                    <span class="text-[#4988C4]" aria-hidden="true">
+                      <svg class="size-4" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm-1 14.5-4-4 1.4-1.4 2.6 2.6 5.6-5.6L18 9.5z" />
+                      </svg>
+                    </span>
+                  </div>
 
-          <!-- Bottom Row -->
-          <div class="relative z-10 flex items-center justify-between px-6 pb-5 pt-4 text-xs">
-            <span class="text-base tracking-tight text-[#FBBF24]" aria-label="5 out of 5 stars">★★★★★</span>
-            <span data-t-c-date class="font-medium tabular-nums text-white/85">{initialCurr.date}</span>
-          </div>
-        </article>
+                  <p class="mt-7 text-[13.5px] leading-[1.6] text-ink-muted">
+                    <strong class="mb-1 block font-semibold text-[#0F2854]">{item.lead}</strong>
+                    <span>{item.body}</span>
+                  </p>
+                </div>
 
-        <button
-          type="button"
-          data-t-next
-          aria-label="Next testimonial"
-          class="absolute -right-3 top-1/2 z-20 flex size-9 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-[#0F2854] text-white shadow-lg transition-colors hover:bg-[#1C4D8D] sm:-right-4"
-        >
-          <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="m9 18 6-6-6-6" />
-          </svg>
-        </button>
-      </div>
-
-      <!-- Right Flank Card (Desktop — clickable to focus) -->
-      <article
-        data-t-flank-right
-        role="button"
-        tabindex="0"
-        aria-label="Focus next testimonial"
-        class="hidden min-h-[300px] cursor-pointer flex-col justify-between rounded-[16px] border border-[#E6F0F7] bg-white/85 p-6 opacity-80 transition-all duration-300 hover:border-[#CBE2F2] hover:opacity-100 lg:col-span-4 lg:flex"
-      >
-        <div>
-          <div class="flex items-center justify-between gap-3">
-            <div class="flex items-center gap-3">
-              <div
-                data-t-r-avatar
-                class="flex size-10 shrink-0 items-center justify-center rounded-full bg-[#E2F2FA] text-xs font-bold text-[#0F2854]"
-              >
-                {initialNext.initials}
-              </div>
-              <div>
-                <p data-t-r-name class="text-[13.5px] font-bold text-[#0F2854]">
-                  {initialNext.name}
-                </p>
-                <p data-t-r-role class="text-[12px] text-ink-muted">
-                  {initialNext.role}
-                </p>
-              </div>
-            </div>
-            <span class="text-[#4988C4]" aria-hidden="true">
-              <svg class="size-4" viewBox="0 0 24 24" fill="currentColor">
-                <path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm-1 14.5-4-4 1.4-1.4 2.6 2.6 5.6-5.6L18 9.5z" />
-              </svg>
-            </span>
-          </div>
-
-          <p class="mt-7 text-[13.5px] leading-[1.6] text-ink-muted">
-            <strong data-t-r-lead class="mb-1 block font-semibold text-[#0F2854]">
-              {initialNext.lead}
-            </strong>
-            <span data-t-r-body>{initialNext.body}</span>
-          </p>
+                <div class="mt-6 flex items-center justify-between pt-4 text-xs">
+                  <span class="text-sm tracking-tight text-[#F59E0B]" aria-label="5 out of 5 stars">
+                    ★★★★★
+                  </span>
+                  <span class="tabular-nums text-[#94A3B8]">{item.date}</span>
+                </div>
+              </article>
+            )
+          )}
         </div>
-
-        <div class="mt-6 flex items-center justify-between pt-4 text-xs">
-          <span class="text-sm tracking-tight text-[#F59E0B]" aria-label="5 out of 5 stars">★★★★★</span>
-          <span data-t-r-date class="tabular-nums text-[#94A3B8]">{initialNext.date}</span>
-        </div>
-      </article>
-    </div>
-
-    <!-- Pagination Dots -->
-    <div class="mt-8 flex items-center justify-center gap-2" data-t-dots>
-      {testimonials.map((_, index) => (
-        <button
-          type="button"
-          data-t-dot={String(index)}
-          aria-label={`Show testimonial ${index + 1}`}
-          aria-current={index === 0 ? 'true' : 'false'}
-          class:list={[
-            'h-2 cursor-pointer rounded-full transition-all',
-            index === 0 ? 'w-6 bg-[#1C4D8D]' : 'w-2 bg-[#CBE2F2] hover:bg-[#4988C4]',
-          ]}
-        ></button>
       ))}
     </div>
   </div>
@@ -358,203 +266,3 @@ const initialNext = testimonials[1];
     </div>
   </div>
 </section>
-
-<script>
-  interface ClientTestimonial {
-    initials: string;
-    name: string;
-    role: string;
-    lead: string;
-    body: string;
-    spotlightQuote: string;
-    date: string;
-    photoSrc: string;
-    photoAlt: string;
-    photoPos: string;
-  }
-
-  const root = document.querySelector<HTMLElement>('[data-testimonials-carousel]');
-  if (root && root.dataset.testimonials) {
-    const items: ClientTestimonial[] = JSON.parse(root.dataset.testimonials);
-    let activeIdx = 0;
-    let timerId: number | null = null;
-    let isPaused = false;
-    let touchStartX = 0;
-    const INTERVAL_MS = 4500;
-    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-    const setText = (sel: string, val: string) => {
-      const el = root.querySelector<HTMLElement>(sel);
-      if (el) el.textContent = val;
-    };
-
-    const spotlightCard = root.querySelector<HTMLElement>('[data-t-spotlight-card]');
-    const leftFlank = root.querySelector<HTMLElement>('[data-t-flank-left]');
-    const rightFlank = root.querySelector<HTMLElement>('[data-t-flank-right]');
-    const dots = document.querySelectorAll<HTMLButtonElement>('[data-t-dot]');
-
-    const updateDom = () => {
-      const len = items.length;
-      const prev = items[(activeIdx - 1 + len) % len];
-      const curr = items[activeIdx];
-      const next = items[(activeIdx + 1) % len];
-
-      setText('[data-t-l-avatar]', prev.initials);
-      setText('[data-t-l-name]', prev.name);
-      setText('[data-t-l-role]', prev.role);
-      setText('[data-t-l-lead]', prev.lead);
-      setText('[data-t-l-body]', prev.body);
-      setText('[data-t-l-date]', prev.date);
-
-      setText('[data-t-c-name]', curr.name);
-      setText('[data-t-c-role]', curr.role);
-      setText('[data-t-c-quote]', curr.spotlightQuote);
-      setText('[data-t-c-date]', curr.date);
-
-      const photo = root.querySelector<HTMLImageElement>('[data-t-c-photo]');
-      if (photo) {
-        photo.src = curr.photoSrc;
-        photo.alt = curr.photoAlt;
-        photo.style.objectPosition = curr.photoPos;
-      }
-
-      setText('[data-t-r-avatar]', next.initials);
-      setText('[data-t-r-name]', next.name);
-      setText('[data-t-r-role]', next.role);
-      setText('[data-t-r-lead]', next.lead);
-      setText('[data-t-r-body]', next.body);
-      setText('[data-t-r-date]', next.date);
-
-      dots.forEach((dot, i) => {
-        const isActive = i === activeIdx;
-        dot.setAttribute('aria-current', String(isActive));
-        dot.className = isActive
-          ? 'h-2 w-6 cursor-pointer rounded-full bg-[#1C4D8D] transition-all duration-300'
-          : 'h-2 w-2 cursor-pointer rounded-full bg-[#CBE2F2] transition-all duration-300 hover:bg-[#4988C4]';
-      });
-    };
-
-    const goTo = (nextIdx: number, direction: 1 | -1 = 1) => {
-      const len = items.length;
-      activeIdx = ((nextIdx % len) + len) % len;
-
-      if (prefersReducedMotion || !spotlightCard) {
-        updateDom();
-        return;
-      }
-
-      const offset = direction > 0 ? '-10px' : '10px';
-      spotlightCard.style.opacity = '0.68';
-      spotlightCard.style.transform = `translateX(${offset}) scale(0.985)`;
-      if (leftFlank) leftFlank.style.opacity = '0.5';
-      if (rightFlank) rightFlank.style.opacity = '0.5';
-
-      window.setTimeout(() => {
-        updateDom();
-        spotlightCard.style.opacity = '1';
-        spotlightCard.style.transform = 'translateX(0) scale(1)';
-        if (leftFlank) leftFlank.style.opacity = '';
-        if (rightFlank) rightFlank.style.opacity = '';
-      }, 150);
-    };
-
-    const stopAuto = () => {
-      if (timerId !== null) {
-        window.clearInterval(timerId);
-        timerId = null;
-      }
-    };
-
-    const startAuto = () => {
-      if (prefersReducedMotion || isPaused) return;
-      stopAuto();
-      timerId = window.setInterval(() => {
-        if (!document.hidden && !isPaused) {
-          goTo(activeIdx + 1, 1);
-        }
-      }, INTERVAL_MS);
-    };
-
-    const manualStep = (dir: 1 | -1) => {
-      goTo(activeIdx + dir, dir);
-      startAuto();
-    };
-
-    root.querySelector<HTMLButtonElement>('[data-t-prev]')?.addEventListener('click', () => {
-      manualStep(-1);
-    });
-
-    root.querySelector<HTMLButtonElement>('[data-t-next]')?.addEventListener('click', () => {
-      manualStep(1);
-    });
-
-    leftFlank?.addEventListener('click', () => manualStep(-1));
-    leftFlank?.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter' || e.key === ' ') {
-        e.preventDefault();
-        manualStep(-1);
-      }
-    });
-
-    rightFlank?.addEventListener('click', () => manualStep(1));
-    rightFlank?.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter' || e.key === ' ') {
-        e.preventDefault();
-        manualStep(1);
-      }
-    });
-
-    dots.forEach((dot) => {
-      dot.addEventListener('click', () => {
-        const idx = Number(dot.dataset.tDot);
-        if (!Number.isNaN(idx) && idx !== activeIdx) {
-          goTo(idx, idx > activeIdx ? 1 : -1);
-          startAuto();
-        }
-      });
-    });
-
-    // Pause cleanly while reading/interacting, resume when leaving
-    root.addEventListener('mouseenter', () => {
-      isPaused = true;
-      stopAuto();
-    });
-    root.addEventListener('mouseleave', () => {
-      isPaused = false;
-      startAuto();
-    });
-    root.addEventListener('focusin', () => {
-      isPaused = true;
-      stopAuto();
-    });
-    root.addEventListener('focusout', () => {
-      isPaused = false;
-      startAuto();
-    });
-
-    // Touch swipe support on mobile
-    root.addEventListener(
-      'touchstart',
-      (e) => {
-        touchStartX = e.changedTouches[0]?.clientX ?? 0;
-        isPaused = true;
-        stopAuto();
-      },
-      { passive: true }
-    );
-    root.addEventListener(
-      'touchend',
-      (e) => {
-        const dx = (e.changedTouches[0]?.clientX ?? 0) - touchStartX;
-        if (Math.abs(dx) > 40) {
-          goTo(activeIdx + (dx < 0 ? 1 : -1), dx < 0 ? 1 : -1);
-        }
-        isPaused = false;
-        startAuto();
-      },
-      { passive: true }
-    );
-
-    startAuto();
-  }
-</script>

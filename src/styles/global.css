@@ -71,3 +71,23 @@
     animation: heroFadeUp 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both;
   }
 }
+
+@keyframes mugo-infinite-scroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.mugo-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: mugo-infinite-scroll 28s linear infinite;
+  will-change: transform;
+}
+
+.mugo-marquee-wrapper:hover .mugo-marquee-track {
+  animation-play-state: paused;
+}
