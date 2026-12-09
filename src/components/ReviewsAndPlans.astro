@@ -1,0 +1,164 @@
+---
+import { Image } from 'astro:assets';
+import reviewerGabriel from '../assets/reviewer-gabriel.png';
+import { siteConfig } from '../data/siteConfig';
+---
+
+<section id="plans" aria-labelledby="plans-heading" class="bg-tint-ice/20">
+  <div class="mx-auto flex max-w-[1440px] flex-col gap-12 px-5 py-14 sm:px-8 sm:py-16 lg:px-20 lg:py-[74px]">
+    <!-- 04 / Client Reviews Banner (Matching Figma Structure) -->
+    <div class="rounded-[12px] border border-cyan-water/25 bg-tint-ice/30 p-6 sm:p-8">
+      <div class="flex flex-col justify-between gap-6 lg:flex-row lg:items-center">
+        <div>
+          <p class="text-xs font-bold uppercase tracking-[0.12em] text-royal">
+            04 / CLIENT REVIEWS
+          </p>
+          <h2 class="mt-1.5 font-heading text-[26px] font-extrabold leading-tight text-navy sm:text-[30px]">
+            What Harare customers say
+          </h2>
+          <p class="mt-1 text-[15px] text-ink-muted">
+            Verified residential and commercial feedback across Harare suburbs before you book.
+          </p>
+        </div>
+
+        <div class="flex items-center gap-3.5 rounded-[10px] bg-white/85 px-4 py-3 shadow-xs">
+          <Image
+            src={reviewerGabriel}
+            alt="Gabriel Bennet, Avondale homeowner"
+            width={52}
+            height={52}
+            loading="lazy"
+            decoding="async"
+            class="size-[52px] shrink-0 rounded-full object-cover"
+          />
+          <div>
+            <p class="font-heading text-base font-extrabold text-navy">
+              {siteConfig.testimonials[0].name}
+            </p>
+            <p class="text-xs font-medium text-ink-muted">
+              {siteConfig.testimonials[0].role} · {siteConfig.testimonials[0].suburb}
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-6 grid grid-cols-1 gap-4 md:grid-cols-3">
+        {siteConfig.testimonials.map((item) => (
+          <blockquote class="flex flex-col justify-between rounded-[10px] border border-border-subtle/80 bg-white p-5">
+            <p class="text-sm leading-relaxed text-ink-muted">“{item.quote}”</p>
+            <footer class="mt-4 border-t border-border-subtle pt-3 text-xs">
+              <span class="font-bold text-navy">{item.name}</span>
+              <span class="text-ink-muted"> · {item.suburb}</span>
+            </footer>
+          </blockquote>
+        ))}
+      </div>
+    </div>
+
+    <!-- 05 / Monthly Maintenance Plans -->
+    <div>
+      <div>
+        <p class="text-xs font-bold uppercase tracking-[0.12em] text-royal">
+          05 / MONTHLY MAINTENANCE
+        </p>
+        <h2
+          id="plans-heading"
+          class="mt-2 font-heading text-[34px] font-extrabold leading-[1.1] tracking-[-0.04em] text-navy sm:text-[42px] lg:text-[48px]"
+        >
+          Pick a maintenance plan.
+        </h2>
+        <p class="mt-2 text-base text-ink-muted sm:text-[17px]">
+          Compare monthly prices and preventative coverage for Harare homes and commercial sites.
+        </p>
+      </div>
+
+      <div class="mt-7 grid grid-cols-1 gap-5 lg:grid-cols-3">
+        {siteConfig.maintenancePlans.map((plan) => (
+          <article
+            class:list={[
+              'flex flex-col justify-between rounded-[10px] border p-7',
+              plan.highlighted
+                ? 'border-navy bg-navy text-white shadow-md'
+                : 'border-border-subtle bg-white text-navy',
+            ]}
+          >
+            <div>
+              <p
+                class:list={[
+                  'text-xs font-bold uppercase tracking-[0.12em]',
+                  plan.highlighted ? 'text-tint-ice' : 'text-royal',
+                ]}
+              >
+                {plan.code}
+              </p>
+
+              <h3 class="mt-3 font-heading text-[23px] font-extrabold">
+                {plan.name}
+              </h3>
+
+              <div class="mt-4 flex items-baseline gap-1.5">
+                <span class="font-heading text-[44px] font-extrabold leading-none tracking-[-0.04em]">
+                  ${plan.priceUsd}
+                </span>
+                <span
+                  class:list={[
+                    'text-sm font-medium',
+                    plan.highlighted ? 'text-tint-ice/80' : 'text-ink-muted',
+                  ]}
+                >
+                  {plan.cadence}
+                </span>
+              </div>
+
+              <div
+                class:list={[
+                  'my-5 h-px w-full',
+                  plan.highlighted ? 'bg-cyan-water/35' : 'bg-border-subtle',
+                ]}
+                aria-hidden="true"
+              ></div>
+
+              <ul class="flex flex-col gap-2.5 text-[15px]">
+                {plan.benefits.map((benefit) => (
+                  <li
+                    class:list={[
+                      'flex items-start gap-2.5 font-medium',
+                      plan.highlighted ? 'text-tint-ice/90' : 'text-ink-muted',
+                    ]}
+                  >
+                    <span
+                      class:list={[
+                        'font-bold',
+                        plan.highlighted ? 'text-cyan-water' : 'text-royal',
+                      ]}
+                      aria-hidden="true"
+                    >
+                      ✓
+                    </span>
+                    <span>{benefit}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div class="mt-7">
+              <a
+                href="#book"
+                data-prefill-service={`${plan.name} ($${plan.priceUsd}/month)`}
+                class:list={[
+                  'inline-flex items-center gap-2 rounded-[7px] px-5 py-3 text-sm font-bold transition-colors',
+                  plan.highlighted
+                    ? 'bg-cyan-water text-white hover:bg-royal'
+                    : 'border border-border-subtle bg-white text-navy hover:border-cyan-water hover:bg-tint-ice/20',
+                ]}
+              >
+                <span>{plan.ctaLabel}</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>

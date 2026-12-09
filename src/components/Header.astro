@@ -1,0 +1,159 @@
+---
+import { siteConfig, buildWhatsAppUrl } from '../data/siteConfig';
+
+const whatsappHref = buildWhatsAppUrl(
+  'Hello Mugo Plumbing Solutions, I need a plumber in Harare.'
+);
+---
+
+<header class="sticky top-0 z-40 w-full bg-white shadow-[0_1px_0_0_#D7E0EA]">
+  <!-- Top 24/7 Emergency Bar -->
+  <div class="bg-navy text-white">
+    <div class="mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-2 px-5 py-2.5 text-xs sm:px-8 lg:px-20">
+      <p class="font-bold uppercase tracking-[0.12em] text-tint-ice">
+        LOCAL PLUMBING FOR HOMES &amp; BUSINESSES · BANK ST, HARARE
+      </p>
+      <a
+        href={siteConfig.business.phoneHref}
+        class="inline-flex items-center gap-2 font-semibold text-white transition-colors hover:text-tint-ice"
+      >
+        <span class="inline-block size-2 rounded-full bg-cyan-water" aria-hidden="true"></span>
+        <span>24/7 emergency help</span>
+        <span aria-hidden="true">·</span>
+        <span class="font-bold tracking-wide">{siteConfig.business.phoneDisplay}</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- Main Navigation Bar -->
+  <div class="mx-auto flex max-w-[1440px] items-center justify-between gap-4 px-5 py-3.5 sm:px-8 lg:px-20 lg:py-4">
+    <a href="#top" class="shrink-0 focus-visible:rounded-md" aria-label="Mugo Plumbing Solutions Home">
+      <img
+        src="/logo.svg"
+        alt="Mugo Plumbing Solutions"
+        width="160"
+        height="48"
+        class="h-10 w-auto sm:h-11"
+        decoding="async"
+      />
+    </a>
+
+    <nav aria-label="Primary navigation" class="hidden items-center gap-7 lg:flex">
+      {siteConfig.navLinks.map((link, index) => (
+        <a
+          href={link.href}
+          class:list={[
+            'text-[15px] transition-colors',
+            index === 0
+              ? 'font-bold text-royal hover:text-navy'
+              : 'font-medium text-navy hover:text-royal',
+          ]}
+        >
+          {link.label}
+        </a>
+      ))}
+    </nav>
+
+    <div class="hidden items-center gap-3 lg:flex">
+      <a
+        href={siteConfig.business.phoneHref}
+        class="rounded-[7px] px-3 py-2 text-sm font-semibold text-navy transition-colors hover:text-royal"
+      >
+        {siteConfig.business.phoneDisplay}
+      </a>
+      <a
+        href="#book"
+        class="inline-flex items-center gap-1.5 rounded-[7px] bg-royal px-5 py-3 text-[15px] font-bold text-white transition-colors hover:bg-royal-hover"
+      >
+        <span>Book a plumber</span>
+        <span aria-hidden="true">↗</span>
+      </a>
+    </div>
+
+    <!-- Mobile Menu Button -->
+    <button
+      id="mobile-menu-toggle"
+      type="button"
+      class="inline-flex items-center justify-center rounded-[7px] border border-border-subtle p-2.5 text-navy transition-colors hover:border-cyan-water hover:bg-tint-ice/20 lg:hidden"
+      aria-controls="mobile-nav-drawer"
+      aria-expanded="false"
+      aria-label="Open navigation menu"
+    >
+      <svg id="menu-icon-open" class="size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+        <path d="M4 7h16M4 12h16M4 17h16" />
+      </svg>
+      <svg id="menu-icon-close" class="hidden size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+        <path d="M6 6l12 12M18 6L6 18" />
+      </svg>
+    </button>
+  </div>
+
+  <!-- Mobile Nav Drawer -->
+  <div
+    id="mobile-nav-drawer"
+    class="hidden border-t border-border-subtle bg-white px-5 pb-6 pt-4 shadow-lg lg:hidden"
+  >
+    <nav aria-label="Mobile navigation" class="flex flex-col gap-1">
+      {siteConfig.navLinks.map((link) => (
+        <a
+          href={link.href}
+          data-mobile-nav-link
+          class="rounded-[7px] px-3 py-2.5 text-base font-semibold text-navy transition-colors hover:bg-tint-ice/25 hover:text-royal"
+        >
+          {link.label}
+        </a>
+      ))}
+    </nav>
+    <div class="mt-4 grid grid-cols-1 gap-2.5 border-t border-border-subtle pt-4 sm:grid-cols-2">
+      <a
+        href="#book"
+        data-mobile-nav-link
+        class="inline-flex items-center justify-center gap-1.5 rounded-[7px] bg-royal px-4 py-3 text-sm font-bold text-white transition-colors hover:bg-royal-hover"
+      >
+        <span>Request a Quote</span>
+        <span aria-hidden="true">↗</span>
+      </a>
+      <a
+        href={whatsappHref}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex items-center justify-center gap-2 rounded-[7px] bg-whatsapp px-4 py-3 text-sm font-bold text-navy transition-colors hover:bg-whatsapp-hover"
+      >
+        <span>WhatsApp Dispatch</span>
+      </a>
+    </div>
+  </div>
+</header>
+
+<script>
+  const toggleBtn = document.getElementById('mobile-menu-toggle');
+  const drawer = document.getElementById('mobile-nav-drawer');
+  const iconOpen = document.getElementById('menu-icon-open');
+  const iconClose = document.getElementById('menu-icon-close');
+
+  if (toggleBtn && drawer && iconOpen && iconClose) {
+    const setOpen = (isOpen: boolean) => {
+      drawer.classList.toggle('hidden', !isOpen);
+      iconOpen.classList.toggle('hidden', isOpen);
+      iconClose.classList.toggle('hidden', !isOpen);
+      toggleBtn.setAttribute('aria-expanded', String(isOpen));
+      toggleBtn.setAttribute('aria-label', isOpen ? 'Close navigation menu' : 'Open navigation menu');
+    };
+
+    toggleBtn.addEventListener('click', () => {
+      const expanded = toggleBtn.getAttribute('aria-expanded') === 'true';
+      setOpen(!expanded);
+    });
+
+    drawer.querySelectorAll('[data-mobile-nav-link]').forEach((el) => {
+      el.addEventListener('click', () => setOpen(false));
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && toggleBtn.getAttribute('aria-expanded') === 'true') {
+        setOpen(false);
+        toggleBtn.focus();
+      }
+    });
+  }
+</script>
