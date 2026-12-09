@@ -33,6 +33,19 @@ export interface MaintenancePlan {
   ctaLabel: string;
 }
 
+export interface TestimonialItem {
+  id: string;
+  initials: string;
+  name: string;
+  role: string;
+  lead: string;
+  body: string;
+  spotlightQuote: string;
+  date: string;
+  photoKey: 'solarJob' | 'drains' | 'burst' | 'borehole';
+  photoAlt: string;
+}
+
 export interface FaqItem {
   id: string;
   question: string;
@@ -252,6 +265,61 @@ export const siteConfig = {
     { id: 'chris-black', name: 'Chris Black', specialty: 'Leak repair', city: 'Chinhoyi', photoIndex: 9, available: true },
     { id: 'linda-brown', name: 'Linda Brown', specialty: 'Bathroom remodeling', city: 'Harare', photoIndex: 10, available: true },
   ] satisfies PlumberProfile[],
+
+  testimonials: [
+    {
+      id: 'tendai-borrowdale',
+      initials: 'TM',
+      name: 'Tendai M.',
+      role: 'Borrowdale · Solar Geyser',
+      lead: '“Isolated the leak in 35 minutes.”',
+      body: 'Our solar geyser split on a Sunday evening in Borrowdale. Mugo isolated the line fast and finished the repair at the exact quote given.',
+      spotlightQuote:
+        '“Our solar geyser split on a Sunday evening in Borrowdale. Mugo isolated the line in 35 minutes and finished the repair at the exact quote given.”',
+      date: '08/12/2025',
+      photoKey: 'solarJob',
+      photoAlt: 'Mugo Plumbing solar geyser copper pipework installation in Harare',
+    },
+    {
+      id: 'farai-mt-pleasant',
+      initials: 'FN',
+      name: 'Farai N.',
+      role: 'Mount Pleasant · Drain Clearing',
+      lead: '“Cleared in under an hour, zero mess.”',
+      body: 'Unblocked our main kitchen gully trap without digging up the paving and left the driveway cleaner than they found it.',
+      spotlightQuote:
+        '“Unblocked our main kitchen gully trap in Mount Pleasant in under an hour—no digging, upfront quote, and spotless handover.”',
+      date: '02/12/2025',
+      photoKey: 'drains',
+      photoAlt: 'Clean under-sink stainless steel kitchen trap pipework',
+    },
+    {
+      id: 'chipo-greendale',
+      initials: 'CT',
+      name: 'Chipo T.',
+      role: 'Greendale · Burst Main',
+      lead: '“Upfront written quote, no surprises.”',
+      body: 'Our driveway supply pipe burst before work. The Bank St crew arrived with copper and PPR spares ready and tested the pressure live.',
+      spotlightQuote:
+        '“Our driveway supply pipe burst early morning in Greendale. The Bank St van arrived stocked with copper and PPR spares and fixed it in one visit.”',
+      date: '26/11/2025',
+      photoKey: 'burst',
+      photoAlt: 'Newly installed copper plumbing pipes and brass shutoff valves',
+    },
+    {
+      id: 'rumbidzai-avondale',
+      initials: 'RK',
+      name: 'Rumbidzai K.',
+      role: 'Avondale · JoJo & Booster',
+      lead: '“Steady house pressure from day one.”',
+      body: 'Connected our 5,000L JoJo tank and booster pump cleanly with neat PPR piping and zero vibration inside the house.',
+      spotlightQuote:
+        '“Connected our 5,000L JoJo tank and stainless booster pump in Avondale with neat PPR pipework and automatic switchover.”',
+      date: '14/11/2025',
+      photoKey: 'borehole',
+      photoAlt: 'Green JoJo water tank and stainless steel booster pump setup',
+    },
+  ] satisfies TestimonialItem[],
 
   maintenancePlans: [
     {
