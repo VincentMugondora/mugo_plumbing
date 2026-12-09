@@ -30,24 +30,24 @@ const plumberPhotoMap: Record<PlumberProfile['photoIndex'], ImageMetadata> = {
   <div class="mx-auto flex max-w-[1440px] flex-col gap-[26px] px-5 py-14 sm:px-8 lg:px-20 lg:py-[76px]">
     <!-- Directory Header -->
     <div class="flex flex-col justify-between gap-4 lg:flex-row lg:items-center">
-      <div class="flex flex-col gap-[8px]">
-        <p class="text-[12px] font-bold leading-[17px] tracking-[1.44px] text-blue-brand">
+      <div class="flex flex-col gap-[6px]">
+        <p class="text-[11px] font-bold leading-[16px] tracking-[1.3px] text-blue-brand">
           03 / FIND LOCAL HELP
         </p>
         <h2
           id="plumbers-heading"
-          class="font-heading text-[36px] font-extrabold leading-[1.1] tracking-[-0.04em] text-navy-ink sm:text-[44px] lg:text-[50px] lg:leading-[55px] lg:tracking-[-2px]"
+          class="font-heading text-[28px] font-extrabold leading-[1.12] tracking-[-0.035em] text-navy-ink sm:text-[34px] lg:text-[40px] lg:leading-[45px] lg:tracking-[-1.4px]"
         >
           Find a plumber near you.
         </h2>
-        <p class="text-[16px] font-normal leading-[25px] text-ink-muted sm:text-[17px]">
+        <p class="text-[14.5px] font-normal leading-[22px] text-ink-muted sm:text-[15px]">
           Choose your area and browse plumbers by specialty.
         </p>
       </div>
 
       <a
         href="#book"
-        class="inline-flex w-fit items-center rounded-[7px] border border-border-subtle bg-white px-[18px] py-[12px] text-[14px] font-bold leading-[20px] text-navy-ink transition-colors hover:border-blue-brand hover:text-blue-brand"
+        class="inline-flex w-fit items-center rounded-[7px] border border-border-subtle bg-white px-[16px] py-[10px] text-[13px] font-bold leading-[19px] text-navy-ink transition-colors hover:border-blue-brand hover:text-blue-brand"
       >
         Book an appointment &nbsp;↗
       </a>
@@ -63,10 +63,10 @@ const plumberPhotoMap: Record<PlumberProfile['photoIndex'], ImageMetadata> = {
             data-area-pill={area}
             aria-pressed={String(isFirst)}
             class:list={[
-              'inline-flex items-center gap-2 rounded-[20px] px-[17px] py-[9px] text-[14px] font-semibold leading-[20px] transition-colors',
+              'inline-flex items-center gap-2 rounded-[20px] px-[15px] py-[7px] text-[13px] font-semibold leading-[19px] transition-colors',
               isFirst
                 ? 'bg-blue-tint text-blue-brand'
-                : 'bg-warm-band text-navy-ink hover:bg-blue-tint/70',
+                : 'bg-surface-subtle text-navy-ink hover:bg-blue-tint/70',
             ]}
           >
             <span
@@ -87,10 +87,10 @@ const plumberPhotoMap: Record<PlumberProfile['photoIndex'], ImageMetadata> = {
     <!-- Plumber Directory -->
     <div class="flex flex-col gap-[15px]">
       <div class="flex flex-wrap items-center justify-between gap-2">
-        <h3 class="font-heading text-[24px] font-extrabold leading-[34px] text-navy-ink sm:text-[26px] sm:leading-[38px]">
+        <h3 class="font-heading text-[20px] font-extrabold leading-[28px] text-navy-ink sm:text-[22px] sm:leading-[32px]">
           Top plumbers to book
         </h3>
-        <p id="plumber-count-label" class="text-[12px] font-bold leading-[17px] tracking-[1.44px] text-ink-muted">
+        <p id="plumber-count-label" class="text-[11px] font-bold leading-[16px] tracking-[1.3px] text-ink-muted">
           10 PLUMBER PROFILES
         </p>
       </div>
@@ -102,7 +102,7 @@ const plumberPhotoMap: Record<PlumberProfile['photoIndex'], ImageMetadata> = {
             data-plumber-city={plumber.city}
             class="flex flex-col overflow-hidden rounded-[10px] border border-border-subtle bg-white transition-shadow hover:shadow-sm"
           >
-            <div class="aspect-[243/325] w-full overflow-hidden bg-warm-band">
+            <div class="aspect-[243/325] w-full overflow-hidden bg-surface-subtle">
               <Image
                 src={plumberPhotoMap[plumber.photoIndex]}
                 alt={`${plumber.name} — ${plumber.specialty}`}
@@ -115,14 +115,14 @@ const plumberPhotoMap: Record<PlumberProfile['photoIndex'], ImageMetadata> = {
                 class="size-full object-cover object-top"
               />
             </div>
-            <div class="flex min-h-[113px] flex-col gap-[5px] px-[14px] py-[15px]">
-              <p class="text-[12px] font-semibold leading-[17px] text-status-green">
+            <div class="flex min-h-[100px] flex-col gap-[4px] px-[13px] py-[13px]">
+              <p class="text-[11px] font-semibold leading-[16px] text-status-green">
                 ● &nbsp;Available
               </p>
-              <h4 class="font-sans text-[19px] font-bold leading-[28px] text-navy-ink">
+              <h4 class="font-sans text-[16px] font-bold leading-[23px] text-navy-ink">
                 {plumber.name}
               </h4>
-              <p class="text-[14px] font-normal leading-[20px] text-ink-muted">
+              <p class="text-[13px] font-normal leading-[18px] text-ink-muted">
                 {plumber.specialty}
               </p>
             </div>
@@ -146,7 +146,7 @@ const plumberPhotoMap: Record<PlumberProfile['photoIndex'], ImageMetadata> = {
         btn.setAttribute('aria-pressed', String(isActive));
         btn.classList.toggle('bg-blue-tint', isActive);
         btn.classList.toggle('text-blue-brand', isActive);
-        btn.classList.toggle('bg-warm-band', !isActive);
+        btn.classList.toggle('bg-surface-subtle', !isActive);
         btn.classList.toggle('text-navy-ink', !isActive);
         const dot = btn.querySelector('[data-area-dot]');
         if (dot) {

@@ -22,18 +22,18 @@ const iconMap: Record<ServiceItem['iconKey'], ImageMetadata> = {
   <div class="mx-auto flex max-w-[1440px] flex-col gap-[28px] px-5 py-14 sm:px-8 lg:px-20 lg:py-[78px]">
     <!-- Services Heading -->
     <div class="flex flex-col justify-between gap-4 lg:flex-row lg:items-center">
-      <div class="flex flex-col gap-[7px]">
-        <p class="text-[12px] font-bold leading-[17px] tracking-[1.44px] text-blue-brand">
+      <div class="flex flex-col gap-[6px]">
+        <p class="text-[11px] font-bold leading-[16px] tracking-[1.3px] text-blue-brand">
           01 / WHAT WE FIX
         </p>
         <h2
           id="services-heading"
-          class="font-heading text-[36px] font-extrabold leading-[1.1] tracking-[-0.04em] text-navy-ink sm:text-[44px] lg:text-[50px] lg:leading-[55px] lg:tracking-[-2px]"
+          class="font-heading text-[28px] font-extrabold leading-[1.12] tracking-[-0.035em] text-navy-ink sm:text-[34px] lg:text-[40px] lg:leading-[45px] lg:tracking-[-1.4px]"
         >
           Plumbing that works.
         </h2>
       </div>
-      <p class="max-w-[430px] text-[16px] font-normal leading-[25px] text-ink-muted sm:text-[17px]">
+      <p class="max-w-[410px] text-[14.5px] font-normal leading-[22px] text-ink-muted sm:text-[15px]">
         Get the right help for a leaky pipe, a stubborn drain, or a full installation.
       </p>
     </div>
@@ -60,23 +60,23 @@ const iconMap: Record<ServiceItem['iconKey'], ImageMetadata> = {
               aria-hidden="true"
               class="size-[23px] shrink-0"
             />
-            <span class="text-[12px] font-bold leading-[17px] tracking-[1.44px] text-ink-muted">
+            <span class="text-[11px] font-bold leading-[16px] tracking-[1.3px] text-ink-muted">
               {service.number}
             </span>
           </div>
 
-          <h3 class="font-heading text-[21px] font-extrabold leading-[31px] text-navy-ink sm:text-[23px] sm:leading-[33px]">
+          <h3 class="font-heading text-[18px] font-extrabold leading-[25px] text-navy-ink sm:text-[19px] sm:leading-[27px]">
             {service.title}
           </h3>
 
-          <p class="text-[15px] font-normal leading-[22px] text-ink-muted">
+          <p class="text-[13.5px] font-normal leading-[21px] text-ink-muted sm:text-[14px]">
             {service.description}
           </p>
 
           <a
             href="#book"
             data-prefill-service={service.title}
-            class="mt-auto inline-flex items-center text-[14px] font-bold leading-[20px] text-blue-brand transition-colors group-hover:text-navy-ink"
+            class="mt-auto inline-flex items-center text-[13px] font-bold leading-[19px] text-blue-brand transition-colors group-hover:text-navy-ink"
           >
             Explore service &nbsp;↗
           </a>

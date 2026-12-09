@@ -10,21 +10,21 @@ import { siteConfig } from '../data/siteConfig';
     <div class="mx-auto flex max-w-[1440px] flex-col items-center gap-8 px-5 py-10 sm:px-8 lg:flex-row lg:gap-[32px] lg:px-20 lg:py-[34px]">
       <!-- Left Copy -->
       <div class="flex w-full flex-1 flex-col items-start gap-[22px] lg:pr-5">
-        <div class="inline-flex items-center rounded-[4px] bg-blue-tint px-[11px] py-[8px]">
-          <p class="text-[12px] font-bold leading-[17px] tracking-[1.44px] text-blue-brand">
+        <div class="inline-flex items-center rounded-[4px] bg-blue-tint px-[10px] py-[6px]">
+          <p class="text-[11px] font-bold leading-[16px] tracking-[1.3px] text-blue-brand">
             ● &nbsp;24/7 EMERGENCY PLUMBING
           </p>
         </div>
 
         <h1
           id="hero-heading"
-          class="font-heading text-[38px] font-extrabold leading-[1.09] tracking-[-0.04em] sm:text-[52px] xl:text-[64px] xl:leading-[70px] xl:tracking-[-2.56px]"
+          class="font-heading text-[32px] font-extrabold leading-[1.1] tracking-[-0.035em] sm:text-[42px] xl:text-[52px] xl:leading-[58px] xl:tracking-[-1.8px]"
         >
           <span class="block text-navy-ink">Precision plumbing,</span>
           <span class="block text-blue-brand">trusted traditions.</span>
         </h1>
 
-        <p class="max-w-[508px] text-[17px] font-normal leading-[26px] text-ink-muted sm:text-[19px] sm:leading-[28px]">
+        <p class="max-w-[490px] text-[15px] font-normal leading-[24px] text-ink-muted sm:text-[16px] sm:leading-[25px]">
           Reliable plumbing for homes and businesses. From urgent repairs to full installations,
           Mugo is your local partner for getting the job done right.
         </p>
@@ -32,13 +32,13 @@ import { siteConfig } from '../data/siteConfig';
         <div class="flex flex-wrap items-center gap-[12px]">
           <a
             href="#book"
-            class="inline-flex items-center rounded-[7px] bg-blue-brand px-[20px] py-[13px] text-[15px] font-bold leading-[22px] text-white transition-colors hover:bg-blue-brand-hover"
+            class="inline-flex items-center rounded-[7px] bg-blue-brand px-[18px] py-[11px] text-[14px] font-bold leading-[20px] text-white transition-colors hover:bg-blue-brand-hover"
           >
             Book a plumber &nbsp;↗
           </a>
           <a
             href={siteConfig.business.phoneHref}
-            class="inline-flex items-center rounded-[7px] border border-border-subtle bg-white px-[20px] py-[13px] text-[15px] font-bold leading-[22px] text-navy-ink transition-colors hover:border-blue-brand hover:text-blue-brand"
+            class="inline-flex items-center rounded-[7px] border border-border-subtle bg-white px-[18px] py-[11px] text-[14px] font-bold leading-[20px] text-navy-ink transition-colors hover:border-blue-brand hover:text-blue-brand"
           >
             Call {siteConfig.business.phoneDisplay}
           </a>
@@ -61,8 +61,8 @@ import { siteConfig } from '../data/siteConfig';
             class="aspect-[588/510] h-auto w-full object-cover"
           />
         </div>
-        <figcaption class="flex items-center justify-between px-1 py-[11px] text-[12px] leading-[17px] text-ink-muted">
-          <span class="font-bold tracking-[1.44px]">MUGO PLUMBING SOLUTIONS</span>
+        <figcaption class="flex items-center justify-between px-1 py-[10px] text-[11px] leading-[16px] text-ink-muted">
+          <span class="font-bold tracking-[1.3px]">MUGO PLUMBING SOLUTIONS</span>
           <span class="font-semibold">Homes &nbsp;/&nbsp; Businesses</span>
         </figcaption>
       </figure>
@@ -71,13 +71,13 @@ import { siteConfig } from '../data/siteConfig';
 
   <!-- Service at a Glance Stats Strip -->
   <div class="bg-blue-brand text-white">
-    <div class="mx-auto grid max-w-[1440px] grid-cols-2 gap-x-6 gap-y-4 px-5 py-[23px] sm:px-8 lg:flex lg:items-center lg:justify-between lg:px-20">
+    <div class="mx-auto grid max-w-[1440px] grid-cols-2 gap-x-6 gap-y-4 px-5 py-[20px] sm:px-8 lg:flex lg:items-center lg:justify-between lg:px-20">
       {siteConfig.heroStats.map((stat) => (
-        <div class="flex flex-col gap-0.5 sm:flex-row sm:items-center sm:gap-[13px]">
-          <p class="font-heading text-[26px] font-extrabold leading-[36px] sm:text-[30px] sm:leading-[44px]">
+        <div class="flex flex-col gap-0.5 sm:flex-row sm:items-center sm:gap-[11px]">
+          <p class="font-heading text-[22px] font-extrabold leading-[30px] sm:text-[25px] sm:leading-[34px]">
             {stat.value}
           </p>
-          <p class="text-[13px] font-medium leading-[20px] text-white sm:text-[14px]">
+          <p class="text-[12.5px] font-medium leading-[18px] text-white sm:text-[13px]">
             {stat.label}
           </p>
         </div>

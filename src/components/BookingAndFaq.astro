@@ -8,17 +8,17 @@ const web3FormsKey = import.meta.env.PUBLIC_WEB3FORMS_ACCESS_KEY || '';
 <section id="book" aria-labelledby="booking-heading" class="bg-navy-band text-white">
   <div class="mx-auto grid max-w-[1440px] grid-cols-1 items-start gap-12 px-5 py-14 sm:px-8 lg:grid-cols-2 lg:gap-[56px] lg:px-20 lg:py-[70px]">
     <!-- 06 / Book a Service Form -->
-    <div class="flex flex-col items-start gap-[20px]">
-      <p class="text-[12px] font-bold leading-[17px] tracking-[1.44px] text-blue-soft">
+    <div class="flex flex-col items-start gap-[16px]">
+      <p class="text-[11px] font-bold leading-[16px] tracking-[1.3px] text-blue-soft">
         06 / BOOK A SERVICE
       </p>
       <h2
         id="booking-heading"
-        class="font-heading text-[34px] font-extrabold leading-[1.1] tracking-[-0.04em] text-white sm:text-[42px] lg:text-[48px] lg:leading-[52px] lg:tracking-[-1.92px]"
+        class="font-heading text-[28px] font-extrabold leading-[1.12] tracking-[-0.035em] text-white sm:text-[34px] lg:text-[38px] lg:leading-[44px] lg:tracking-[-1.4px]"
       >
         Get a plumber now.
       </h2>
-      <p class="text-[16px] font-normal leading-[25px] text-blue-soft sm:text-[17px]">
+      <p class="text-[14.5px] font-normal leading-[22px] text-blue-soft sm:text-[15px]">
         Tell us what’s happening and we’ll help arrange the right service. For urgent issues, call{' '}
         <a href={siteConfig.business.phoneHref} class="font-semibold text-white hover:underline">
           {siteConfig.business.phoneDisplay}
@@ -121,7 +121,7 @@ const web3FormsKey = import.meta.env.PUBLIC_WEB3FORMS_ACCESS_KEY || '';
           <button
             id="quote-submit-btn"
             type="submit"
-            class="inline-flex items-center rounded-[7px] bg-blue-brand px-[18px] py-[12px] text-[14px] font-bold leading-[20px] text-white transition-colors hover:bg-blue-brand-hover disabled:opacity-70"
+            class="inline-flex items-center rounded-[7px] bg-blue-brand px-[16px] py-[10px] text-[13.5px] font-bold leading-[19px] text-white transition-colors hover:bg-blue-brand-hover disabled:opacity-70"
           >
             Request an appointment &nbsp;↗
           </button>
@@ -130,15 +130,15 @@ const web3FormsKey = import.meta.env.PUBLIC_WEB3FORMS_ACCESS_KEY || '';
     </div>
 
     <!-- 07 / Frequently Asked Questions -->
-    <div id="faq" class="flex flex-col items-start gap-[16px] pt-[2px]">
-      <p class="text-[12px] font-bold leading-[17px] tracking-[1.44px] text-blue-soft">
+    <div id="faq" class="flex flex-col items-start gap-[14px] pt-[2px]">
+      <p class="text-[11px] font-bold leading-[16px] tracking-[1.3px] text-blue-soft">
         07 / BEFORE YOU BOOK
       </p>
-      <h2 class="font-heading text-[32px] font-extrabold leading-[1.1] tracking-[-0.04em] text-white sm:text-[38px] lg:text-[40px] lg:leading-[44px] lg:tracking-[-1.6px]">
+      <h2 class="font-heading text-[26px] font-extrabold leading-[1.12] tracking-[-0.035em] text-white sm:text-[30px] lg:text-[34px] lg:leading-[40px] lg:tracking-[-1.2px]">
         Common questions
       </h2>
 
-      <div class="flex w-full flex-col gap-[16px]" data-faq-accordion>
+      <div class="flex w-full flex-col gap-[13px]" data-faq-accordion>
         {siteConfig.faqs.map((faq, index) => {
           const isOpen = index === 0;
           const panelId = `faq-panel-${faq.id}`;
@@ -148,7 +148,7 @@ const web3FormsKey = import.meta.env.PUBLIC_WEB3FORMS_ACCESS_KEY || '';
               data-faq-item
               data-open={String(isOpen)}
               class:list={[
-                'w-full rounded-[7px] px-[18px] py-[17px] transition-colors',
+                'w-full rounded-[7px] px-[16px] py-[14px] transition-colors',
                 isOpen ? 'bg-blue-tint text-navy-ink' : 'bg-navy-faq text-white',
               ]}
             >
@@ -159,14 +159,14 @@ const web3FormsKey = import.meta.env.PUBLIC_WEB3FORMS_ACCESS_KEY || '';
                   data-faq-trigger
                   aria-expanded={String(isOpen)}
                   aria-controls={panelId}
-                  class="flex w-full items-center justify-between gap-4 text-left font-sans text-[16px] font-bold leading-[23px]"
+                  class="flex w-full items-center justify-between gap-4 text-left font-sans text-[14.5px] font-bold leading-[21px]"
                 >
                   <span>{faq.question}</span>
                   <span
                     data-faq-symbol
                     aria-hidden="true"
                     class:list={[
-                      'shrink-0 text-[19px] font-semibold leading-[28px]',
+                      'shrink-0 text-[17px] font-semibold leading-[24px]',
                       isOpen ? 'text-blue-brand' : 'text-blue-soft',
                     ]}
                   >
@@ -179,7 +179,7 @@ const web3FormsKey = import.meta.env.PUBLIC_WEB3FORMS_ACCESS_KEY || '';
                 role="region"
                 aria-labelledby={triggerId}
                 data-faq-panel
-                class:list={['mt-[9px] text-[15px] font-normal leading-[22px] text-ink-muted', !isOpen && 'hidden']}
+                class:list={['mt-[8px] text-[13.5px] font-normal leading-[20px] text-ink-muted', !isOpen && 'hidden']}
               >
                 <p>{faq.answer}</p>
               </div>

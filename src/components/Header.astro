@@ -10,12 +10,12 @@ const whatsappHref = buildWhatsAppUrl(
   <!-- Top Emergency Bar -->
   <div class="bg-navy-band text-white">
     <div class="mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-2 px-5 py-2.5 sm:px-8 lg:px-20">
-      <p class="text-[11px] font-bold uppercase tracking-[1.44px] text-blue-soft sm:text-[12px] sm:leading-[17px]">
+      <p class="text-[10.5px] font-bold uppercase tracking-[1.3px] text-blue-soft sm:text-[11px] sm:leading-[16px]">
         LOCAL PLUMBING FOR HOMES &amp; BUSINESSES
       </p>
       <a
         href={siteConfig.business.phoneHref}
-        class="text-[12px] font-semibold leading-[19px] text-white transition-colors hover:text-blue-soft sm:text-[13px]"
+        class="text-[11.5px] font-semibold leading-[17px] text-white transition-colors hover:text-blue-soft sm:text-[12px]"
       >
         24/7 emergency help &nbsp;·&nbsp; {siteConfig.business.phoneDisplay}
       </a>
@@ -35,13 +35,13 @@ const whatsappHref = buildWhatsAppUrl(
       />
     </a>
 
-    <nav aria-label="Primary navigation" class="hidden items-center gap-[30px] lg:flex">
+    <nav aria-label="Primary navigation" class="hidden items-center gap-[26px] lg:flex">
       {siteConfig.navLinks.map((link, index) => (
         <a
           href={link.href}
           data-nav-link={link.sectionId}
           class:list={[
-            'text-[15px] leading-[22px] transition-colors',
+            'text-[14px] leading-[20px] transition-colors',
             index === 0
               ? 'font-bold text-blue-brand'
               : 'font-medium text-navy-ink hover:text-blue-brand',
@@ -53,12 +53,12 @@ const whatsappHref = buildWhatsAppUrl(
     </nav>
 
     <!-- Desktop CTAs -->
-    <div class="hidden items-center gap-3 lg:flex">
+    <div class="hidden items-center gap-2.5 lg:flex">
       <a
         href={whatsappHref}
         target="_blank"
         rel="noopener noreferrer"
-        class="inline-flex items-center gap-2 rounded-[7px] bg-whatsapp px-[16px] py-[11px] text-[14px] font-bold leading-[20px] text-navy-ink transition-colors hover:bg-whatsapp-hover"
+        class="inline-flex items-center gap-2 rounded-[7px] bg-whatsapp px-[14px] py-[9px] text-[13px] font-bold leading-[19px] text-navy-ink transition-colors hover:bg-whatsapp-hover"
       >
         <svg class="size-4 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
           <path d="M12.03 2C6.51 2 2.02 6.48 2.02 12c0 1.97.57 3.81 1.56 5.36L2 22l4.78-1.53A9.94 9.94 0 0 0 12.03 22C17.55 22 22 17.52 22 12S17.55 2 12.03 2zm5.79 14.22c-.24.68-1.42 1.3-1.95 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.26-4.79-4.18-4.94-4.38-.14-.19-1.18-1.57-1.18-2.99s.75-2.12 1.01-2.41c.27-.29.58-.36.77-.36h.56c.18 0 .42-.07.66.5.24.58.82 2.01.9 2.15.07.15.12.32.02.51-.1.19-.14.32-.29.49-.15.17-.31.38-.44.51-.14.15-.3.31-.13.6.17.29.76 1.25 1.63 2.03 1.12 1 2.06 1.31 2.35 1.46.29.15.46.12.63-.07.17-.2.73-.85.92-1.14.19-.29.39-.24.65-.15.27.1 1.69.8 1.98.94.29.15.48.22.55.34.08.12.08.7-.16 1.38z" />
@@ -67,7 +67,7 @@ const whatsappHref = buildWhatsAppUrl(
       </a>
       <a
         href="#book"
-        class="inline-flex items-center rounded-[7px] bg-blue-brand px-[18px] py-[11px] text-[14px] font-bold leading-[20px] text-white transition-colors hover:bg-blue-brand-hover"
+        class="inline-flex items-center rounded-[7px] bg-blue-brand px-[16px] py-[9px] text-[13px] font-bold leading-[19px] text-white transition-colors hover:bg-blue-brand-hover"
       >
         Book a plumber &nbsp;↗
       </a>
