@@ -95,10 +95,9 @@ export const siteConfig = {
   ],
 
   heroStats: [
-    { value: '560+', label: 'Projects completed' },
-    { value: '180+', label: 'Technicians' },
-    { value: '24/7', label: 'Emergency response' },
-    { value: 'Upfront', label: 'Pricing before work' },
+    { value: '30–45 min', label: 'Harare arrival' },
+    { value: 'Bank St CBD', label: 'Direct local dispatch' },
+    { value: 'Written Quotes', label: 'Upfront before work' },
   ],
 
   serviceCategories: [
