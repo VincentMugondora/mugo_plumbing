@@ -77,7 +77,13 @@ export const siteConfig = {
       longitude: 31.0456,
     },
     mapsUrl: 'https://share.google/SavMR4vUM9rNGuAGX',
-    sameAs: ['https://share.google/SavMR4vUM9rNGuAGX'],
+    googleMapsCidUrl:
+      'https://www.google.com/maps/place/Mugo+Plumbing+Solutions/data=!4m2!3m1!1s0x0:0xde10717051a7a622',
+    sameAs: [
+      'https://www.google.com/maps/place/Mugo+Plumbing+Solutions/data=!4m2!3m1!1s0x0:0xde10717051a7a622',
+      'https://www.youtube.com/@MugoPlumbingSolutions',
+      'https://www.linkedin.com/company/mugo-plumbing/',
+    ],
     workingHours: {
       weekdays: 'Mon–Fri · 8:00 AM–6:00 PM',
       saturday: 'Saturday · 9:00 AM–5:00 PM',
