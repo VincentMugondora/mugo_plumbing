@@ -77,6 +77,7 @@ export const siteConfig = {
       longitude: 31.0456,
     },
     mapsUrl: 'https://share.google/SavMR4vUM9rNGuAGX',
+    reviewUrl: 'https://g.page/r/CSKmp1FwcRDeEBM/review',
     googleMapsCidUrl:
       'https://www.google.com/maps/place/Mugo+Plumbing+Solutions/data=!4m2!3m1!1s0x0:0xde10717051a7a622',
     sameAs: [

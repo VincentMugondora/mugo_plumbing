@@ -14,7 +14,8 @@ export interface SeoLandingPageData {
     | 'solar-geysers-harare'
     | 'borehole-jojo-tanks-harare'
     | 'emergency-plumber-harare'
-    | 'blocked-drains-harare';
+    | 'blocked-drains-harare'
+    | 'leak-detection-harare';
   shortLabel: string;
   crumb: string;
   metaTitle: string;
@@ -385,6 +386,93 @@ export const seoLandingPages: Record<SeoLandingPageData['slug'], SeoLandingPageD
         question: 'Do you also lay brand-new sewer lines for new builds and extensions?',
         answer:
           'Yes. We excavate, bed, lay 110mm PVC lines with proper inspection eyes, and water-test the run before trenches are closed.',
+      },
+    ],
+  },
+
+  'leak-detection-harare': {
+    slug: 'leak-detection-harare',
+    shortLabel: 'Leak detection',
+    crumb: 'Leak detection Harare',
+    metaTitle: 'Water Leak Detection & Pipe Repair in Harare | Mugo Plumbing Solutions',
+    metaDescription:
+      'Concealed water leak detection and burst pipe repairs in Harare and across Zimbabwe. Trace underground mains, damp walls, spinning meters, and slab leaks without unnecessary digging.',
+    serviceType: 'Water Leak Detection & Concealed Pipe Repair',
+    h1: 'Water leak detection and pipe repairs in Harare',
+    lead: 'High municipal water bill, damp paint bubbling on a hallway wall, or your booster pump cycling when every tap is closed? Our Bank St crew traces concealed leaks cleanly across Harare and repairs split copper, PPR, and underground lines on site.',
+    whatsappMessage:
+      'Hello Mugo Plumbing Solutions, I suspect a hidden water leak in Harare and need leak detection and a written quote.',
+    heroPhotoKey: 'burst',
+    heroPhotoAlt:
+      'Exposed copper hot and cold pipework with brass taps, isolation ball valve, and PVC waste line installed in Harare',
+    heroCaption: 'Chased copper hot and cold pipe repair with brass isolation valve in Harare',
+    sidePhotoKey: 'borehole',
+    sidePhotoAlt:
+      'Dual JoJo water storage tanks connected to a DAB automatic booster pump and blue PVC manifold in Harare',
+    sideTitle: 'Pinpoint first, open only what needs fixing',
+    sideBody:
+      'We isolate municipal, borehole, hot, and cold zones step by step so we never smash good bathroom tiles or dig blind trenches across your yard.',
+    proof: [
+      ['Zone isolation', 'Hot, cold, garden & borehole lines tested'],
+      ['30-45 min', 'Harare dispatch from Bank St'],
+      ['Pressure-tested', 'Verified drop-free before closing up'],
+    ],
+    scopeTitle: 'Hidden leaks our Harare plumbers track down',
+    scopeIntro:
+      'Small underground and behind-wall drips waste thousands of litres every month and silently soak foundations. We find the exact pipe joint, show you the leak, and quote the repair upfront.',
+    rows: [
+      [
+        'Spinning water meters and high council bills',
+        'If your municipal meter still turns with every tap and toilet shut off, water is escaping underground. We isolate the yard main from the house feed to pinpoint the failing run fast.',
+      ],
+      [
+        'Booster pump cycling with no tap open',
+        'A DAB or borehole pump kicking on every few minutes almost always points to a weeping toilet cistern, a stuck float valve, or an underground pinhole leak on the pressure side.',
+      ],
+      [
+        'Damp walls, peeling paint, and warm floor tiles',
+        'Hot-water copper pipes chased into brick walls corrode at soldered elbows over time. We isolate the geyser line, confirm pressure loss, expose only the damaged joint, and re-pipe cleanly.',
+      ],
+      [
+        'Underground driveway and garden main bursts',
+        'Wet patches on paving or soft lawn strips during dry winter months mean a split supply line. We trace the pipe path, excavate neatly, replace with heavy-duty PPR or copper, and pressure-test before backfilling.',
+      ],
+    ],
+    partsTitle: 'Found and repaired in the same visit',
+    partsBody:
+      'Tracing a leak only helps if the plumber can fix it on the spot. Our vans carry copper, PPR, HDPE compression couplers, and brass stopcocks across Harare and nationwide across Zimbabwe.',
+    parts: [
+      '15mm & 22mm copper pipe & brass fittings',
+      '20mm & 25mm PPR fusion pipe & elbows',
+      'HDPE underground compression couplers',
+      'Brass isolation valves & non-return valves',
+      'Pressure test gauges & isolation plugs',
+      'Toilet cistern valves & braided flex hoses',
+    ],
+    faqs: [
+      {
+        id: 'leak-meter-test',
+        question: 'How can I tell if I have an underground water leak in Harare?',
+        answer:
+          'Turn off every tap and appliance, make sure no toilet is filling, and watch the small red dial on your council meter (or listen for your borehole booster pump cycling). If it moves after 5 minutes, you have a leak.',
+      },
+      {
+        id: 'leak-no-tile-smashing',
+        question: 'Will you have to break all my bathroom tiles to find a wall leak?',
+        answer:
+          'No. We isolate the hot, cold, and mixer zones individually first so we narrow the fault down before opening only the smallest section needed to repair the pipe cleanly.',
+      },
+      {
+        id: 'leak-borehole-pump',
+        question: 'Can you trace leaks on borehole and JoJo tank lines too?',
+        answer:
+          'Yes. We test pressurized lines between your JoJo tank, DAB booster pump, house manifold, and garden taps, and swap faulty non-return or float valves causing false pressure drops.',
+      },
+      {
+        id: 'leak-outside-harare',
+        question: 'Do you handle leak detection for lodges, schools, and estates outside Harare?',
+        answer:
+          'Yes. While our rapid dispatch runs 24/7 across Harare, our stocked crews travel nationwide across Zimbabwe including Bulawayo, Mutare, Gweru, Masvingo, Ruwa, and Norton.',
       },
     ],
   },
