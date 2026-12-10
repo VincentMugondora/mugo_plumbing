@@ -76,8 +76,8 @@ export const siteConfig = {
       latitude: -17.8318,
       longitude: 31.0456,
     },
-    mapsUrl:
-      'https://www.google.com/maps/search/?api=1&query=Bank+St,+Harare,+Zimbabwe',
+    mapsUrl: 'https://share.google/SavMR4vUM9rNGuAGX',
+    sameAs: ['https://share.google/SavMR4vUM9rNGuAGX'],
     workingHours: {
       weekdays: 'Mon–Fri · 8:00 AM–6:00 PM',
       saturday: 'Saturday · 9:00 AM–5:00 PM',
