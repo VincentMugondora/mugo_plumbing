@@ -1,0 +1,339 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from './Header.astro';
+import SiteFooter from './SiteFooter.astro';
+import MobileActionBar from './MobileActionBar.astro';
+import solarGeysersImg from '../assets/services/solar-geysers.jpg';
+import boreholeJojoImg from '../assets/services/borehole-jojo.jpg';
+import burstPipesImg from '../assets/services/burst-pipes.jpg';
+import blockedDrainsImg from '../assets/services/blocked-drains.jpg';
+import emergencyPlumberImg from '../assets/services/emergency-plumber.jpg';
+import dispatchPlumberImg from '../assets/dispatch-plumber.jpg';
+import solarRoofImg from '../assets/why-choose-solar-job.jpg';
+import { siteConfig, buildWhatsAppUrl } from '../data/siteConfig';
+import {
+  seoLandingPageList,
+  type LandingPhotoKey,
+  type SeoLandingPageData,
+} from '../data/seoLandingPages';
+
+interface Props {
+  page: SeoLandingPageData;
+}
+
+const { page } = Astro.props;
+
+const photoMap: Record<LandingPhotoKey, ImageMetadata> = {
+  solar: solarGeysersImg,
+  borehole: boreholeJojoImg,
+  burst: burstPipesImg,
+  drains: blockedDrainsImg,
+  emergency: emergencyPlumberImg,
+  dispatch: dispatchPlumberImg,
+  solarRoof: solarRoofImg,
+};
+
+const heroPhoto = photoMap[page.heroPhotoKey];
+const sidePhoto = photoMap[page.sidePhotoKey];
+const whatsappHref = buildWhatsAppUrl(page.whatsappMessage);
+const relatedPages = seoLandingPageList.filter((item) => item.slug !== page.slug);
+
+const serviceSchema = [
+  {
+    '@type': 'Service',
+    '@id': `${siteConfig.business.url}/${page.slug}/#service`,
+    name: page.h1,
+    serviceType: page.serviceType,
+    description: page.metaDescription,
+    url: `${siteConfig.business.url}/${page.slug}/`,
+    provider: { '@id': `${siteConfig.business.url}/#business` },
+    areaServed: [
+      { '@type': 'City', name: 'Harare, Zimbabwe' },
+      { '@type': 'Country', name: 'Zimbabwe' },
+    ],
+  },
+];
+---
+
+<BaseLayout
+  title={page.metaTitle}
+  description={page.metaDescription}
+  canonicalPath={`/${page.slug}/`}
+  pageType="WebPage"
+  breadcrumbs={[
+    { name: 'Home', path: '/' },
+    { name: 'Services', path: '/services/' },
+    { name: page.crumb, path: `/${page.slug}/` },
+  ]}
+  faqs={page.faqs}
+  extraGraph={serviceSchema}
+>
+  <Header />
+
+  <main id="main-content">
+    <!-- Asymmetric Split Hero -->
+    <section aria-labelledby="landing-hero-heading" class="border-b border-[#DCE6F2] bg-white">
+      <div class="mx-auto max-w-[1280px] px-5 pb-14 pt-10 sm:px-8 lg:px-16 lg:pb-16 lg:pt-12">
+        <nav aria-label="Breadcrumb" class="mb-6 flex flex-wrap items-center gap-2 text-[13px] font-medium text-[#5C738F]">
+          <a href="/" class="font-semibold text-[#1C4D8D] transition-colors hover:underline">Home</a>
+          <span aria-hidden="true">/</span>
+          <a href="/services/" class="font-semibold text-[#1C4D8D] transition-colors hover:underline">Services</a>
+          <span aria-hidden="true">/</span>
+          <span>{page.crumb}</span>
+        </nav>
+
+        <div class="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
+          <div class="lg:col-span-6">
+            <h1
+              id="landing-hero-heading"
+              class="font-heading text-[32px] font-extrabold leading-[1.09] tracking-[-0.025em] text-[#0F2854] sm:text-[40px] lg:text-[46px]"
+            >
+              {page.h1}
+            </h1>
+
+            <p class="mt-4 max-w-[540px] text-[15px] font-normal leading-[1.65] text-ink-muted sm:text-[16px]">
+              {page.lead}
+            </p>
+
+            <div class="mt-6 flex flex-wrap items-center gap-3">
+              <a
+                href={whatsappHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex flex-1 items-center justify-center gap-2 rounded-[10px] bg-[#25D366] px-5 py-3 text-[13.5px] font-semibold text-white transition-opacity hover:opacity-95 sm:flex-none"
+              >
+                <svg class="size-4 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.49 0 .14 5.35.14 11.92c0 2.1.55 4.15 1.59 5.96L0 24l6.29-1.65a11.9 11.9 0 0 0 5.77 1.47h.01c6.57 0 11.92-5.35 11.92-11.92 0-3.18-1.24-6.18-3.47-8.42ZM12.07 21.8h-.01a9.87 9.87 0 0 1-5.04-1.38l-.36-.21-3.73.98 1-3.64-.24-.37a9.84 9.84 0 0 1-1.52-5.26c0-5.46 4.44-9.9 9.9-9.9 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 0 1 2.9 7c0 5.46-4.44 9.88-9.89 9.88Z" />
+                </svg>
+                <span>WhatsApp {siteConfig.business.phoneDisplay}</span>
+              </a>
+              <a
+                href={siteConfig.business.phoneHref}
+                class="inline-flex flex-1 items-center justify-center rounded-[10px] bg-[#0F2854] px-5 py-3 text-[13.5px] font-semibold text-white transition-colors hover:bg-[#1C4D8D] sm:flex-none"
+              >
+                Call 24/7 dispatch
+              </a>
+            </div>
+
+            <div class="mt-7 grid grid-cols-1 gap-4 border-t border-[#DCE6F2] pt-5 sm:grid-cols-3">
+              {page.proof.map(([value, label]) => (
+                <div>
+                  <strong class="block font-heading text-[15px] font-extrabold text-[#0F2854] tabular-nums">
+                    {value}
+                  </strong>
+                  <span class="text-[13px] text-ink-muted">{label}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div class="lg:col-span-6">
+            <div class="relative overflow-hidden rounded-[20px] border border-[#DCE6F2] bg-[#F2F6FA] shadow-[0_18px_40px_-18px_rgba(15,40,84,0.22)]">
+              <Image
+                src={heroPhoto}
+                alt={page.heroPhotoAlt}
+                width={1200}
+                height={800}
+                widths={[480, 800, 1200]}
+                sizes="(max-width: 1023px) 100vw, 560px"
+                loading="eager"
+                fetchpriority="high"
+                decoding="sync"
+                class="aspect-[4/3] h-auto w-full object-cover"
+              />
+              <div class="absolute bottom-4 left-4 right-4 sm:right-auto">
+                <p class="inline-block rounded-[10px] bg-[#0F2854]/90 px-3.5 py-2 text-[12.5px] font-medium text-white backdrop-blur-sm">
+                  {page.heroCaption}
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Typographic Scope Rows -->
+    <section aria-labelledby="scope-heading" class="bg-white">
+      <div class="mx-auto max-w-[1280px] px-5 py-14 sm:px-8 lg:px-16 lg:py-[68px]">
+        <div class="grid grid-cols-1 items-end gap-5 lg:grid-cols-12 lg:gap-10">
+          <div class="lg:col-span-5">
+            <h2
+              id="scope-heading"
+              class="font-heading text-[28px] font-extrabold leading-[1.14] tracking-[-0.025em] text-[#0F2854] sm:text-[34px] lg:text-[36px]"
+            >
+              {page.scopeTitle}
+            </h2>
+          </div>
+          <div class="lg:col-span-7">
+            <p class="text-[15px] font-normal leading-[1.65] text-ink-muted">
+              {page.scopeIntro}
+            </p>
+          </div>
+        </div>
+
+        <div class="mt-9 border-t border-[#DCE6F2]">
+          {page.rows.map(([rowTitle, rowBody]) => (
+            <div class="grid grid-cols-1 gap-3 border-b border-[#DCE6F2] py-6 lg:grid-cols-12 lg:gap-10">
+              <h3 class="font-heading text-[18px] font-bold leading-[1.3] text-[#0F2854] lg:col-span-5">
+                {rowTitle}
+              </h3>
+              <p class="text-[14.5px] font-normal leading-[1.65] text-ink-muted lg:col-span-7">
+                {rowBody}
+              </p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Asymmetric Deep Navy Stocked Parts Panel + Secondary Job Photo -->
+    <section aria-labelledby="parts-heading" class="border-y border-[#DCE6F2] bg-[#F2F6FA]">
+      <div class="mx-auto max-w-[1280px] px-5 py-14 sm:px-8 lg:px-16 lg:py-[68px]">
+        <div class="grid grid-cols-1 items-stretch gap-7 lg:grid-cols-12">
+          <div class="flex flex-col justify-between gap-7 rounded-[22px] bg-[#0F2854] p-7 text-white sm:p-9 lg:col-span-7">
+            <div>
+              <h2
+                id="parts-heading"
+                class="font-heading text-[26px] font-extrabold leading-[1.15] tracking-[-0.02em] text-white sm:text-[32px]"
+              >
+                {page.partsTitle}
+              </h2>
+              <p class="mt-3 max-w-[540px] text-[14.5px] font-normal leading-[1.65] text-[#BDE8F5]/90 sm:text-[15px]">
+                {page.partsBody}
+              </p>
+              <ul class="mt-6 grid grid-cols-1 gap-x-6 gap-y-2.5 sm:grid-cols-2">
+                {page.parts.map((part) => (
+                  <li class="flex items-baseline gap-2.5 text-[14px] text-white">
+                    <span class="size-1.5 shrink-0 -translate-y-0.5 rounded-full bg-[#BDE8F5]" aria-hidden="true"></span>
+                    <span>{part}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-3">
+              <a
+                href={whatsappHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex flex-1 items-center justify-center rounded-[10px] bg-[#25D366] px-5 py-3 text-[13.5px] font-semibold text-white transition-opacity hover:opacity-95 sm:flex-none"
+              >
+                Send a photo on WhatsApp
+              </a>
+              <a
+                href="/coverage/"
+                class="inline-flex flex-1 items-center justify-center rounded-[10px] bg-white px-5 py-3 text-[13.5px] font-semibold text-[#0F2854] transition-colors hover:bg-[#BDE8F5] sm:flex-none"
+              >
+                View Zimbabwe coverage
+              </a>
+            </div>
+          </div>
+
+          <div class="flex flex-col overflow-hidden rounded-[22px] border border-[#DCE6F2] bg-white lg:col-span-5">
+            <Image
+              src={sidePhoto}
+              alt={page.sidePhotoAlt}
+              width={900}
+              height={700}
+              widths={[400, 720]}
+              sizes="(max-width: 1023px) 100vw, 440px"
+              loading="lazy"
+              class="h-[250px] w-full object-cover sm:h-[270px]"
+            />
+            <div class="p-6">
+              <h3 class="font-heading text-[18px] font-bold leading-[1.3] text-[#0F2854]">
+                {page.sideTitle}
+              </h3>
+              <p class="mt-2 text-[14px] font-normal leading-[1.6] text-ink-muted">
+                {page.sideBody}
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Page-Specific AEO FAQs + Cross-Links -->
+    <section aria-labelledby="landing-faq-heading" class="bg-white">
+      <div class="mx-auto max-w-[1280px] px-5 py-14 sm:px-8 lg:px-16 lg:py-[68px]">
+        <div class="grid grid-cols-1 items-start gap-10 lg:grid-cols-12 lg:gap-12">
+          <div class="lg:col-span-5">
+            <h2
+              id="landing-faq-heading"
+              class="font-heading text-[28px] font-extrabold leading-[1.14] tracking-[-0.025em] text-[#0F2854] sm:text-[34px]"
+            >
+              Common questions
+            </h2>
+            <p class="mt-3 text-[14.5px] font-normal leading-[1.65] text-ink-muted sm:text-[15px]">
+              Straight answers from our Bank St crew for homeowners and property managers across Harare and Zimbabwe.
+            </p>
+            <div class="mt-6 flex flex-wrap gap-2.5">
+              <a
+                href={siteConfig.business.mapsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center justify-center rounded-[10px] border border-[#DCE6F2] bg-white px-4 py-2.5 text-[13.5px] font-semibold text-[#0F2854] transition-colors hover:border-[#4988C4] hover:bg-[#F2F6FA]"
+              >
+                Leave us a Google review
+              </a>
+            </div>
+          </div>
+
+          <div class="border-t border-[#DCE6F2] lg:col-span-7">
+            {page.faqs.map((faq) => (
+              <div class="border-b border-[#DCE6F2] py-5">
+                <h3 class="font-heading text-[16.5px] font-bold leading-[1.35] text-[#0F2854]">
+                  {faq.question}
+                </h3>
+                <p class="mt-2 text-[14.5px] font-normal leading-[1.65] text-ink-muted">
+                  {faq.answer}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <!-- Related Services Strip -->
+        <div class="mt-12 flex flex-col items-start justify-between gap-5 rounded-[18px] border border-[#DCE6F2] bg-[#F2F6FA]/60 p-6 sm:p-7 lg:flex-row lg:items-center">
+          <div>
+            <p class="font-heading text-[16px] font-bold text-[#0F2854]">
+              Need another plumbing service in Harare or across Zimbabwe?
+            </p>
+            <div class="mt-3 flex flex-wrap gap-2">
+              {relatedPages.map((item) => (
+                <a
+                  href={`/${item.slug}/`}
+                  class="rounded-full bg-white px-3.5 py-1.5 text-[13px] font-semibold text-[#1C4D8D] ring-1 ring-[#DCE6F2] transition-colors hover:bg-[#0F2854] hover:text-white"
+                >
+                  {item.shortLabel}
+                </a>
+              ))}
+              <a
+                href="/services/"
+                class="rounded-full bg-white px-3.5 py-1.5 text-[13px] font-semibold text-[#1C4D8D] ring-1 ring-[#DCE6F2] transition-colors hover:bg-[#0F2854] hover:text-white"
+              >
+                All services
+              </a>
+              <a
+                href="/contact/"
+                class="rounded-full bg-white px-3.5 py-1.5 text-[13px] font-semibold text-[#1C4D8D] ring-1 ring-[#DCE6F2] transition-colors hover:bg-[#0F2854] hover:text-white"
+              >
+                Contact dispatch
+              </a>
+            </div>
+          </div>
+          <a
+            href="/#book"
+            class="inline-flex shrink-0 items-center justify-center rounded-[10px] bg-[#0F2854] px-5 py-3 text-[13.5px] font-semibold text-white transition-colors hover:bg-[#1C4D8D]"
+          >
+            Book a plumber
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <SiteFooter />
+  <MobileActionBar />
+</BaseLayout>
