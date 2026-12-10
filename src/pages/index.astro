@@ -9,9 +9,10 @@ import ReviewsAndPlans from '../components/ReviewsAndPlans.astro';
 import BookingAndFaq from '../components/BookingAndFaq.astro';
 import ContactAndFooter from '../components/ContactAndFooter.astro';
 import MobileActionBar from '../components/MobileActionBar.astro';
+import { siteConfig } from '../data/siteConfig';
 ---
 
-<BaseLayout>
+<BaseLayout faqs={siteConfig.faqs}>
   <Header />
   <main id="main-content">
     <Hero />

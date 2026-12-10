@@ -88,10 +88,10 @@ export const siteConfig = {
 
   navLinks: [
     { label: 'Home', href: '/', sectionId: 'top' },
-    { label: 'Services', href: '/services', sectionId: 'services' },
-    { label: 'About', href: '/about', sectionId: 'about' },
-    { label: 'Coverage', href: '/coverage', sectionId: 'plumbers' },
-    { label: 'Contact', href: '/contact', sectionId: 'contact' },
+    { label: 'Services', href: '/services/', sectionId: 'services' },
+    { label: 'About', href: '/about/', sectionId: 'about' },
+    { label: 'Coverage', href: '/coverage/', sectionId: 'plumbers' },
+    { label: 'Contact', href: '/contact/', sectionId: 'contact' },
   ],
 
   heroStats: [
@@ -260,10 +260,12 @@ export const siteConfig = {
   ] as const,
 
   offerCatalogSchema: [
-    'Emergency Burst Pipes & Leak Detection',
+    'Emergency Burst Pipes & Concealed Leak Detection',
     'Solar Geyser Installations & Repairs',
-    'Borehole Pumps & JoJo Tank Systems',
-    'Blocked Drains & Sewer Lines',
+    'Borehole Booster Pumps & JoJo Tank Systems',
+    'Bathroom & Kitchen Fixture Installations',
+    'Blocked Drains & 110mm Sewer Lines',
+    '24/7 Emergency Plumbing & Commercial Maintenance SLAs',
   ] as const,
 
   plumbers: [
@@ -385,28 +387,28 @@ export const siteConfig = {
 
   faqs: [
     {
-      id: 'clogged-drain',
-      question: 'What should I do if my drain is clogged?',
+      id: 'harare-emergency-response',
+      question: 'How fast can a 24/7 plumber reach Borrowdale, Avondale, or Greendale in Harare?',
       answer:
-        'Stop running water into that sink or shower right away. If water keeps backing up or the blockage comes back every few weeks, call us out. We\'ll inspect the trap and main gully line so the real cause gets cleared, not just pushed further down the pipe.',
+        'Our vans dispatch straight from Bank St in Harare CBD, typically reaching Harare CBD and inner suburbs in 20 to 30 minutes and Borrowdale, Avondale, Mount Pleasant, Greendale, Hatfield, or Waterfalls in 30 to 45 minutes, day or night.',
     },
     {
-      id: 'chemical-drain-cleaners',
-      question: 'Can I use chemical drain cleaners?',
+      id: 'solar-geyser-repairs-harare',
+      question: 'Do you repair both high-pressure and low-pressure solar geysers in Harare?',
       answer:
-        'Skip the harsh chemical cleaners. They eat through PVC seals, weaken older pipes, and almost never shift solid grease or tree roots anyway. Mechanical rodding or water jetting clears the blockage properly without wrecking your pipework.',
+        'Yes. We install and repair high-pressure and low-pressure evacuated-tube solar geysers across Harare and Zimbabwe, including Union Power and Solahart units. Our trucks carry replacement glass tubes, thermostats, backup electric elements, pressure valves, and copper pipework for first-visit fixes.',
     },
     {
-      id: 'plumbing-leak-signs',
-      question: 'How can I tell if I have a plumbing leak?',
+      id: 'jojo-tank-booster-pump',
+      question: 'Can you connect a JoJo tank and DAB booster pump to my borehole?',
       answer:
-        'Turn off every tap and toilet cistern, then watch your water meter for fifteen minutes. If the dial still moves, water is escaping somewhere. Damp walls, warm patches on tiled floors, low pressure, or a jump in your council bill are clear signs too.',
+        'Yes. We plumb single or dual JoJo storage tanks with DAB Esybox or stainless booster pumps, heavy-duty float valves, pressure switches, and non-return valves so your home keeps strong, steady tap pressure automatically whenever council water cuts off.',
     },
     {
-      id: 'when-to-call-plumber',
-      question: 'How do I know when to call a plumber?',
+      id: 'upfront-quotes-nationwide',
+      question: 'How does Mugo Plumbing quote jobs, and do you work outside Harare?',
       answer:
-        'Call right away for burst pipes, sewage backing up, a cold solar geyser, or water seeping through walls or paving. Waiting usually turns a quick fitting swap into expensive water damage. We check the job on site and give you a written quote before we start.',
+        'We inspect the fault on site or review your WhatsApp photo first, then hand you a clear written quote covering parts and labour before work starts. We run 24/7 in Harare and send stocked crews nationwide across Zimbabwe, including Bulawayo, Mutare, Gweru, Masvingo, and Ruwa.',
     },
   ] satisfies FaqItem[],
 } as const;

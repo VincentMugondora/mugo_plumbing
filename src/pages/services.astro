@@ -181,12 +181,28 @@ const quotingSteps = [
     body: 'We open the main valve, check pressure at every tap and joint, and clear offcuts before wrapping up.',
   },
 ] as const;
+const serviceSchemaGraph = serviceSections.map((s) => ({
+  '@type': 'Service',
+  '@id': `${siteConfig.business.url}/services/#${s.id}`,
+  name: s.title,
+  description: s.description,
+  serviceType: s.tag,
+  url: `${siteConfig.business.url}/services/#${s.id}`,
+  provider: { '@id': `${siteConfig.business.url}/#business` },
+  areaServed: { '@type': 'Country', name: 'Zimbabwe' },
+}));
 ---
 
 <BaseLayout
-  title="Plumbing Services in Harare | Mugo Plumbing Solutions"
-  description="Burst pipes, solar geysers, DAB borehole pumps, JoJo tank manifolds, bathroom installations, and blocked drains across Harare. 24/7 Bank St dispatch with written quotes upfront."
-  canonicalPath="/services"
+  title="Plumbing Services in Harare & Zimbabwe | Mugo Plumbing Solutions"
+  description="Burst pipes, solar geysers, DAB borehole pumps, JoJo tank manifolds, bathroom installations, and blocked drains across Harare and Zimbabwe. 24/7 Bank St dispatch with written quotes upfront."
+  canonicalPath="/services/"
+  pageType="CollectionPage"
+  breadcrumbs={[
+    { name: 'Home', path: '/' },
+    { name: 'Services', path: '/services/' },
+  ]}
+  extraGraph={serviceSchemaGraph}
 >
   <Header />
 

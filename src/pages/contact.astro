@@ -52,7 +52,13 @@ const contactFaqs = [
 <BaseLayout
   title="Contact Mugo Plumbing Solutions | 24/7 Harare & Nationwide Zimbabwe"
   description="Call +263 776 477 958 or WhatsApp Mugo Plumbing Solutions on Bank St, Harare. 24/7 emergency Harare dispatch and nationwide plumbing across Zimbabwe with written quotes upfront."
-  canonicalPath="/contact"
+  canonicalPath="/contact/"
+  pageType="ContactPage"
+  breadcrumbs={[
+    { name: 'Home', path: '/' },
+    { name: 'Contact', path: '/contact/' },
+  ]}
+  faqs={contactFaqs}
 >
   <Header />
 

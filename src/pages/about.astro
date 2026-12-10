@@ -48,8 +48,13 @@ const workHabits = [
 
 <BaseLayout
   title="About Mugo Plumbing Solutions | 24/7 Plumbers on Bank St, Harare"
-  description="Meet Mugo Plumbing Solutions, a 24/7 residential and commercial plumbing crew based on Bank St, Harare. Stocked vans, written upfront quotes, and real Harare craftsmanship."
-  canonicalPath="/about"
+  description="Meet Mugo Plumbing Solutions, a 24/7 residential and commercial plumbing crew based on Bank St, Harare, serving Harare and all of Zimbabwe with stocked vans and written upfront quotes."
+  canonicalPath="/about/"
+  pageType="AboutPage"
+  breadcrumbs={[
+    { name: 'Home', path: '/' },
+    { name: 'About', path: '/about/' },
+  ]}
 >
   <Header />
 

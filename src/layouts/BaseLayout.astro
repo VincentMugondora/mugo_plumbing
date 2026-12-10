@@ -6,53 +6,89 @@ import '@fontsource/inter/500.css';
 import '@fontsource/inter/600.css';
 import '@fontsource/inter/700.css';
 import '../styles/global.css';
-import { siteConfig } from '../data/siteConfig';
-import heroTechnicianImg from '../assets/hero-technician.png';
+import { siteConfig, type FaqItem } from '../data/siteConfig';
+
+interface BreadcrumbItem {
+  name: string;
+  path: string;
+}
 
 interface Props {
   title?: string;
   description?: string;
   canonicalPath?: string;
+  pageType?: 'WebPage' | 'AboutPage' | 'ContactPage' | 'CollectionPage';
+  breadcrumbs?: readonly BreadcrumbItem[];
+  faqs?: readonly Pick<FaqItem, 'question' | 'answer'>[];
+  extraGraph?: Record<string, unknown>[];
 }
 
 const {
-  title = `${siteConfig.business.name} | 24/7 Emergency Plumbing in Harare, Zimbabwe`,
+  title = `${siteConfig.business.name} | 24/7 Plumbers in Harare & Across Zimbabwe`,
   description = siteConfig.business.description,
   canonicalPath = '/',
+  pageType = 'WebPage',
+  breadcrumbs = [],
+  faqs,
+  extraGraph = [],
 } = Astro.props;
 
-const canonicalUrl = new URL(canonicalPath, siteConfig.business.url).toString();
-const ogImageUrl = new URL(heroTechnicianImg.src, siteConfig.business.url).toString();
+const normalizeTrailingPath = (path: string) => {
+  if (!path || path === '/') return '/';
+  const cleaned = path.startsWith('/') ? path : `/${path}`;
+  return cleaned.endsWith('/') ? cleaned : `${cleaned}/`;
+};
 
-const structuredData = {
-  '@context': 'https://schema.org',
-  '@graph': [
-    {
-      '@type': ['Plumber', 'LocalBusiness'],
-      '@id': `${siteConfig.business.url}/#business`,
-      name: siteConfig.business.name,
-      legalName: siteConfig.business.legalName,
-      description: siteConfig.business.description,
-      url: siteConfig.business.url,
-      logo: `${siteConfig.business.url}/logo.svg`,
-      image: ogImageUrl,
-      telephone: siteConfig.business.phoneDisplay,
-      email: siteConfig.business.email,
-      priceRange: siteConfig.business.priceRange,
-      address: {
-        '@type': 'PostalAddress',
-        streetAddress: siteConfig.business.address.streetAddress,
-        addressLocality: siteConfig.business.address.addressLocality,
-        addressRegion: siteConfig.business.address.addressRegion,
-        addressCountry: siteConfig.business.address.addressCountry,
-      },
-      geo: {
-        '@type': 'GeoCoordinates',
-        latitude: siteConfig.business.geo.latitude,
-        longitude: siteConfig.business.geo.longitude,
-      },
-      openingHoursSpecification: [
-        {
+const canonicalUrl = new URL(normalizeTrailingPath(canonicalPath), siteConfig.business.url).toString();
+const ogImageUrl = `${siteConfig.business.url}/og-mugo-plumbing.jpg`;
+const businessId = `${siteConfig.business.url}/#business`;
+const websiteId = `${siteConfig.business.url}/#website`;
+
+const graphNodes: Record<string, unknown>[] = [
+  {
+    '@type': 'WebSite',
+    '@id': websiteId,
+    url: `${siteConfig.business.url}/`,
+    name: siteConfig.business.name,
+    description: siteConfig.business.description,
+    inLanguage: 'en-ZW',
+    publisher: { '@id': businessId },
+  },
+  {
+    '@type': ['Plumber', 'LocalBusiness'],
+    '@id': businessId,
+    name: siteConfig.business.name,
+    legalName: siteConfig.business.legalName,
+    description: siteConfig.business.description,
+    url: `${siteConfig.business.url}/`,
+    logo: {
+      '@type': 'ImageObject',
+      url: `${siteConfig.business.url}/logo.svg`,
+    },
+    image: ogImageUrl,
+    telephone: siteConfig.business.phoneDisplay,
+    email: siteConfig.business.email,
+    priceRange: siteConfig.business.priceRange,
+    address: {
+      '@type': 'PostalAddress',
+      streetAddress: siteConfig.business.address.streetAddress,
+      addressLocality: siteConfig.business.address.addressLocality,
+      addressRegion: siteConfig.business.address.addressRegion,
+      addressCountry: siteConfig.business.address.addressCountry,
+    },
+    geo: {
+      '@type': 'GeoCoordinates',
+      latitude: siteConfig.business.geo.latitude,
+      longitude: siteConfig.business.geo.longitude,
+    },
+    contactPoint: [
+      {
+        '@type': 'ContactPoint',
+        telephone: siteConfig.business.phoneDisplay,
+        contactType: 'emergency service',
+        areaServed: 'ZW',
+        availableLanguage: ['en'],
+        hoursAvailable: {
           '@type': 'OpeningHoursSpecification',
           dayOfWeek: [
             'Monday',
@@ -66,44 +102,104 @@ const structuredData = {
           opens: '00:00',
           closes: '23:59',
         },
-      ],
-      areaServed: [
-        { '@type': 'Country', name: 'Zimbabwe' },
-        ...siteConfig.serviceAreas.map((city) => ({
-          '@type': 'City',
-          name: `${city}, Zimbabwe`,
-        })),
-        ...siteConfig.harareSuburbsSchema.map((suburb) => ({
-          '@type': 'Place',
-          name: `${suburb}, Harare, Zimbabwe`,
-        })),
-      ],
-      hasOfferCatalog: {
-        '@type': 'OfferCatalog',
-        name: 'Harare Residential & Commercial Plumbing Services',
-        itemListElement: siteConfig.offerCatalogSchema.map((serviceName) => ({
-          '@type': 'Offer',
-          itemOffered: {
-            '@type': 'Service',
-            name: serviceName,
-            areaServed: 'Harare, Zimbabwe',
-          },
-        })),
       },
-    },
-    {
-      '@type': 'FAQPage',
-      '@id': `${siteConfig.business.url}/#faq`,
-      mainEntity: siteConfig.faqs.map((faq) => ({
-        '@type': 'Question',
-        name: faq.question,
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: faq.answer,
+      {
+        '@type': 'ContactPoint',
+        telephone: siteConfig.business.phoneDisplay,
+        url: `https://wa.me/${siteConfig.business.whatsappDigits}`,
+        contactType: 'customer service',
+        areaServed: 'ZW',
+        availableLanguage: ['en'],
+      },
+    ],
+    openingHoursSpecification: [
+      {
+        '@type': 'OpeningHoursSpecification',
+        dayOfWeek: [
+          'Monday',
+          'Tuesday',
+          'Wednesday',
+          'Thursday',
+          'Friday',
+          'Saturday',
+          'Sunday',
+        ],
+        opens: '00:00',
+        closes: '23:59',
+      },
+    ],
+    areaServed: [
+      { '@type': 'Country', name: 'Zimbabwe' },
+      ...siteConfig.serviceAreas.map((city) => ({
+        '@type': 'City',
+        name: `${city}, Zimbabwe`,
+      })),
+      ...siteConfig.harareSuburbsSchema.map((suburb) => ({
+        '@type': 'Place',
+        name: `${suburb}, Harare, Zimbabwe`,
+      })),
+    ],
+    hasOfferCatalog: {
+      '@type': 'OfferCatalog',
+      name: 'Harare & Nationwide Zimbabwe Plumbing Services',
+      itemListElement: siteConfig.offerCatalogSchema.map((serviceName) => ({
+        '@type': 'Offer',
+        itemOffered: {
+          '@type': 'Service',
+          name: serviceName,
+          provider: { '@id': businessId },
+          areaServed: { '@type': 'Country', name: 'Zimbabwe' },
         },
       })),
     },
-  ],
+  },
+  {
+    '@type': pageType,
+    '@id': `${canonicalUrl}#webpage`,
+    url: canonicalUrl,
+    name: title,
+    description,
+    inLanguage: 'en-ZW',
+    isPartOf: { '@id': websiteId },
+    about: { '@id': businessId },
+  },
+];
+
+if (breadcrumbs.length > 0) {
+  graphNodes.push({
+    '@type': 'BreadcrumbList',
+    '@id': `${canonicalUrl}#breadcrumb`,
+    itemListElement: breadcrumbs.map((crumb, idx) => ({
+      '@type': 'ListItem',
+      position: idx + 1,
+      name: crumb.name,
+      item: new URL(normalizeTrailingPath(crumb.path), siteConfig.business.url).toString(),
+    })),
+  });
+}
+
+if (faqs && faqs.length > 0) {
+  graphNodes.push({
+    '@type': 'FAQPage',
+    '@id': `${canonicalUrl}#faq`,
+    mainEntity: faqs.map((faq) => ({
+      '@type': 'Question',
+      name: faq.question,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: faq.answer,
+      },
+    })),
+  });
+}
+
+if (extraGraph.length > 0) {
+  graphNodes.push(...extraGraph);
+}
+
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@graph': graphNodes,
 };
 ---
 
@@ -114,7 +210,7 @@ const structuredData = {
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <meta name="robots" content="index, follow" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
     <meta name="theme-color" content="#0F2854" />
     <link rel="canonical" href={canonicalUrl} />
 
@@ -128,7 +224,10 @@ const structuredData = {
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonicalUrl} />
     <meta property="og:image" content={ogImageUrl} />
-    <meta property="og:image:alt" content="Mugo Plumbing Solutions technician" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:alt" content="Mugo Plumbing Solutions 24/7 Harare and Zimbabwe plumbing crew" />
 
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
