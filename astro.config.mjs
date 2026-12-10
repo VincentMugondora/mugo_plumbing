@@ -5,7 +5,7 @@ import tailwindcss from '@tailwindcss/vite';
 
 // https://astro.build/config
 export default defineConfig({
-  site: 'https://mugoplumbing.co.zw',
+  site: 'https://www.mugoplumbing.co.zw',
   output: 'static',
   trailingSlash: 'always',
   integrations: [sitemap()],

@@ -59,7 +59,7 @@ export const siteConfig = {
     tagline: '24/7 plumbers based on Bank St, Harare.',
     description:
       '24/7 residential and commercial plumbers based on Bank St, Harare, serving Harare and all of Zimbabwe. We fix burst pipes, solar geysers, borehole booster pumps, JoJo tanks, and blocked drains with written quotes upfront.',
-    url: 'https://mugoplumbing.co.zw',
+    url: 'https://www.mugoplumbing.co.zw',
     domain: 'mugoplumbing.co.zw',
     phoneDisplay: '+263 776 477 958',
     phoneHref: 'tel:+263776477958',
