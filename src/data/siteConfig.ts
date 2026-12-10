@@ -90,7 +90,7 @@ export const siteConfig = {
     { label: 'Home', href: '/', sectionId: 'top' },
     { label: 'Services', href: '/services', sectionId: 'services' },
     { label: 'About', href: '/about', sectionId: 'about' },
-    { label: 'Coverage', href: '/#plumbers', sectionId: 'plumbers' },
+    { label: 'Coverage', href: '/coverage', sectionId: 'plumbers' },
     { label: 'Contact', href: '/#contact', sectionId: 'contact' },
   ],
 

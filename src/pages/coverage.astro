@@ -1,0 +1,454 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import MobileActionBar from '../components/MobileActionBar.astro';
+import harareMap from '../assets/harare-map.png';
+import dispatchPlumberImg from '../assets/dispatch-plumber.jpg';
+import { siteConfig, buildWhatsAppUrl } from '../data/siteConfig';
+
+const defaultWaHref = buildWhatsAppUrl(
+  'Hello Mugo Plumbing Solutions, I need a plumber dispatched in Harare. Please confirm ETA.'
+);
+const outskirtsWaHref = buildWhatsAppUrl(
+  'Hello Mugo Plumbing Solutions, I have a plumbing job outside central Harare (Ruwa / Norton / Chitungwiza) and want to share my location pin for a quote.'
+);
+
+const dispatchZones = [
+  {
+    id: 'central',
+    title: 'Central & inner ring',
+    eta: '20-30 min',
+    note: 'Fastest callouts right off Bank St. Common jobs include commercial office risers, apartment burst flexi-hoses, toilet cistern repairs, and blocked kitchen traps.',
+    suburbs: [
+      { name: 'Harare CBD', eta: '20-25 min' },
+      { name: 'The Avenues', eta: '20-25 min' },
+      { name: 'Eastlea', eta: '25-30 min' },
+      { name: 'Belvedere', eta: '25-30 min' },
+      { name: 'Milton Park', eta: '25-30 min' },
+      { name: 'Braeside', eta: '25-30 min' },
+      { name: 'Southerton', eta: '25-30 min' },
+    ],
+  },
+  {
+    id: 'north',
+    title: 'Northern suburbs',
+    eta: '30-45 min',
+    note: 'Daily routes along Borrowdale Rd and Second St Extension. Heavy focus on dual solar geyser manifolds, JoJo tanks with DAB booster pumps, and bathroom renovations.',
+    suburbs: [
+      { name: 'Avondale', eta: '25-35 min' },
+      { name: 'Mount Pleasant', eta: '30-40 min' },
+      { name: 'Borrowdale', eta: '35-45 min' },
+      { name: 'Borrowdale Brooke', eta: '40-50 min' },
+      { name: 'Vainona', eta: '30-40 min' },
+      { name: 'Helensvale', eta: '35-45 min' },
+      { name: 'Alexandra Park', eta: '25-35 min' },
+    ],
+  },
+  {
+    id: 'east',
+    title: 'Eastern suburbs',
+    eta: '30-40 min',
+    note: 'Direct runs up Enterprise Rd and Mutare Rd. We fix older galvanised pipe leaks, clear root-blocked 110mm sewer lines, and service townhouse complex solar geysers.',
+    suburbs: [
+      { name: 'Highlands', eta: '25-35 min' },
+      { name: 'Newlands', eta: '25-35 min' },
+      { name: 'Chisipite', eta: '30-40 min' },
+      { name: 'Greendale', eta: '30-40 min' },
+      { name: 'Mandara', eta: '35-45 min' },
+      { name: 'Athlone', eta: '30-40 min' },
+      { name: 'Msasa', eta: '25-35 min' },
+    ],
+  },
+  {
+    id: 'south-west',
+    title: 'Western & southern suburbs',
+    eta: '30-45 min',
+    note: 'Quick dispatch via Lomagundi Rd, Seke Rd, and Simon Mazorodze. Covers burst yard supply pipes, borehole booster setups, new-build rough-ins, and drain clearing.',
+    suburbs: [
+      { name: 'Marlborough', eta: '35-45 min' },
+      { name: 'Westgate', eta: '35-45 min' },
+      { name: 'Mabelreign', eta: '30-40 min' },
+      { name: 'Bluff Hill', eta: '35-45 min' },
+      { name: 'Hatfield', eta: '30-40 min' },
+      { name: 'Cranborne', eta: '25-35 min' },
+      { name: 'Waterfalls', eta: '30-45 min' },
+    ],
+  },
+] as const;
+
+const fastDispatchPoints = [
+  {
+    title: 'Central CBD launch point',
+    body: 'Leaving from Bank St puts our vans minutes from Samora Machel, Enterprise Rd, Lomagundi, and Seke Rd in every direction.',
+  },
+  {
+    title: 'Parts already loaded',
+    body: "Copper and PPR couplers, brass ball valves, solar elements, float valves, and drain rods stay on the truck so we don't lose an hour stuck in hardware traffic.",
+  },
+  {
+    title: 'Live ETA on WhatsApp',
+    body: "Drop your WhatsApp location pin and we'll confirm the plumber's real arrival time before heading out.",
+  },
+] as const;
+---
+
+<BaseLayout
+  title="Harare Plumbing Service Areas & Coverage | Mugo Plumbing Solutions"
+  description="24/7 plumbing dispatch from Bank St, Harare CBD to Borrowdale, Avondale, Mount Pleasant, Greendale, Highlands, Marlborough, Hatfield, Waterfalls, and surrounding suburbs."
+  canonicalPath="/coverage"
+>
+  <Header />
+
+  <main id="main-content">
+    <!-- 1. Coverage Hero + Live Suburb ETA Finder + Bank St Map -->
+    <section aria-labelledby="coverage-page-heading" class="bg-white">
+      <div class="mx-auto max-w-[1280px] px-5 py-10 sm:px-8 lg:px-16 lg:py-[68px]">
+        <div class="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
+          <!-- Left: Heading + Interactive Suburb Checker -->
+          <div class="lg:col-span-6">
+            <nav aria-label="Breadcrumb" class="mb-3.5 text-[12.5px] font-medium text-[#5C738F]">
+              <a href="/" class="font-semibold text-[#1C4D8D] hover:underline">Home</a>
+              <span class="mx-1.5" aria-hidden="true">/</span>
+              <span>Harare coverage</span>
+            </nav>
+
+            <h1
+              id="coverage-page-heading"
+              class="font-heading text-[32px] font-extrabold leading-[1.08] tracking-[-0.03em] text-[#0F2854] sm:text-[40px] lg:text-[46px]"
+            >
+              <span class="block">Where our Harare vans</span>
+              <span class="block text-[#1C4D8D]">run day &amp; night.</span>
+            </h1>
+
+            <p class="mt-4 max-w-[490px] text-[14px] font-normal leading-[1.62] text-ink-muted sm:text-[15px]">
+              Every van leaves straight from our Bank St CBD workshop. Type your suburb below to check typical arrival times and dispatch straight on WhatsApp.
+            </p>
+
+            <!-- Live Suburb Quick-Finder -->
+            <div
+              class="mt-6 max-w-[500px] rounded-[16px] border border-[#D5E6F5] bg-[#F4F9FD] p-4"
+              data-whatsapp-digits={siteConfig.business.whatsappDigits}
+              id="mugo-suburb-finder"
+            >
+              <label for="mugo-suburb-search" class="mb-2 block text-[12.5px] font-semibold text-[#0F2854]">
+                Check your Harare suburb
+              </label>
+              <input
+                id="mugo-suburb-search"
+                type="text"
+                autocomplete="off"
+                placeholder="Try Borrowdale, Avondale, Greendale, Hatfield..."
+                class="h-11 w-full rounded-[10px] border border-[#C8DDF0] bg-white px-3.5 text-[14px] text-[#0F2854] placeholder:text-ink-muted focus:border-[#1C4D8D] focus:outline-none"
+              />
+
+              <div class="mt-3 flex flex-wrap items-center justify-between gap-3 rounded-[12px] border border-[#DCEAF6] bg-white px-3.5 py-3">
+                <div>
+                  <p id="mugo-suburb-title" class="font-heading text-[14px] font-bold leading-snug text-[#0F2854]">
+                    Harare CBD &amp; all main suburbs
+                  </p>
+                  <p id="mugo-suburb-meta" class="mt-0.5 text-[12px] text-ink-muted">
+                    Typical arrival: 20-45 min · Direct from Bank St
+                  </p>
+                </div>
+                <a
+                  id="mugo-suburb-wa"
+                  href={defaultWaHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center justify-center rounded-full bg-[#25D366] px-4 py-2 text-[12.5px] font-semibold text-white transition-opacity hover:opacity-95"
+                >
+                  WhatsApp dispatch
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Framed Bank St Harare Map Card -->
+          <div class="lg:col-span-6">
+            <div class="flex flex-col gap-3 rounded-[20px] border border-[#DCEAF6] bg-[#F2F6FA] p-3.5">
+              <a
+                href={siteConfig.business.mapsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Open Mugo Plumbing Solutions workshop on Bank St, Harare in Google Maps"
+                class="group relative block min-h-[260px] overflow-hidden rounded-[14px] bg-[#E5EFF7] sm:min-h-[340px]"
+              >
+                <Image
+                  src={harareMap}
+                  alt="Map showing Mugo Plumbing Solutions dispatch workshop on Bank St, Harare, Zimbabwe"
+                  width={680}
+                  height={420}
+                  widths={[400, 560, 760]}
+                  sizes="(max-width: 1023px) 100vw, 560px"
+                  loading="eager"
+                  fetchpriority="high"
+                  decoding="sync"
+                  class="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.02]"
+                />
+                <div class="relative z-10 m-3.5 inline-flex items-center gap-2 rounded-full bg-white/95 px-3.5 py-1.5 text-[12px] font-semibold text-[#0F2854] shadow-sm">
+                  <span class="size-2 rounded-full bg-[#1C4D8D]" aria-hidden="true"></span>
+                  <span>{siteConfig.business.address.full} · Open 24/7</span>
+                </div>
+              </a>
+
+              <a
+                href={siteConfig.business.mapsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="flex w-full items-center justify-center gap-2 rounded-[10px] bg-gradient-to-r from-[#0F2854] via-[#153973] to-[#1C4D8D] px-5 py-3 text-center text-[13.5px] font-semibold text-white shadow-sm transition-opacity hover:opacity-95"
+              >
+                <span>Open Bank St workshop in Google Maps</span>
+                <svg class="size-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M7 17 17 7" />
+                  <path d="M7 7h10v10" />
+                </svg>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Four Harare Dispatch Zones -->
+    <section aria-labelledby="zones-heading" class="bg-[#F2F6FA]">
+      <div class="mx-auto max-w-[1280px] px-5 py-14 sm:px-8 lg:px-16 lg:py-[76px]">
+        <div class="mb-9 flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
+          <h2
+            id="zones-heading"
+            class="font-heading text-[28px] font-extrabold leading-[1.14] tracking-[-0.025em] text-[#0F2854] sm:text-[34px] lg:text-[38px]"
+          >
+            Four Harare dispatch zones
+          </h2>
+          <p class="max-w-[440px] text-[14px] font-normal leading-[1.6] text-ink-muted sm:text-[15px]">
+            Click any suburb pill to check its arrival window. Our crew knows Harare's roads, water pressure quirks, and local fittings inside out.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 gap-4 md:grid-cols-2 lg:gap-5">
+          {dispatchZones.map((zone) => (
+            <article
+              data-zone-card
+              class="flex flex-col justify-between gap-5 rounded-[18px] border border-[#DFECF6] bg-white p-6 transition-all duration-200 sm:p-7"
+            >
+              <div>
+                <div class="flex items-start justify-between gap-3">
+                  <h3 class="font-heading text-[19px] font-bold leading-[1.25] tracking-[-0.02em] text-[#0F2854]">
+                    {zone.title}
+                  </h3>
+                  <span class="shrink-0 rounded-full bg-[#E8F5FC] px-3 py-1 text-[12px] font-bold tabular-nums text-[#1C4D8D]">
+                    {zone.eta}
+                  </span>
+                </div>
+                <p class="mt-2.5 text-[14px] font-normal leading-[1.6] text-ink-muted">
+                  {zone.note}
+                </p>
+              </div>
+
+              <div class="flex flex-wrap gap-2 border-t border-[#EDF4FA] pt-4">
+                {zone.suburbs.map((suburb) => (
+                  <button
+                    type="button"
+                    data-suburb-pill
+                    data-suburb-name={suburb.name}
+                    data-suburb-eta={suburb.eta}
+                    class="cursor-pointer rounded-full border border-[#DCEAF6] bg-[#F8FBFD] px-3 py-1.5 text-[12.5px] font-medium text-[#0F2854] transition-colors hover:border-[#0F2854] hover:bg-[#0F2854] hover:text-white"
+                  >
+                    {suburb.name}
+                  </button>
+                ))}
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Why Bank St Dispatch Reaches You Faster -->
+    <section aria-labelledby="fast-dispatch-heading" class="bg-white">
+      <div class="mx-auto max-w-[1280px] px-5 py-16 sm:px-8 lg:px-16 lg:py-[84px]">
+        <div class="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-14">
+          <div class="lg:col-span-5">
+            <div class="aspect-[4/3] overflow-hidden rounded-[18px] bg-[#0F2854] shadow-[0_20px_44px_-16px_rgba(15,40,84,0.22)] lg:aspect-[4/5] lg:rounded-[20px]">
+              <Image
+                src={dispatchPlumberImg}
+                alt="Mugo Plumbing Solutions plumber on a Harare roof holding copper piping beside a Union Power solar geyser"
+                width={900}
+                height={1100}
+                widths={[400, 640, 900]}
+                sizes="(max-width: 1023px) 100vw, 480px"
+                loading="lazy"
+                decoding="async"
+                class="h-full w-full object-cover object-top"
+              />
+            </div>
+          </div>
+
+          <div class="lg:col-span-7">
+            <h2
+              id="fast-dispatch-heading"
+              class="font-heading text-[28px] font-extrabold leading-[1.14] tracking-[-0.025em] text-[#0F2854] sm:text-[34px] lg:text-[38px]"
+            >
+              Why Bank St dispatch reaches you faster
+            </h2>
+
+            <div class="mt-7 divide-y divide-[#E3EDF7] border-b border-t border-[#E3EDF7]">
+              {fastDispatchPoints.map((point) => (
+                <div class="py-5">
+                  <h3 class="font-heading text-[17px] font-bold leading-[1.3] tracking-[-0.02em] text-[#0F2854]">
+                    {point.title}
+                  </h3>
+                  <p class="mt-1.5 text-[14px] font-normal leading-[1.62] text-ink-muted">
+                    {point.body}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Outside Central Harare (Ruwa, Norton, Chitungwiza) -->
+    <section aria-labelledby="outskirts-heading" class="bg-[#F2F6FA]">
+      <div class="mx-auto max-w-[1280px] px-5 pb-10 pt-12 sm:px-8 lg:px-16 lg:pb-12 lg:pt-16">
+        <div class="flex flex-col items-start justify-between gap-6 rounded-[18px] border border-[#DFECF6] bg-white p-7 sm:p-9 lg:flex-row lg:items-center lg:rounded-[20px]">
+          <div class="max-w-xl">
+            <h2
+              id="outskirts-heading"
+              class="font-heading text-[24px] font-extrabold leading-[1.18] tracking-[-0.025em] text-[#0F2854] sm:text-[26px]"
+            >
+              Building or upgrading in Ruwa, Norton, or Chitungwiza?
+            </h2>
+            <p class="mt-2 text-[14px] font-normal leading-[1.62] text-ink-muted">
+              We also schedule stocked vans outside central Harare for full solar geyser installs, borehole JoJo tank manifolds, new-build pipework, and estate maintenance. Send your WhatsApp pin and job details for a written quote.
+            </p>
+          </div>
+          <div class="flex w-full flex-wrap gap-2.5 lg:w-auto">
+            <a
+              href={outskirtsWaHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex flex-1 items-center justify-center rounded-full bg-[#25D366] px-6 py-3 text-[13.5px] font-semibold text-white transition-opacity hover:opacity-95 sm:flex-none"
+            >
+              WhatsApp your pin
+            </a>
+            <a
+              href={siteConfig.business.phoneHref}
+              class="inline-flex flex-1 items-center justify-center rounded-full bg-[#0F2854] px-6 py-3 text-[13.5px] font-semibold text-white transition-colors hover:bg-[#1C4D8D] sm:flex-none"
+            >
+              Call {siteConfig.business.phoneDisplay}
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <SiteFooter />
+  </main>
+
+  <MobileActionBar />
+</BaseLayout>
+
+<script is:inline>
+  (function initCoverageFinder() {
+    const finder = document.getElementById('mugo-suburb-finder');
+    const input = document.getElementById('mugo-suburb-search');
+    const titleEl = document.getElementById('mugo-suburb-title');
+    const metaEl = document.getElementById('mugo-suburb-meta');
+    const waEl = document.getElementById('mugo-suburb-wa');
+    const pills = Array.from(document.querySelectorAll('[data-suburb-pill]'));
+    const cards = Array.from(document.querySelectorAll('[data-zone-card]'));
+    if (!finder || !input || !titleEl || !metaEl || !waEl) return;
+
+    const waDigits = finder.getAttribute('data-whatsapp-digits') || '263776477958';
+
+    const resetStyles = () => {
+      pills.forEach((p) => {
+        p.className =
+          'cursor-pointer rounded-full border border-[#DCEAF6] bg-[#F8FBFD] px-3 py-1.5 text-[12.5px] font-medium text-[#0F2854] transition-colors hover:border-[#0F2854] hover:bg-[#0F2854] hover:text-white';
+      });
+      cards.forEach((c) => {
+        c.className =
+          'flex flex-col justify-between gap-5 rounded-[18px] border border-[#DFECF6] bg-white p-6 transition-all duration-200 sm:p-7';
+      });
+    };
+
+    const highlightPill = (pill) => {
+      pill.className =
+        'cursor-pointer rounded-full border border-[#0F2854] bg-[#0F2854] px-3 py-1.5 text-[12.5px] font-semibold text-white transition-colors';
+      const card = pill.closest('[data-zone-card]');
+      if (card) {
+        card.className =
+          'flex flex-col justify-between gap-5 rounded-[18px] border border-[#1C4D8D] bg-white p-6 shadow-[0_12px_28px_-10px_rgba(28,77,141,0.2)] transition-all duration-200 sm:p-7';
+      }
+    };
+
+    const updateResult = (name, eta, isCustom) => {
+      if (isCustom) {
+        titleEl.textContent = 'Send your pin for ' + name;
+        metaEl.textContent = 'We also schedule Greater Harare & outskirts vans';
+        waEl.textContent = 'WhatsApp pin';
+        waEl.href =
+          'https://wa.me/' +
+          waDigits +
+          '?text=' +
+          encodeURIComponent(
+            'Hello Mugo Plumbing Solutions, I need a plumber in ' + name + '. Can you confirm availability and ETA?'
+          );
+      } else {
+        titleEl.textContent = name + ' · covered 24/7';
+        metaEl.textContent = 'Typical arrival: ' + eta + ' · Direct from Bank St';
+        waEl.textContent = 'Dispatch to ' + name;
+        waEl.href =
+          'https://wa.me/' +
+          waDigits +
+          '?text=' +
+          encodeURIComponent(
+            'Hello Mugo Plumbing Solutions, I need a plumber dispatched to ' + name + ', Harare. Please confirm ETA.'
+          );
+      }
+    };
+
+    pills.forEach((pill) => {
+      pill.addEventListener('click', () => {
+        const name = pill.getAttribute('data-suburb-name') || '';
+        const eta = pill.getAttribute('data-suburb-eta') || '30-45 min';
+        resetStyles();
+        highlightPill(pill);
+        input.value = name;
+        updateResult(name, eta, false);
+        finder.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      });
+    });
+
+    input.addEventListener('input', () => {
+      const q = input.value.trim().toLowerCase();
+      resetStyles();
+      if (!q) {
+        titleEl.textContent = 'Harare CBD & all main suburbs';
+        metaEl.textContent = 'Typical arrival: 20-45 min · Direct from Bank St';
+        waEl.textContent = 'WhatsApp dispatch';
+        waEl.href =
+          'https://wa.me/' +
+          waDigits +
+          '?text=' +
+          encodeURIComponent('Hello Mugo Plumbing Solutions, I need a plumber dispatched in Harare. Please confirm ETA.');
+        return;
+      }
+
+      const match = pills.find((p) => (p.getAttribute('data-suburb-name') || '').toLowerCase().includes(q));
+      if (match) {
+        highlightPill(match);
+        updateResult(
+          match.getAttribute('data-suburb-name') || '',
+          match.getAttribute('data-suburb-eta') || '30-45 min',
+          false
+        );
+      } else {
+        updateResult(input.value.trim(), '', true);
+      }
+    });
+  })();
+</script>
