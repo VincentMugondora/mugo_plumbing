@@ -144,13 +144,13 @@ const defaultWaHref = buildWhatsAppUrl(
                   />
                 </div>
                 <div>
-                  <label for="quote-suburb" class="sr-only">Harare Suburb</label>
+                  <label for="quote-suburb" class="sr-only">City or Suburb</label>
                   <input
                     id="quote-suburb"
                     name="suburb"
                     type="text"
                     required
-                    placeholder="Harare Suburb *"
+                    placeholder="City or Suburb (Zimbabwe) *"
                     class="min-h-[46px] w-full rounded-[10px] border border-[#DCE8F2] bg-[#FAFCFE] px-4 py-3 text-[14px] text-[#0F2854] placeholder:text-ink-muted focus:border-[#1C4D8D] focus:bg-white focus:outline-none"
                   />
                 </div>
@@ -411,7 +411,7 @@ const defaultWaHref = buildWhatsAppUrl(
         const message = String(data.get('message') || '').trim();
 
         if (!name || !phone || !suburb) {
-          showStatus('Please enter your name, phone number, and Harare suburb.', 'error');
+          showStatus('Please enter your name, phone number, and city or suburb.', 'error');
           return;
         }
 

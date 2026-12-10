@@ -67,10 +67,17 @@ const structuredData = {
           closes: '23:59',
         },
       ],
-      areaServed: siteConfig.harareSuburbsSchema.map((suburb) => ({
-        '@type': 'Place',
-        name: `${suburb}, Harare, Zimbabwe`,
-      })),
+      areaServed: [
+        { '@type': 'Country', name: 'Zimbabwe' },
+        ...siteConfig.serviceAreas.map((city) => ({
+          '@type': 'City',
+          name: `${city}, Zimbabwe`,
+        })),
+        ...siteConfig.harareSuburbsSchema.map((suburb) => ({
+          '@type': 'Place',
+          name: `${suburb}, Harare, Zimbabwe`,
+        })),
+      ],
       hasOfferCatalog: {
         '@type': 'OfferCatalog',
         name: 'Harare Residential & Commercial Plumbing Services',
