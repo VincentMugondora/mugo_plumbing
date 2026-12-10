@@ -23,8 +23,8 @@ const portraitMap: Record<TestimonialItem['photoKey'], ImageMetadata> = {
 const testimonials = await Promise.all(
   siteConfig.testimonials.map(async (item) => {
     const [spotlightImg, avatarImg] = await Promise.all([
-      getImage({ src: portraitMap[item.photoKey], width: 640, format: 'webp' }),
-      getImage({ src: portraitMap[item.photoKey], width: 120, format: 'webp' }),
+      getImage({ src: portraitMap[item.photoKey], width: 440, quality: 72, format: 'webp' }),
+      getImage({ src: portraitMap[item.photoKey], width: 96, quality: 72, format: 'webp' }),
     ]);
     return {
       ...item,
@@ -74,12 +74,12 @@ const initialNext = testimonials[1];
       class="mx-auto grid max-w-[1040px] grid-cols-1 items-center gap-5 lg:grid-cols-12"
     >
       <!-- Left Flank Quote Card (Receded White Card — click to move into spotlight) -->
-      <article
+      <div
         id="mugo-t-left"
         role="button"
         tabindex="0"
         aria-label="Bring previous review into spotlight"
-        class="hidden min-h-[316px] cursor-pointer flex-col justify-between rounded-[16px] border border-[#E6F0F7] bg-white/90 p-6 opacity-75 transition-all duration-300 hover:border-[#CBE2F2] hover:opacity-100 lg:col-span-4 lg:flex"
+        class="hidden min-h-[316px] cursor-pointer flex-col justify-between rounded-[16px] border border-[#E6F0F7] bg-white p-6 transition-all duration-300 hover:border-[#4988C4] lg:col-span-4 lg:flex lg:scale-[0.96] lg:hover:scale-[0.98]"
       >
         <div>
           <div class="flex items-center justify-between gap-3">
@@ -119,10 +119,10 @@ const initialNext = testimonials[1];
         </div>
 
         <div class="mt-6 flex items-center justify-between pt-4 text-xs">
-          <span class="text-sm tracking-tight text-[#F59E0B]" aria-label="5 out of 5 stars">★★★★★</span>
-          <span id="mugo-t-l-date" class="tabular-nums text-[#94A3B8]">{initialPrev.date}</span>
+          <span class="text-sm tracking-tight text-[#B45309]" aria-label="5 out of 5 stars">★★★★★</span>
+          <span id="mugo-t-l-date" class="tabular-nums text-[#52657A]">{initialPrev.date}</span>
         </div>
-      </article>
+      </div>
 
       <!-- Center Spotlight Card (Full-Bleed Portrait of Commenter + Straddling Arrows) -->
       <div id="mugo-t-center-wrap" class="relative lg:col-span-4">
@@ -146,8 +146,8 @@ const initialNext = testimonials[1];
             id="mugo-t-c-photo"
             src={initialCurr.portraitSrc}
             alt={initialCurr.portraitAlt}
-            width="640"
-            height="853"
+            width="440"
+            height="586"
             loading="lazy"
             decoding="async"
             class="absolute inset-0 h-full w-full object-cover object-top"
@@ -208,12 +208,12 @@ const initialNext = testimonials[1];
       </div>
 
       <!-- Right Flank Quote Card (Receded White Card — click to move into spotlight) -->
-      <article
+      <div
         id="mugo-t-right"
         role="button"
         tabindex="0"
         aria-label="Bring next review into spotlight"
-        class="hidden min-h-[316px] cursor-pointer flex-col justify-between rounded-[16px] border border-[#E6F0F7] bg-white/90 p-6 opacity-75 transition-all duration-300 hover:border-[#CBE2F2] hover:opacity-100 lg:col-span-4 lg:flex"
+        class="hidden min-h-[316px] cursor-pointer flex-col justify-between rounded-[16px] border border-[#E6F0F7] bg-white p-6 transition-all duration-300 hover:border-[#4988C4] lg:col-span-4 lg:flex lg:scale-[0.96] lg:hover:scale-[0.98]"
       >
         <div>
           <div class="flex items-center justify-between gap-3">
@@ -253,25 +253,30 @@ const initialNext = testimonials[1];
         </div>
 
         <div class="mt-6 flex items-center justify-between pt-4 text-xs">
-          <span class="text-sm tracking-tight text-[#F59E0B]" aria-label="5 out of 5 stars">★★★★★</span>
-          <span id="mugo-t-r-date" class="tabular-nums text-[#94A3B8]">{initialNext.date}</span>
+          <span class="text-sm tracking-tight text-[#B45309]" aria-label="5 out of 5 stars">★★★★★</span>
+          <span id="mugo-t-r-date" class="tabular-nums text-[#52657A]">{initialNext.date}</span>
         </div>
-      </article>
+      </div>
     </div>
 
-    <!-- Pagination Dots -->
-    <div id="mugo-t-dots" class="mt-8 flex items-center justify-center gap-2">
+    <!-- Pagination Dots (28px WCAG touch targets with crisp inner pill) -->
+    <div id="mugo-t-dots" class="mt-6 flex items-center justify-center gap-1">
       {testimonials.map((_, index) => (
         <button
           type="button"
           data-mugo-dot={String(index)}
           aria-label={`Show testimonial ${index + 1}`}
           aria-current={index === 0 ? 'true' : 'false'}
-          class:list={[
-            'h-2 cursor-pointer rounded-full transition-all duration-300',
-            index === 0 ? 'w-6 bg-[#1C4D8D]' : 'w-2 bg-[#CBE2F2] hover:bg-[#4988C4]',
-          ]}
-        ></button>
+          class="group inline-flex min-h-[28px] min-w-[28px] cursor-pointer items-center justify-center rounded-full"
+        >
+          <span
+            data-dot-pill
+            class:list={[
+              'block h-2 rounded-full transition-all duration-300',
+              index === 0 ? 'w-6 bg-[#1C4D8D]' : 'w-2 bg-[#B5D2E8] group-hover:bg-[#4988C4]',
+            ]}
+          ></span>
+        </button>
       ))}
     </div>
   </div>
@@ -399,7 +404,7 @@ const initialNext = testimonials[1];
         href={commercialWaHref}
         target="_blank"
         rel="noopener noreferrer"
-        class="inline-flex items-center justify-center rounded-full bg-[#25D366] px-6 py-2.5 text-[13.5px] font-semibold leading-none text-white transition-opacity hover:opacity-95"
+        class="inline-flex items-center justify-center rounded-full bg-[#117A3E] px-6 py-2.5 text-[13.5px] font-semibold leading-none text-white transition-colors hover:bg-[#0E6633]"
       >
         WhatsApp Commercial Desk
       </a>
@@ -475,9 +480,12 @@ const initialNext = testimonials[1];
       dots.forEach((dot, i) => {
         const active = i === activeIdx;
         dot.setAttribute('aria-current', String(active));
-        dot.className = active
-          ? 'h-2 w-6 cursor-pointer rounded-full bg-[#1C4D8D] transition-all duration-300'
-          : 'h-2 w-2 cursor-pointer rounded-full bg-[#CBE2F2] transition-all duration-300 hover:bg-[#4988C4]';
+        const pill = dot.querySelector('[data-dot-pill]');
+        if (pill) {
+          pill.className = active
+            ? 'block h-2 w-6 rounded-full bg-[#1C4D8D] transition-all duration-300'
+            : 'block h-2 w-2 rounded-full bg-[#B5D2E8] transition-all duration-300 group-hover:bg-[#4988C4]';
+        }
       });
     };
 
@@ -486,17 +494,13 @@ const initialNext = testimonials[1];
       activeIdx = ((nextIdx % len) + len) % len;
       const shift = dir >= 0 ? '-14px' : '14px';
 
-      spotlightCard.style.opacity = '0.55';
-      spotlightCard.style.transform = 'translateX(' + shift + ') scale(0.97)';
-      if (leftCard) leftCard.style.opacity = '0.45';
-      if (rightCard) rightCard.style.opacity = '0.45';
+      spotlightCard.style.opacity = '0.82';
+      spotlightCard.style.transform = 'translateX(' + shift + ') scale(0.98)';
 
       window.setTimeout(() => {
         applyContent();
         spotlightCard.style.opacity = '1';
         spotlightCard.style.transform = 'translateX(0) scale(1)';
-        if (leftCard) leftCard.style.opacity = '';
-        if (rightCard) rightCard.style.opacity = '';
       }, 160);
     };
 

@@ -3,9 +3,7 @@ import { Image } from 'astro:assets';
 import dispatchPlumberImg from '../assets/dispatch-plumber.jpg';
 import { siteConfig, buildWhatsAppUrl } from '../data/siteConfig';
 
-const dispatchWaHref = buildWhatsAppUrl(
-  'Hello Mugo Plumbing Solutions, I need a plumber dispatched in Harare. Please assist with ETA and a quote.'
-);
+const dispatchWaHref = buildWhatsAppUrl();
 ---
 
 <section id="plumbers" aria-labelledby="dispatch-heading" class="bg-white">
@@ -69,7 +67,7 @@ const dispatchWaHref = buildWhatsAppUrl(
                 href={dispatchWaHref}
                 target="_blank"
                 rel="noopener noreferrer"
-                class="group flex flex-col items-center gap-1 text-[#179948] transition-colors hover:text-[#0F2854]"
+                class="group flex flex-col items-center gap-1 text-[#117A3E] transition-colors hover:text-[#0F2854]"
               >
                 <span class="flex size-7 items-center justify-center rounded-full bg-[#E9FAF0]">
                   <svg class="size-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -104,8 +102,9 @@ const dispatchWaHref = buildWhatsAppUrl(
           alt="Mugo Plumbing Solutions plumber in blue hi-vis uniform installing copper pipework on a roof solar geyser in Harare"
           width={900}
           height={1100}
-          widths={[400, 600, 900]}
-          sizes="(max-width: 1023px) 100vw, 420px"
+          widths={[360, 480, 640]}
+          sizes="(max-width: 1023px) 92vw, 380px"
+          quality={72}
           loading="lazy"
           decoding="async"
           class="absolute inset-0 h-full w-full object-cover object-top"
@@ -144,15 +143,15 @@ const dispatchWaHref = buildWhatsAppUrl(
           </div>
 
           <div class="grid w-full grid-cols-3 items-end gap-2.5 px-3">
-            <div class="h-[112px] rounded-t-[10px] bg-[#4988C4] px-2.5 pt-3 text-center">
+            <div class="h-[112px] rounded-t-[10px] bg-[#1C4D8D] px-2.5 pt-3 text-center">
               <p class="text-[11px] font-bold text-white">CBD</p>
-              <p class="mt-0.5 text-[10px] text-[#E6F6FC]">20 min</p>
+              <p class="mt-0.5 text-[10px] text-[#DCEEFF]">20 min</p>
             </div>
-            <div class="h-[78px] rounded-t-[10px] bg-[#4988C4]/80 px-2.5 pt-3 text-center">
+            <div class="h-[78px] rounded-t-[10px] bg-[#163F76] px-2.5 pt-3 text-center">
               <p class="text-[11px] font-bold text-white">North</p>
-              <p class="mt-0.5 text-[10px] text-[#E6F6FC]">35 min</p>
+              <p class="mt-0.5 text-[10px] text-[#DCEEFF]">35 min</p>
             </div>
-            <div class="h-[46px] rounded-t-[10px] bg-[#4988C4]/55 px-2.5 pt-2.5 text-center">
+            <div class="h-[46px] rounded-t-[10px] bg-[#0F2854] px-2.5 pt-2.5 text-center">
               <p class="text-[10px] font-bold text-white">Outer</p>
             </div>
           </div>

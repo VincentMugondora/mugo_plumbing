@@ -8,6 +8,9 @@ export default defineConfig({
   site: 'https://www.mugoplumbing.co.zw',
   output: 'static',
   trailingSlash: 'always',
+  build: {
+    inlineStylesheets: 'always',
+  },
   integrations: [sitemap()],
   vite: {
     plugins: [tailwindcss()],

@@ -4,9 +4,7 @@ import harareMap from '../assets/harare-map.png';
 import SiteFooter from './SiteFooter.astro';
 import { siteConfig, buildWhatsAppUrl } from '../data/siteConfig';
 
-const whatsappHref = buildWhatsAppUrl(
-  'Hello Mugo Plumbing Solutions, I would like to book a plumber in Harare.'
-);
+const whatsappHref = buildWhatsAppUrl();
 ---
 
 <!-- Contact Section -->
@@ -67,7 +65,7 @@ const whatsappHref = buildWhatsAppUrl(
           class="group flex max-w-[290px] items-center justify-between rounded-[12px] border-2 border-white bg-white/60 px-4 py-3 shadow-2xs transition-colors hover:bg-white"
         >
           <span class="text-[14px] font-semibold text-[#0F2854]">WhatsApp Dispatch</span>
-          <span class="flex size-7 items-center justify-center rounded-[7px] bg-[#25D366] text-white transition-transform group-hover:scale-105" aria-hidden="true">
+          <span class="flex size-7 items-center justify-center rounded-[7px] bg-[#117A3E] text-white transition-transform group-hover:scale-105" aria-hidden="true">
             <svg class="size-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
               <path d="M7 17 17 7" />
               <path d="M7 7h10v10" />
