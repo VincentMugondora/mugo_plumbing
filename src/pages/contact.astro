@@ -1,0 +1,572 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import MobileActionBar from '../components/MobileActionBar.astro';
+import harareMap from '../assets/harare-map.png';
+import { siteConfig, buildWhatsAppUrl } from '../data/siteConfig';
+
+const formEndpoint = import.meta.env.PUBLIC_FORM_ENDPOINT || '';
+const web3FormsKey = import.meta.env.PUBLIC_WEB3FORMS_ACCESS_KEY || '';
+
+const whatsappHref = buildWhatsAppUrl(
+  'Hello Mugo Plumbing Solutions, I would like to send photos or a location pin for a plumbing quote in Zimbabwe.'
+);
+
+const serviceChips = [
+  'Burst pipe / leak',
+  'Solar geyser',
+  'JoJo & borehole pump',
+  'Blocked drain',
+  'Bathroom / kitchen',
+  'Commercial SLA',
+] as const;
+
+const contactFaqs = [
+  {
+    id: 'after-hours',
+    question: 'Do you really answer at night and on Sundays?',
+    answer: `Yes. Burst pipes and overflowing geysers don't wait for Monday morning. Call ${siteConfig.business.phoneDisplay} directly any hour and you'll reach our Bank St emergency crew.`,
+  },
+  {
+    id: 'whatsapp-estimate',
+    question: 'Can I get an estimate from a WhatsApp photo first?',
+    answer:
+      "Yes. Send a clear photo of the pipe, mixer, solar geyser, or JoJo pump setup on WhatsApp. We'll give you a realistic ballpark right away and confirm the exact written price on site before starting.",
+  },
+  {
+    id: 'nationwide-zimbabwe',
+    question: 'Do you travel outside Harare for installations and repairs?',
+    answer:
+      'Yes. We cover all of Zimbabwe from our Bank St, Harare base, including Bulawayo, Mutare, Gweru, Masvingo, Chinhoyi, Marondera, Ruwa, Norton, and Chitungwiza. Send your pin and scope on WhatsApp and we will schedule a stocked crew.',
+  },
+  {
+    id: 'commercial-billing',
+    question: 'How do townhouse complexes and offices set up monthly billing?',
+    answer: `Select Commercial SLA in the form above or email ${siteConfig.business.email}. We'll walk your property, list your geysers, pumps, and main lines, and send a clean monthly or quarterly maintenance proposal.`,
+  },
+] as const;
+---
+
+<BaseLayout
+  title="Contact Mugo Plumbing Solutions | 24/7 Harare & Nationwide Zimbabwe"
+  description="Call +263 776 477 958 or WhatsApp Mugo Plumbing Solutions on Bank St, Harare. 24/7 emergency Harare dispatch and nationwide plumbing across Zimbabwe with written quotes upfront."
+  canonicalPath="/contact"
+>
+  <Header />
+
+  <main id="main-content">
+    <!-- 1. Contact Hero + 3 Direct Dispatch Cards -->
+    <section aria-labelledby="contact-page-heading" class="bg-white">
+      <div class="mx-auto max-w-[1280px] px-5 py-10 sm:px-8 lg:px-16 lg:py-[58px]">
+        <nav aria-label="Breadcrumb" class="mb-3.5 text-[12.5px] font-medium text-[#5C738F]">
+          <a href="/" class="font-semibold text-[#1C4D8D] hover:underline">Home</a>
+          <span class="mx-1.5" aria-hidden="true">/</span>
+          <span>Contact</span>
+        </nav>
+
+        <div class="grid grid-cols-1 items-end gap-5 lg:grid-cols-12 lg:gap-10">
+          <h1
+            id="contact-page-heading"
+            class="font-heading text-[32px] font-extrabold leading-[1.08] tracking-[-0.03em] text-[#0F2854] sm:text-[40px] lg:col-span-7 lg:text-[46px]"
+          >
+            <span class="block">Talk straight to our</span>
+            <span class="block text-[#1C4D8D]">Bank St plumbers.</span>
+          </h1>
+          <p class="text-[14px] font-normal leading-[1.62] text-ink-muted sm:text-[15px] lg:col-span-5">
+            Burst pipe right now? Call or send a WhatsApp photo for the fastest dispatch in Harare. For nationwide Zimbabwe installs or commercial maintenance quotes, use the form below.
+          </p>
+        </div>
+
+        <!-- 3 Direct Dispatch Cards -->
+        <div class="mt-9 grid grid-cols-1 gap-4 md:grid-cols-3">
+          <a
+            href={siteConfig.business.phoneHref}
+            class="group flex items-start gap-3.5 rounded-[16px] border border-[#DFECF6] bg-[#F8FBFD] p-5 transition-colors hover:border-[#1C4D8D] hover:bg-white"
+          >
+            <span class="flex size-11 shrink-0 items-center justify-center rounded-[11px] bg-[#0F2854] text-[#BDE8F5] transition-colors group-hover:bg-[#1C4D8D]" aria-hidden="true">
+              <svg class="size-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z" />
+              </svg>
+            </span>
+            <div>
+              <p class="font-heading text-[15px] font-bold leading-[1.3] tracking-[-0.015em] text-[#0F2854]">
+                Call 24/7 dispatch
+              </p>
+              <p class="mt-1 text-[14px] font-semibold text-[#1C4D8D]">{siteConfig.business.phoneDisplay}</p>
+              <p class="mt-1 text-[12.5px] leading-[1.45] text-[#5C738F]">
+                Answered day and night straight from our Harare workshop.
+              </p>
+            </div>
+          </a>
+
+          <a
+            href={whatsappHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="group flex items-start gap-3.5 rounded-[16px] border border-[#DFECF6] bg-[#F8FBFD] p-5 transition-colors hover:border-[#25D366] hover:bg-white"
+          >
+            <span class="flex size-11 shrink-0 items-center justify-center rounded-[11px] bg-[#25D366] text-white" aria-hidden="true">
+              <svg class="size-[18px]" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.49 0 .14 5.35.14 11.92c0 2.1.55 4.15 1.59 5.96L0 24l6.29-1.65a11.9 11.9 0 0 0 5.77 1.47h.01c6.57 0 11.92-5.35 11.92-11.92 0-3.18-1.24-6.18-3.47-8.42ZM12.07 21.8h-.01a9.87 9.87 0 0 1-5.04-1.38l-.36-.21-3.73.98 1-3.64-.24-.37a9.84 9.84 0 0 1-1.52-5.26c0-5.46 4.44-9.9 9.9-9.9 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 0 1 2.9 7c0 5.46-4.44 9.88-9.89 9.88Z" />
+              </svg>
+            </span>
+            <div>
+              <p class="font-heading text-[15px] font-bold leading-[1.3] tracking-[-0.015em] text-[#0F2854]">
+                WhatsApp photos &amp; pins
+              </p>
+              <p class="mt-1 text-[14px] font-semibold text-[#179948]">Chat on WhatsApp</p>
+              <p class="mt-1 text-[12.5px] leading-[1.45] text-[#5C738F]">
+                Fastest way to get an upfront estimate and driver ETA.
+              </p>
+            </div>
+          </a>
+
+          <a
+            href={`mailto:${siteConfig.business.email}`}
+            class="group flex items-start gap-3.5 rounded-[16px] border border-[#DFECF6] bg-[#F8FBFD] p-5 transition-colors hover:border-[#1C4D8D] hover:bg-white"
+          >
+            <span class="flex size-11 shrink-0 items-center justify-center rounded-[11px] bg-[#0F2854] text-[#BDE8F5] transition-colors group-hover:bg-[#1C4D8D]" aria-hidden="true">
+              <svg class="size-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                <rect width="20" height="16" x="2" y="4" rx="2" />
+                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+              </svg>
+            </span>
+            <div>
+              <p class="font-heading text-[15px] font-bold leading-[1.3] tracking-[-0.015em] text-[#0F2854]">
+                Workshop &amp; email
+              </p>
+              <p class="mt-1 break-all text-[14px] font-semibold text-[#1C4D8D]">{siteConfig.business.email}</p>
+              <p class="mt-1 text-[12.5px] leading-[1.45] text-[#5C738F]">
+                {siteConfig.business.address.full} · Commercial SLAs &amp; tenders.
+              </p>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Main Split: Quote Form (Left) + Bank St Map & WhatsApp Tips (Right) -->
+    <section id="quote-form" aria-labelledby="contact-form-heading" class="bg-[#F2F6FA]">
+      <div class="mx-auto max-w-[1280px] px-5 py-12 sm:px-8 lg:px-16 lg:py-[68px]">
+        <div class="grid grid-cols-1 items-start gap-7 lg:grid-cols-12">
+          <!-- Left 7 Cols: Quote Form Card -->
+          <div class="rounded-[18px] border border-[#DFECF6] bg-white p-6 sm:p-9 lg:col-span-7 lg:rounded-[20px]">
+            <h2
+              id="contact-form-heading"
+              class="font-heading text-[26px] font-extrabold leading-[1.14] tracking-[-0.025em] text-[#0F2854] sm:text-[30px]"
+            >
+              Request a written quote
+            </h2>
+            <p class="mt-2 text-[14px] font-normal leading-[1.6] text-ink-muted sm:text-[15px]">
+              Tell us what needs fixing and where in Zimbabwe you're located. We dispatch 24/7 across Harare and travel nationwide for installs and contracts.
+            </p>
+
+            <form
+              id="mugo-contact-form"
+              data-endpoint={formEndpoint}
+              data-web3forms-key={web3FormsKey}
+              data-whatsapp-digits={siteConfig.business.whatsappDigits}
+              class="mt-6 space-y-4"
+              novalidate
+            >
+              <input type="checkbox" name="botcheck" class="hidden" tabindex="-1" autocomplete="off" />
+              <input id="contact-service" name="service" type="hidden" value={serviceChips[0]} />
+
+              <!-- Service Quick-Select Chips -->
+              <div>
+                <p class="mb-2 text-[12.5px] font-semibold text-[#0F2854]">What do you need help with?</p>
+                <div class="flex flex-wrap gap-2" role="group" aria-label="Choose plumbing service">
+                  {serviceChips.map((label, idx) => (
+                    <button
+                      type="button"
+                      data-contact-chip={label}
+                      aria-pressed={String(idx === 0)}
+                      class:list={[
+                        'cursor-pointer rounded-full border px-3.5 py-1.5 text-[12.5px] transition-colors',
+                        idx === 0
+                          ? 'border-[#0F2854] bg-[#0F2854] font-semibold text-white'
+                          : 'border-[#D5E4F0] bg-[#F8FBFD] font-medium text-[#0F2854] hover:border-[#1C4D8D]',
+                      ]}
+                    >
+                      {label}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
+                <div>
+                  <label for="contact-name" class="mb-1.5 block text-[12.5px] font-semibold text-[#0F2854]">
+                    Your name *
+                  </label>
+                  <input
+                    id="contact-name"
+                    name="name"
+                    type="text"
+                    required
+                    autocomplete="name"
+                    placeholder="e.g. Tendai Moyo"
+                    class="min-h-[46px] w-full rounded-[10px] border border-[#D5E4F0] bg-[#FAFCFE] px-3.5 py-2.5 text-[14px] text-[#0F2854] placeholder:text-ink-muted focus:border-[#1C4D8D] focus:bg-white focus:outline-none"
+                  />
+                </div>
+                <div>
+                  <label for="contact-phone" class="mb-1.5 block text-[12.5px] font-semibold text-[#0F2854]">
+                    Phone or WhatsApp *
+                  </label>
+                  <input
+                    id="contact-phone"
+                    name="phone"
+                    type="tel"
+                    required
+                    autocomplete="tel"
+                    placeholder="e.g. 077 123 4567"
+                    class="min-h-[46px] w-full rounded-[10px] border border-[#D5E4F0] bg-[#FAFCFE] px-3.5 py-2.5 text-[14px] text-[#0F2854] placeholder:text-ink-muted focus:border-[#1C4D8D] focus:bg-white focus:outline-none"
+                  />
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
+                <div>
+                  <label for="contact-location" class="mb-1.5 block text-[12.5px] font-semibold text-[#0F2854]">
+                    City or suburb (Zimbabwe) *
+                  </label>
+                  <input
+                    id="contact-location"
+                    name="location"
+                    type="text"
+                    required
+                    placeholder="e.g. Avondale Harare, Bulawayo, Mutare..."
+                    class="min-h-[46px] w-full rounded-[10px] border border-[#D5E4F0] bg-[#FAFCFE] px-3.5 py-2.5 text-[14px] text-[#0F2854] placeholder:text-ink-muted focus:border-[#1C4D8D] focus:bg-white focus:outline-none"
+                  />
+                </div>
+                <div>
+                  <label for="contact-urgency" class="mb-1.5 block text-[12.5px] font-semibold text-[#0F2854]">
+                    How urgent is it?
+                  </label>
+                  <select
+                    id="contact-urgency"
+                    name="urgency"
+                    class="min-h-[46px] w-full rounded-[10px] border border-[#D5E4F0] bg-[#FAFCFE] px-3.5 py-2.5 text-[14px] text-[#0F2854] focus:border-[#1C4D8D] focus:bg-white focus:outline-none"
+                  >
+                    <option value="Urgent / today">Urgent / today</option>
+                    <option value="Within 24 to 48 hours">Within 24 to 48 hours</option>
+                    <option value="Planned install or quote">Planned install or quote</option>
+                  </select>
+                </div>
+              </div>
+
+              <div>
+                <label for="contact-message" class="mb-1.5 block text-[12.5px] font-semibold text-[#0F2854]">
+                  Briefly describe the issue (optional)
+                </label>
+                <textarea
+                  id="contact-message"
+                  name="message"
+                  rows="3"
+                  placeholder="e.g. Solar geyser leaking from the roof valve since this morning..."
+                  class="min-h-[92px] w-full rounded-[10px] border border-[#D5E4F0] bg-[#FAFCFE] px-3.5 py-2.5 text-[14px] text-[#0F2854] placeholder:text-ink-muted focus:border-[#1C4D8D] focus:bg-white focus:outline-none"
+                ></textarea>
+              </div>
+
+              <div
+                id="contact-form-status"
+                role="status"
+                aria-live="polite"
+                class="hidden rounded-[10px] px-4 py-3 text-[13px] font-medium"
+              ></div>
+
+              <div class="flex flex-col gap-2.5 pt-1 sm:flex-row">
+                <button
+                  id="contact-submit-btn"
+                  type="submit"
+                  class="flex-1 cursor-pointer rounded-full bg-[#0F2854] px-6 py-3 text-[13.5px] font-semibold text-white transition-colors hover:bg-[#1C4D8D] disabled:opacity-70"
+                >
+                  Send booking request
+                </button>
+                <button
+                  id="contact-wa-btn"
+                  type="button"
+                  class="cursor-pointer rounded-full bg-[#25D366] px-6 py-3 text-[13.5px] font-semibold text-white transition-opacity hover:opacity-95"
+                >
+                  Send via WhatsApp
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Right 5 Cols: Bank St Map + WhatsApp Quick-Tips -->
+          <div class="flex flex-col gap-5 lg:col-span-5">
+            <div class="flex flex-col gap-3 rounded-[18px] border border-[#DFECF6] bg-white p-3 lg:rounded-[20px]">
+              <a
+                href={siteConfig.business.mapsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Open Mugo Plumbing Solutions location on Bank St, Harare in Google Maps"
+                class="group relative block min-h-[240px] overflow-hidden rounded-[14px] bg-[#E5EFF7]"
+              >
+                <Image
+                  src={harareMap}
+                  alt="Map of Mugo Plumbing Solutions workshop on Bank St, Harare, Zimbabwe"
+                  width={680}
+                  height={420}
+                  widths={[400, 560, 760]}
+                  sizes="(max-width: 1023px) 100vw, 480px"
+                  loading="eager"
+                  fetchpriority="high"
+                  decoding="sync"
+                  class="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.02]"
+                />
+                <div class="relative z-10 m-3 inline-flex items-center gap-2 rounded-full bg-white/95 px-3 py-1.5 text-[12px] font-semibold text-[#0F2854] shadow-sm">
+                  <span class="size-2 rounded-full bg-[#1C4D8D]" aria-hidden="true"></span>
+                  <span>{siteConfig.business.address.full} · Open 24/7</span>
+                </div>
+              </a>
+
+              <a
+                href={siteConfig.business.mapsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="flex w-full items-center justify-center gap-2 rounded-[10px] bg-gradient-to-r from-[#0F2854] via-[#153973] to-[#1C4D8D] px-4 py-3 text-[13.5px] font-semibold text-white transition-opacity hover:opacity-95"
+              >
+                <span>Open directions in Google Maps</span>
+                <svg class="size-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M7 17 17 7" />
+                  <path d="M7 7h10v10" />
+                </svg>
+              </a>
+            </div>
+
+            <div class="rounded-[18px] bg-[#0F2854] p-6 text-white sm:p-7 lg:rounded-[20px]">
+              <h3 class="font-heading text-[18px] font-bold leading-[1.25] tracking-[-0.02em] text-white">
+                Speed up your quote on WhatsApp
+              </h3>
+              <p class="mt-2 text-[13.5px] leading-[1.55] text-[#BDE8F5]/85">
+                Sending three quick details helps our van arrive with the exact parts on board:
+              </p>
+              <ul class="mt-4 space-y-2.5 border-t border-white/15 pt-4 text-[13.5px] leading-[1.5] text-white">
+                <li class="flex items-baseline gap-2.5">
+                  <span class="size-1.5 shrink-0 -translate-y-0.5 rounded-full bg-[#25D366]" aria-hidden="true"></span>
+                  <span>A quick photo or 5-second video of the leak, geyser, or pump</span>
+                </li>
+                <li class="flex items-baseline gap-2.5">
+                  <span class="size-1.5 shrink-0 -translate-y-0.5 rounded-full bg-[#25D366]" aria-hidden="true"></span>
+                  <span>Your city, suburb, or WhatsApp location pin anywhere in Zimbabwe</span>
+                </li>
+                <li class="flex items-baseline gap-2.5">
+                  <span class="size-1.5 shrink-0 -translate-y-0.5 rounded-full bg-[#25D366]" aria-hidden="true"></span>
+                  <span>Whether you've already turned off the main stopcock</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Before You Call FAQs -->
+    <section aria-labelledby="contact-faq-heading" class="bg-white">
+      <div class="mx-auto max-w-[1280px] px-5 py-14 sm:px-8 lg:px-16 lg:py-[76px]">
+        <div class="grid grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:gap-14">
+          <div class="lg:col-span-4">
+            <h2
+              id="contact-faq-heading"
+              class="font-heading text-[28px] font-extrabold leading-[1.14] tracking-[-0.025em] text-[#0F2854] sm:text-[34px] lg:text-[38px]"
+            >
+              Before you call
+            </h2>
+            <p class="mt-3 text-[14px] font-normal leading-[1.6] text-ink-muted sm:text-[15px]">
+              Straight answers on after-hours callouts, WhatsApp photo estimates, nationwide Zimbabwe travel, and commercial invoicing.
+            </p>
+          </div>
+
+          <div class="divide-y divide-[#E3EDF7] border-b border-t border-[#E3EDF7] lg:col-span-8">
+            {contactFaqs.map((faq, idx) => {
+              const isOpen = idx === 0;
+              return (
+                <div data-contact-faq class="py-5">
+                  <h3>
+                    <button
+                      type="button"
+                      data-contact-faq-btn
+                      aria-expanded={String(isOpen)}
+                      class="flex w-full cursor-pointer items-center justify-between gap-4 text-left font-sans text-[15px] font-semibold leading-[1.45] text-[#0F2854]"
+                    >
+                      <span>{faq.question}</span>
+                      <span
+                        data-contact-faq-sym
+                        aria-hidden="true"
+                        class:list={[
+                          'shrink-0 text-xl font-medium',
+                          isOpen ? 'text-[#0F2854]' : 'text-[#4988C4]',
+                        ]}
+                      >
+                        {isOpen ? '−' : '+'}
+                      </span>
+                    </button>
+                  </h3>
+                  <div
+                    data-contact-faq-panel
+                    class:list={['mt-2.5 text-[14px] font-normal leading-[1.65] text-ink-muted', !isOpen && 'hidden']}
+                  >
+                    <p>{faq.answer}</p>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <SiteFooter />
+  </main>
+
+  <MobileActionBar />
+</BaseLayout>
+
+<script is:inline>
+  (function initContactPage() {
+    const form = document.getElementById('mugo-contact-form');
+    const serviceInput = document.getElementById('contact-service');
+    const chips = document.querySelectorAll('[data-contact-chip]');
+    const statusEl = document.getElementById('contact-form-status');
+    const submitBtn = document.getElementById('contact-submit-btn');
+    const waBtn = document.getElementById('contact-wa-btn');
+
+    let selectedService = serviceInput ? serviceInput.value : 'Burst pipe / leak';
+    const waDigits = (form && form.dataset.whatsappDigits) || '263776477958';
+
+    chips.forEach((chip) => {
+      chip.addEventListener('click', () => {
+        selectedService = chip.getAttribute('data-contact-chip') || 'Burst pipe / leak';
+        if (serviceInput) serviceInput.value = selectedService;
+        chips.forEach((other) => {
+          const active = other === chip;
+          other.setAttribute('aria-pressed', String(active));
+          other.className = active
+            ? 'cursor-pointer rounded-full border border-[#0F2854] bg-[#0F2854] px-3.5 py-1.5 text-[12.5px] font-semibold text-white transition-colors'
+            : 'cursor-pointer rounded-full border border-[#D5E4F0] bg-[#F8FBFD] px-3.5 py-1.5 text-[12.5px] font-medium text-[#0F2854] hover:border-[#1C4D8D] transition-colors';
+        });
+      });
+    });
+
+    const buildWaUrl = () => {
+      if (!form) return 'https://wa.me/' + waDigits;
+      const data = new FormData(form);
+      const name = String(data.get('name') || '').trim();
+      const phone = String(data.get('phone') || '').trim();
+      const location = String(data.get('location') || '').trim();
+      const urgency = String(data.get('urgency') || '').trim();
+      const message = String(data.get('message') || '').trim();
+
+      const lines = [
+        'Hello Mugo Plumbing Solutions, I would like a plumbing quote:',
+        'Service: ' + selectedService,
+        name ? 'Name: ' + name : null,
+        phone ? 'Phone: ' + phone : null,
+        location ? 'Location: ' + location : null,
+        urgency ? 'Urgency: ' + urgency : null,
+        message ? 'Details: ' + message : null,
+      ].filter(Boolean);
+
+      return 'https://wa.me/' + waDigits + '?text=' + encodeURIComponent(lines.join('\n'));
+    };
+
+    if (waBtn) {
+      waBtn.addEventListener('click', () => {
+        window.open(buildWaUrl(), '_blank', 'noopener,noreferrer');
+      });
+    }
+
+    const showStatus = (msg, kind) => {
+      if (!statusEl) return;
+      statusEl.textContent = msg;
+      statusEl.className = 'rounded-[10px] px-4 py-3 text-[13px] font-medium';
+      if (kind === 'success') statusEl.classList.add('bg-[#E6F7EE]', 'text-[#115E3C]');
+      else if (kind === 'error') statusEl.classList.add('bg-[#FEF2F2]', 'text-[#991B1B]');
+      else statusEl.classList.add('bg-[#F2F9FD]', 'text-[#0F2854]');
+    };
+
+    if (form) {
+      form.addEventListener('submit', async (event) => {
+        event.preventDefault();
+        const data = new FormData(form);
+        const name = String(data.get('name') || '').trim();
+        const phone = String(data.get('phone') || '').trim();
+        const location = String(data.get('location') || '').trim();
+        const urgency = String(data.get('urgency') || '').trim();
+        const message = String(data.get('message') || '').trim();
+
+        if (!name || !phone || !location) {
+          showStatus('Please enter your name, phone number, and city or suburb.', 'error');
+          return;
+        }
+
+        const endpoint = (form.dataset.endpoint || '').trim();
+        const web3FormsKey = (form.dataset.web3formsKey || '').trim();
+
+        if (!endpoint || endpoint.includes('your-form-id')) {
+          showStatus('Opening WhatsApp with your quote request...', 'info');
+          window.open(buildWaUrl(), '_blank', 'noopener,noreferrer');
+          return;
+        }
+
+        if (submitBtn) submitBtn.disabled = true;
+        showStatus('Sending your booking request...', 'info');
+
+        try {
+          const payload = {
+            name,
+            phone,
+            location,
+            urgency,
+            subject: selectedService || 'Plumbing Quote Request',
+            message,
+          };
+          if (web3FormsKey && !web3FormsKey.includes('your-web3forms')) {
+            payload.access_key = web3FormsKey;
+          }
+          const res = await fetch(endpoint, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+            body: JSON.stringify(payload),
+          });
+          if (!res.ok) throw new Error('Submission failed');
+          form.reset();
+          showStatus('Request received! Our Bank St crew will reach out shortly.', 'success');
+        } catch {
+          showStatus('Unable to submit online right now. Please call +263 776 477 958.', 'error');
+        } finally {
+          if (submitBtn) submitBtn.disabled = false;
+        }
+      });
+    }
+
+    // Contact FAQ Accordion
+    const faqItems = document.querySelectorAll('[data-contact-faq]');
+    faqItems.forEach((item) => {
+      const btn = item.querySelector('[data-contact-faq-btn]');
+      const panel = item.querySelector('[data-contact-faq-panel]');
+      const sym = item.querySelector('[data-contact-faq-sym]');
+      if (!btn || !panel || !sym) return;
+
+      btn.addEventListener('click', () => {
+        const wasOpen = btn.getAttribute('aria-expanded') === 'true';
+        faqItems.forEach((other) => {
+          const oBtn = other.querySelector('[data-contact-faq-btn]');
+          const oPanel = other.querySelector('[data-contact-faq-panel]');
+          const oSym = other.querySelector('[data-contact-faq-sym]');
+          if (!oBtn || !oPanel || !oSym) return;
+          const openNow = other === item ? !wasOpen : false;
+          oBtn.setAttribute('aria-expanded', String(openNow));
+          oPanel.classList.toggle('hidden', !openNow);
+          oSym.textContent = openNow ? '−' : '+';
+          oSym.classList.toggle('text-[#0F2854]', openNow);
+          oSym.classList.toggle('text-[#4988C4]', !openNow);
+        });
+      });
+    });
+  })();
+</script>
