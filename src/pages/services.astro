@@ -1,0 +1,477 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import MobileActionBar from '../components/MobileActionBar.astro';
+import burstPipesImg from '../assets/services/burst-pipes.jpg';
+import solarGeysersImg from '../assets/services/solar-geysers.jpg';
+import boreholeJojoImg from '../assets/services/borehole-jojo.jpg';
+import bathroomKitchenImg from '../assets/services/bathroom-kitchen.jpg';
+import blockedDrainsImg from '../assets/services/blocked-drains.jpg';
+import emergencyPlumberImg from '../assets/services/emergency-plumber.jpg';
+import { siteConfig, buildWhatsAppUrl } from '../data/siteConfig';
+
+const generalWaHref = buildWhatsAppUrl(
+  'Hello Mugo Plumbing Solutions, I want to send photos of a plumbing job in Harare for a quote.'
+);
+const commercialWaHref = buildWhatsAppUrl(
+  'Hello Mugo Plumbing Solutions, I would like to enquire about a Commercial or Estate Plumbing Maintenance SLA in Harare.'
+);
+
+const serviceSections = [
+  {
+    id: 'burst-pipes',
+    tag: 'Drains & pipes',
+    categories: 'drains-pipes emergency',
+    title: 'Burst pipes & concealed leaks',
+    description:
+      'A split driveway supply line wastes thousands of litres fast. We shut off the main, swap out burst copper or PPR sections cleanly, and trace hidden damp patches behind plastered walls before damage spreads.',
+    points: [
+      'Same-hour isolation and pressure-tested copper or PPR pipe replacement',
+      'Brass ball valves, stopcocks, and outdoor tap manifolds chased neatly into walls',
+      'Meter leak checks when your council water bill jumps with no visible drip',
+    ],
+    photo: burstPipesImg,
+    photoAlt:
+      'Exposed copper hot and cold pipework with brass taps, isolation ball valve, and PVC waste line installed in Harare',
+    primaryLabel: 'Request written quote',
+    primaryHref: '/#book',
+    secondaryLabel: 'WhatsApp a photo',
+    secondaryHref: buildWhatsAppUrl(
+      'Hello Mugo Plumbing Solutions, I have a burst pipe or water leak in Harare and need a written quote.'
+    ),
+    isEmergencyCta: false,
+  },
+  {
+    id: 'solar-geysers',
+    tag: 'Water & solar',
+    categories: 'water-solar',
+    title: 'Solar geyser installs & repairs',
+    description:
+      'Cold shower on a sunny Harare morning usually means a faulty thermostat, blown element, or stuck air-release valve. We repair both high-pressure and low-pressure roof systems, and plumb brand-new Union Power or Solahart units with neat copper lines.',
+    points: [
+      'Evacuated glass tube swaps, pressure-reducing valves, and sacrificial anode replacements',
+      'Backup electric element and thermostat diagnostics for cloudy winter weeks',
+      'Dual-tank roof manifolds for large Harare family homes and lodges',
+    ],
+    photo: solarGeysersImg,
+    photoAlt:
+      'Dual roof-mounted Union Power evacuated-tube solar geysers with copper manifold piping and brass valve in Harare',
+    primaryLabel: 'Get a geyser quote',
+    primaryHref: '/#book',
+    secondaryLabel: 'WhatsApp your geyser photo',
+    secondaryHref: buildWhatsAppUrl(
+      'Hello Mugo Plumbing Solutions, I need help with a solar geyser repair or installation in Harare.'
+    ),
+    isEmergencyCta: false,
+  },
+  {
+    id: 'borehole-jojo-tanks',
+    tag: 'Water & solar',
+    categories: 'water-solar',
+    title: 'Borehole pumps & JoJo tank setups',
+    description:
+      "Council water cuts shouldn't leave your taps dry. We tie single or dual JoJo tanks into automatic DAB booster pumps with clean isolation valves so switching between municipal and borehole water happens smoothly.",
+    points: [
+      'DAB Esybox and stainless booster pump installs with non-return backflow protection',
+      'Heavy-duty tank float valves, pressure switches, and neat multi-tank PVC manifolds',
+      'Low-pressure troubleshooting when upstairs showers drop to a trickle',
+    ],
+    photo: boreholeJojoImg,
+    photoAlt:
+      'Dual green JoJo water storage tanks connected to a DAB automatic booster pump and blue PVC manifold with shutoff valves',
+    primaryLabel: 'Quote my tank setup',
+    primaryHref: '/#book',
+    secondaryLabel: 'WhatsApp pump details',
+    secondaryHref: buildWhatsAppUrl(
+      'Hello Mugo Plumbing Solutions, I need a quote for a JoJo tank or borehole booster pump setup in Harare.'
+    ),
+    isEmergencyCta: false,
+  },
+  {
+    id: 'bathroom-kitchen',
+    tag: 'Drains & pipes',
+    categories: 'drains-pipes',
+    title: 'Bathroom & kitchen installations',
+    description:
+      'Renovating a bathroom or fitting out a new Harare build? We handle rough-in pipe chases and final fixture fitting so matte-black mixers, concealed showers, toilets, and kitchen sinks sit level and stay drip-free.',
+    points: [
+      'Concealed rain showers, matte-black and chrome mixers, and freestanding bath fillers',
+      'Vanity basins, close-coupled toilets, concealed cisterns, and double-bowl kitchen traps',
+      'Washing machine and dishwasher cold-feed valves and waste standpipes',
+    ],
+    photo: bathroomKitchenImg,
+    photoAlt:
+      'Modern ceramic bathroom vanity basin with matte-black mixer, toilet, and built-in tub installed by Mugo Plumbing',
+    primaryLabel: 'Book installation',
+    primaryHref: '/#book',
+    secondaryLabel: 'Send fixture list on WhatsApp',
+    secondaryHref: buildWhatsAppUrl(
+      'Hello Mugo Plumbing Solutions, I need a quote for bathroom or kitchen plumbing installations in Harare.'
+    ),
+    isEmergencyCta: false,
+  },
+  {
+    id: 'blocked-drains',
+    tag: 'Drains & pipes',
+    categories: 'drains-pipes',
+    title: 'Blocked drains & 110mm sewer lines',
+    description:
+      'Harsh supermarket acid rarely clears grease or tree roots, and it wrecks PVC seals. We rod kitchen gullies, shower traps, and main sewer lines cleanly, and lay new 110mm PVC runs with proper fall when old earthenware pipes crack.',
+    points: [
+      'Mechanical rodding and gully trap clearing with zero unnecessary digging',
+      'New 110mm underground PVC sewer trenches, Y-junctions, and inspection eyes',
+      'Recurring blockage checks for restaurants, townhouses, and older Harare yards',
+    ],
+    photo: blockedDrainsImg,
+    photoAlt:
+      'Newly laid underground 110mm PVC sewer and drainage pipework with Y-junctions in an excavated Harare trench',
+    primaryLabel: 'Clear my drain',
+    primaryHref: '/#book',
+    secondaryLabel: 'WhatsApp drain issue',
+    secondaryHref: buildWhatsAppUrl(
+      'Hello Mugo Plumbing Solutions, I have a blocked drain or sewer line issue in Harare.'
+    ),
+    isEmergencyCta: false,
+  },
+  {
+    id: 'emergency-callouts',
+    tag: '24/7 emergency',
+    categories: 'emergency',
+    title: '24/7 emergency callouts in Harare',
+    description:
+      'Burst geyser soaking your ceiling at 10 PM or main sewer backing up on a Sunday? Call our Bank St line directly. Our night crew carries shutoff valves, couplers, and drain rods so we stop the damage on the spot.',
+    points: [
+      '30-45 min typical dispatch to CBD, Borrowdale, Avondale, Mt Pleasant, Greendale, and Hatfield',
+      'Immediate water isolation and permanent or safe same-night repair',
+      'Written price confirmed before work starts, even after hours',
+    ],
+    photo: emergencyPlumberImg,
+    photoAlt:
+      'Mugo Plumbing Solutions plumber in blue hi-vis workwear fitting a chrome bath mixer in Harare',
+    primaryLabel: 'WhatsApp Emergency Now',
+    primaryHref: buildWhatsAppUrl(
+      'Hello Mugo Plumbing Solutions, I need urgent 24/7 emergency plumbing dispatch in Harare right now.'
+    ),
+    secondaryLabel: `Call ${siteConfig.business.phoneDisplay}`,
+    secondaryHref: siteConfig.business.phoneHref,
+    isEmergencyCta: true,
+  },
+] as const;
+
+const filterPills = [
+  { key: 'all', label: 'All services (6)' },
+  { key: 'water-solar', label: 'Water & solar' },
+  { key: 'drains-pipes', label: 'Drains & pipes' },
+  { key: 'emergency', label: '24/7 emergency' },
+] as const;
+
+const quotingSteps = [
+  {
+    title: 'Inspect & explain',
+    body: 'We locate the actual fault on site (or review your WhatsApp photo first) and show you which pipe, valve, or pump part failed.',
+  },
+  {
+    title: 'Written price upfront',
+    body: 'You see parts and labour in writing before any work begins. You decide whether to go ahead.',
+  },
+  {
+    title: 'Test live before paying',
+    body: 'We open the main valve, check pressure at every tap and joint, and clear offcuts before wrapping up.',
+  },
+] as const;
+---
+
+<BaseLayout
+  title="Plumbing Services in Harare | Mugo Plumbing Solutions"
+  description="Burst pipes, solar geysers, DAB borehole pumps, JoJo tank manifolds, bathroom installations, and blocked drains across Harare. 24/7 Bank St dispatch with written quotes upfront."
+  canonicalPath="/services"
+>
+  <Header />
+
+  <main id="main-content">
+    <!-- 1. Editorial Services Hero -->
+    <section aria-labelledby="services-page-heading" class="border-b border-[#E8F0F8] bg-white">
+      <div class="mx-auto max-w-[1280px] px-5 pb-10 pt-10 sm:px-8 lg:px-16 lg:pb-11 lg:pt-14">
+        <div class="grid grid-cols-1 items-end gap-7 lg:grid-cols-12 lg:gap-10">
+          <div class="lg:col-span-7">
+            <nav aria-label="Breadcrumb" class="mb-3.5 text-[12.5px] font-medium text-[#5C738F]">
+              <a href="/" class="font-semibold text-[#1C4D8D] hover:underline">Home</a>
+              <span class="mx-1.5" aria-hidden="true">/</span>
+              <span>Plumbing services</span>
+            </nav>
+
+            <h1
+              id="services-page-heading"
+              class="font-heading text-[32px] font-extrabold leading-[1.08] tracking-[-0.03em] text-[#0F2854] sm:text-[40px] lg:text-[46px]"
+            >
+              <span class="block">Plumbing repairs &amp; installs</span>
+              <span class="block text-[#1C4D8D]">across Harare.</span>
+            </h1>
+          </div>
+
+          <div class="lg:col-span-5">
+            <p class="text-[14px] font-normal leading-[1.62] text-ink-muted sm:text-[15px]">
+              Burst pipe at 2 AM, cold solar shower, or a full JoJo and DAB pump setup. Pick the job below, see what's included, and get a written quote before we start.
+            </p>
+            <div class="mt-5 flex flex-wrap items-center gap-2.5">
+              <a
+                href="/#book"
+                class="inline-flex flex-1 items-center justify-center rounded-full bg-[#0F2854] px-6 py-3 text-[13.5px] font-semibold text-white transition-colors hover:bg-[#1C4D8D] sm:flex-none"
+              >
+                Book a Plumber
+              </a>
+              <a
+                href={generalWaHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex flex-1 items-center justify-center gap-2 rounded-full bg-[#25D366] px-5 py-3 text-[13.5px] font-semibold text-white transition-opacity hover:opacity-95 sm:flex-none"
+              >
+                <svg class="size-4 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.49 0 .14 5.35.14 11.92c0 2.1.55 4.15 1.59 5.96L0 24l6.29-1.65a11.9 11.9 0 0 0 5.77 1.47h.01c6.57 0 11.92-5.35 11.92-11.92 0-3.18-1.24-6.18-3.47-8.42ZM12.07 21.8h-.01a9.87 9.87 0 0 1-5.04-1.38l-.36-.21-3.73.98 1-3.64-.24-.37a9.84 9.84 0 0 1-1.52-5.26c0-5.46 4.44-9.9 9.9-9.9 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 0 1 2.9 7c0 5.46-4.44 9.88-9.89 9.88Z" />
+                </svg>
+                <span>WhatsApp Photos</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Live Category Filter Pills -->
+        <div class="mt-8 flex flex-wrap items-center justify-between gap-4">
+          <div class="flex flex-wrap gap-2" role="group" aria-label="Filter plumbing services by category">
+            {filterPills.map((pill, idx) => (
+              <button
+                type="button"
+                data-svc-page-filter={pill.key}
+                aria-pressed={String(idx === 0)}
+                class:list={[
+                  'cursor-pointer rounded-full px-5 py-2.5 text-[13.5px] font-semibold leading-none transition-colors',
+                  idx === 0
+                    ? 'bg-[#1C4D8D] text-white hover:bg-[#0F2854]'
+                    : 'bg-[#F1FAFD] text-[#0F2854] hover:bg-[#BDE8F5]/65',
+                ]}
+              >
+                {pill.label}
+              </button>
+            ))}
+          </div>
+
+          <p class="text-[12.5px] font-medium text-[#5C738F]">
+            <strong class="font-semibold text-[#0F2854]">Bank St dispatch:</strong> 30-45 min across Harare
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Alternating Real-Photo Service Deep-Dive Rows -->
+    {serviceSections.map((service, index) => {
+      const isAlt = index % 2 === 1;
+      return (
+        <section
+          id={service.id}
+          data-svc-page-row
+          data-svc-cats={service.categories}
+          aria-labelledby={`${service.id}-heading`}
+          class:list={[isAlt ? 'bg-[#F2F6FA]' : 'bg-white']}
+        >
+          <div class="mx-auto max-w-[1280px] px-5 py-12 sm:px-8 lg:px-16 lg:py-[68px]">
+            <div class="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-14">
+              <!-- Real Job Photo -->
+              <div class:list={['lg:col-span-6', isAlt && 'lg:order-2']}>
+                <div class="overflow-hidden rounded-[18px] bg-[#0F2854] shadow-[0_18px_40px_-18px_rgba(15,40,84,0.22)] lg:rounded-[20px]">
+                  <Image
+                    src={service.photo}
+                    alt={service.photoAlt}
+                    width={1200}
+                    height={800}
+                    widths={[400, 720, 1200]}
+                    sizes="(max-width: 1023px) 100vw, 560px"
+                    loading={index === 0 ? 'eager' : 'lazy'}
+                    fetchpriority={index === 0 ? 'high' : undefined}
+                    decoding={index === 0 ? 'sync' : 'async'}
+                    class="aspect-[3/2] h-auto w-full object-cover"
+                  />
+                </div>
+              </div>
+
+              <!-- Editorial Copy & Direct Actions -->
+              <div class:list={['lg:col-span-6', isAlt && 'lg:order-1']}>
+                <span
+                  class:list={[
+                    'inline-block rounded-full px-3 py-1 text-[12px] font-semibold text-[#1C4D8D]',
+                    isAlt ? 'bg-white' : 'bg-[#E8F5FC]',
+                  ]}
+                >
+                  {service.tag}
+                </span>
+
+                <h2
+                  id={`${service.id}-heading`}
+                  class="mt-3.5 font-heading text-[26px] font-extrabold leading-[1.15] tracking-[-0.025em] text-[#0F2854] sm:text-[32px]"
+                >
+                  {service.title}
+                </h2>
+
+                <p class="mt-3 text-[14px] font-normal leading-[1.65] text-ink-muted sm:text-[15px]">
+                  {service.description}
+                </p>
+
+                <ul class="mt-5 space-y-2.5 border-t border-[#DFECF6] pt-4">
+                  {service.points.map((point) => (
+                    <li class="flex items-baseline gap-2.5 text-[13.5px] leading-[1.55] text-[#1D3452]">
+                      <span class="size-1.5 shrink-0 -translate-y-0.5 rounded-full bg-[#4988C4]" aria-hidden="true"></span>
+                      <span>{point}</span>
+                    </li>
+                  ))}
+                </ul>
+
+                <div class="mt-6 flex flex-wrap items-center gap-2.5">
+                  {service.isEmergencyCta ? (
+                    <>
+                      <a
+                        href={service.primaryHref}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="inline-flex flex-1 items-center justify-center rounded-full bg-[#25D366] px-5 py-3 text-[13.5px] font-semibold text-white transition-opacity hover:opacity-95 sm:flex-none"
+                      >
+                        {service.primaryLabel}
+                      </a>
+                      <a
+                        href={service.secondaryHref}
+                        class="inline-flex flex-1 items-center justify-center rounded-full bg-[#0F2854] px-5 py-3 text-[13.5px] font-semibold text-white transition-colors hover:bg-[#1C4D8D] sm:flex-none"
+                      >
+                        {service.secondaryLabel}
+                      </a>
+                    </>
+                  ) : (
+                    <>
+                      <a
+                        href={service.primaryHref}
+                        class="inline-flex flex-1 items-center justify-center rounded-full bg-[#0F2854] px-6 py-3 text-[13.5px] font-semibold text-white transition-colors hover:bg-[#1C4D8D] sm:flex-none"
+                      >
+                        {service.primaryLabel}
+                      </a>
+                      <a
+                        href={service.secondaryHref}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class:list={[
+                          'inline-flex flex-1 items-center justify-center rounded-full px-5 py-3 text-[13.5px] font-semibold text-[#0F2854] transition-colors sm:flex-none',
+                          isAlt
+                            ? 'bg-white hover:bg-[#BDE8F5]/60'
+                            : 'bg-[#EFF7FC] hover:bg-[#BDE8F5]/65',
+                        ]}
+                      >
+                        {service.secondaryLabel}
+                      </a>
+                    </>
+                  )}
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      );
+    })}
+
+    <!-- 3. Quoting Transparency Card -->
+    <section aria-labelledby="quoting-heading" class="bg-white">
+      <div class="mx-auto max-w-[1280px] px-5 py-14 sm:px-8 lg:px-16 lg:py-[76px]">
+        <div class="grid grid-cols-1 items-start gap-8 rounded-[20px] bg-[#0F2854] p-7 text-white sm:p-11 lg:grid-cols-12 lg:gap-12 lg:rounded-[22px] lg:p-14">
+          <div class="lg:col-span-5">
+            <h2
+              id="quoting-heading"
+              class="font-heading text-[26px] font-extrabold leading-[1.14] tracking-[-0.025em] text-white sm:text-[32px]"
+            >
+              No guesswork on the final bill
+            </h2>
+            <p class="mt-3 text-[14px] font-normal leading-[1.62] text-[#BDE8F5]/85 sm:text-[15px]">
+              Plumbing surprises are stressful enough without vague pricing. Here's how every quote works from our Bank St workshop.
+            </p>
+          </div>
+
+          <div class="divide-y divide-white/15 border-b border-t border-white/15 lg:col-span-7">
+            {quotingSteps.map((step) => (
+              <div class="grid grid-cols-1 items-baseline gap-1.5 py-5 sm:grid-cols-12 sm:gap-5">
+                <h3 class="font-heading text-[16px] font-bold leading-[1.3] text-[#BDE8F5] sm:col-span-5">
+                  {step.title}
+                </h3>
+                <p class="text-[14px] font-normal leading-[1.6] text-white/88 sm:col-span-7">
+                  {step.body}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Commercial & Estate Plumbing Callout -->
+    <section aria-labelledby="commercial-callout-heading" class="bg-[#F2F6FA]">
+      <div class="mx-auto max-w-[1280px] px-5 pb-10 pt-12 sm:px-8 lg:px-16 lg:pb-12 lg:pt-16">
+        <div class="flex flex-col items-start justify-between gap-6 rounded-[18px] border border-[#DFECF6] bg-white p-7 sm:p-9 lg:flex-row lg:items-center lg:rounded-[20px]">
+          <div class="max-w-xl">
+            <h2
+              id="commercial-callout-heading"
+              class="font-heading text-[24px] font-extrabold leading-[1.18] tracking-[-0.025em] text-[#0F2854] sm:text-[26px]"
+            >
+              Need plumbing for a complex, lodge, or office?
+            </h2>
+            <p class="mt-2 text-[14px] font-normal leading-[1.62] text-ink-muted">
+              We run monthly and quarterly preventive contracts across Harare with priority 24/7 dispatch and clean itemized invoices for your accounts team.
+            </p>
+          </div>
+          <div class="flex w-full flex-wrap gap-2.5 lg:w-auto">
+            <a
+              href="/#book"
+              class="inline-flex flex-1 items-center justify-center rounded-full bg-[#0F2854] px-6 py-3 text-[13.5px] font-semibold text-white transition-colors hover:bg-[#1C4D8D] sm:flex-none"
+            >
+              Request commercial SLA
+            </a>
+            <a
+              href={commercialWaHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex flex-1 items-center justify-center rounded-full bg-[#25D366] px-6 py-3 text-[13.5px] font-semibold text-white transition-opacity hover:opacity-95 sm:flex-none"
+            >
+              WhatsApp commercial desk
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <SiteFooter />
+  </main>
+
+  <MobileActionBar />
+</BaseLayout>
+
+<script is:inline>
+  (function initServicesPageFilter() {
+    const pills = document.querySelectorAll('[data-svc-page-filter]');
+    const rows = document.querySelectorAll('[data-svc-page-row]');
+    if (!pills.length || !rows.length) return;
+
+    pills.forEach((pill) => {
+      pill.addEventListener('click', () => {
+        const selected = pill.getAttribute('data-svc-page-filter') || 'all';
+
+        pills.forEach((other) => {
+          const active = other === pill;
+          other.setAttribute('aria-pressed', String(active));
+          other.className = active
+            ? 'cursor-pointer rounded-full px-5 py-2.5 text-[13.5px] font-semibold leading-none transition-colors bg-[#1C4D8D] text-white hover:bg-[#0F2854]'
+            : 'cursor-pointer rounded-full px-5 py-2.5 text-[13.5px] font-semibold leading-none transition-colors bg-[#F1FAFD] text-[#0F2854] hover:bg-[#BDE8F5]/65';
+        });
+
+        rows.forEach((row) => {
+          const cats = (row.getAttribute('data-svc-cats') || '').split(' ');
+          const show = selected === 'all' || cats.includes(selected);
+          row.classList.toggle('hidden', !show);
+        });
+      });
+    });
+  })();
+</script>
