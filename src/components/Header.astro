@@ -4,6 +4,14 @@ import { siteConfig, buildWhatsAppUrl } from '../data/siteConfig';
 const whatsappHref = buildWhatsAppUrl(
   'Hello Mugo Plumbing Solutions, I need a plumber in Harare.'
 );
+const currentPath = Astro.url.pathname.replace(/\/+$/, '') || '/';
+const isLinkActive = (href: string) => {
+  if (href === '/') return currentPath === '/';
+  if (href.startsWith('/') && !href.includes('#')) {
+    return currentPath === href;
+  }
+  return false;
+};
 ---
 
 <header
@@ -12,7 +20,7 @@ const whatsappHref = buildWhatsAppUrl(
 >
   <div class="mx-auto flex h-[72px] max-w-[1440px] items-center justify-between gap-4 px-5 sm:px-8 lg:px-16">
     <!-- Left: Brand Logo -->
-    <a href="#top" class="shrink-0 focus-visible:rounded-md" aria-label="Mugo Plumbing Solutions Home">
+    <a href="/" class="shrink-0 focus-visible:rounded-md" aria-label="Mugo Plumbing Solutions Home">
       <img
         src="/logo.svg"
         alt="Mugo Plumbing Solutions"
@@ -25,20 +33,24 @@ const whatsappHref = buildWhatsAppUrl(
 
     <!-- Center: Clean Nav Links -->
     <nav aria-label="Primary navigation" class="hidden items-center gap-7 lg:flex">
-      {siteConfig.navLinks.map((link, index) => (
-        <a
-          href={link.href}
-          data-nav-link={link.sectionId}
-          class:list={[
-            'text-[14px] leading-5 transition-colors',
-            index === 0
-              ? 'font-semibold text-blue-brand'
-              : 'font-medium text-navy-ink hover:text-blue-brand',
-          ]}
-        >
-          {link.label}
-        </a>
-      ))}
+      {siteConfig.navLinks.map((link) => {
+        const active = isLinkActive(link.href);
+        return (
+          <a
+            href={link.href}
+            data-nav-link={link.sectionId}
+            aria-current={active ? 'page' : undefined}
+            class:list={[
+              'text-[14px] leading-5 transition-colors',
+              active
+                ? 'font-semibold text-blue-brand'
+                : 'font-medium text-navy-ink hover:text-blue-brand',
+            ]}
+          >
+            {link.label}
+          </a>
+        );
+      })}
     </nav>
 
     <!-- Right: Clean Professional Plumbing CTAs -->
@@ -66,7 +78,7 @@ const whatsappHref = buildWhatsAppUrl(
       </a>
 
       <a
-        href="#book"
+        href="/#book"
         class="inline-flex items-center rounded-full bg-[#0F2854] px-4 py-2 text-[13.5px] font-semibold text-white transition-colors hover:bg-[#1C4D8D]"
       >
         <span>Book a Plumber</span>
@@ -97,22 +109,26 @@ const whatsappHref = buildWhatsAppUrl(
     class="hidden border-t border-border-subtle bg-white px-5 pb-6 pt-4 shadow-lg lg:hidden"
   >
     <nav aria-label="Mobile navigation" class="flex flex-col gap-1">
-      {siteConfig.navLinks.map((link, index) => (
-        <a
-          href={link.href}
-          data-mobile-nav-link
-          class:list={[
-            'rounded-[8px] px-3 py-2.5 text-[14px] transition-colors hover:bg-blue-tint hover:text-blue-brand',
-            index === 0 ? 'font-semibold text-blue-brand' : 'font-medium text-navy-ink',
-          ]}
-        >
-          {link.label}
-        </a>
-      ))}
+      {siteConfig.navLinks.map((link) => {
+        const active = isLinkActive(link.href);
+        return (
+          <a
+            href={link.href}
+            data-mobile-nav-link
+            aria-current={active ? 'page' : undefined}
+            class:list={[
+              'rounded-[8px] px-3 py-2.5 text-[14px] transition-colors hover:bg-blue-tint hover:text-blue-brand',
+              active ? 'font-semibold text-blue-brand' : 'font-medium text-navy-ink',
+            ]}
+          >
+            {link.label}
+          </a>
+        );
+      })}
     </nav>
     <div class="mt-4 flex flex-col gap-2.5 border-t border-border-subtle pt-4 sm:flex-row">
       <a
-        href="#book"
+        href="/#book"
         data-mobile-nav-link
         class="inline-flex flex-1 items-center justify-center rounded-full bg-[#0F2854] px-4 py-2.5 text-[13.5px] font-semibold text-white transition-colors hover:bg-[#1C4D8D]"
       >

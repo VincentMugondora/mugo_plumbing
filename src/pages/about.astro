@@ -1,0 +1,348 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import MobileActionBar from '../components/MobileActionBar.astro';
+import whyChooseSolarJob from '../assets/why-choose-solar-job.jpg';
+import emergencyPlumberImg from '../assets/services/emergency-plumber.jpg';
+import solarGeysersImg from '../assets/services/solar-geysers.jpg';
+import boreholeJojoImg from '../assets/services/borehole-jojo.jpg';
+import { siteConfig, buildWhatsAppUrl } from '../data/siteConfig';
+
+const whatsappHref = buildWhatsAppUrl(
+  'Hello Mugo Plumbing Solutions, I visited your About page and need plumbing help in Harare.'
+);
+
+const suburbs = [
+  { name: 'Harare CBD', eta: '20-30 min' },
+  { name: 'Avondale', eta: '25-35 min' },
+  { name: 'Borrowdale', eta: '35-45 min' },
+  { name: 'Mount Pleasant', eta: '30-40 min' },
+  { name: 'Greendale', eta: '30-40 min' },
+  { name: 'Highlands', eta: '25-35 min' },
+  { name: 'Marlborough', eta: '35-45 min' },
+  { name: 'Hatfield', eta: '30-40 min' },
+  { name: 'Waterfalls', eta: '30-45 min' },
+] as const;
+
+const workHabits = [
+  {
+    title: 'Direct Bank St dispatch',
+    body: `When you call or WhatsApp ${siteConfig.business.phoneDisplay}, you're speaking straight to our Harare workshop. No call-centre queue, no bouncing between agents.`,
+  },
+  {
+    title: 'Stocked vans from the start',
+    body: 'Common PPR and copper couplers, brass ball valves, geyser elements, thermostats, and drain rods ride on the truck so most callouts finish in one visit.',
+  },
+  {
+    title: 'Built for Harare water systems',
+    body: 'Harare homes mix municipal lines, boreholes, JoJo tanks, booster pumps, and roof solar geysers. We know how to plumb them together cleanly without backflow or pressure drops.',
+  },
+  {
+    title: 'Homes and commercial estates',
+    body: 'We handle single home repairs just as reliably as ongoing maintenance contracts for complexes, lodges, schools, and CBD offices.',
+  },
+] as const;
+---
+
+<BaseLayout
+  title="About Mugo Plumbing Solutions | 24/7 Plumbers on Bank St, Harare"
+  description="Meet Mugo Plumbing Solutions, a 24/7 residential and commercial plumbing crew based on Bank St, Harare. Stocked vans, written upfront quotes, and real Harare craftsmanship."
+  canonicalPath="/about"
+>
+  <Header />
+
+  <main id="main-content">
+    <!-- 1. Editorial Split Hero -->
+    <section aria-labelledby="about-page-heading" class="bg-white">
+      <div class="mx-auto max-w-[1280px] px-5 py-12 sm:px-8 lg:px-16 lg:py-[72px]">
+        <div class="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-14">
+          <!-- Left Copy -->
+          <div class="lg:col-span-7">
+            <nav aria-label="Breadcrumb" class="mb-4 text-[12.5px] font-medium text-[#5C738F]">
+              <a href="/" class="font-semibold text-[#1C4D8D] hover:underline">Home</a>
+              <span class="mx-1.5" aria-hidden="true">/</span>
+              <span>About Mugo Plumbing</span>
+            </nav>
+
+            <h1
+              id="about-page-heading"
+              class="font-heading text-[32px] font-extrabold leading-[1.08] tracking-[-0.03em] text-[#0F2854] sm:text-[40px] lg:text-[46px]"
+            >
+              <span class="block">Local Harare plumbers</span>
+              <span class="block text-[#1C4D8D]">based on Bank St.</span>
+            </h1>
+
+            <p class="mt-4 max-w-[500px] text-[14px] font-normal leading-[1.65] text-ink-muted sm:text-[15px]">
+              Pipes burst at midnight, not 9 to 5. We run our crew directly out of Bank St CBD with stocked vans, licensed plumbers, and written quotes before any wrench turns.
+            </p>
+
+            <div class="mt-7 flex flex-wrap items-center gap-2.5">
+              <a
+                href="/#book"
+                class="inline-flex flex-1 items-center justify-center rounded-full bg-[#0F2854] px-6 py-3 text-[13.5px] font-semibold text-white transition-colors hover:bg-[#1C4D8D] sm:flex-none"
+              >
+                Book a Plumber
+              </a>
+              <a
+                href={whatsappHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex flex-1 items-center justify-center gap-2 rounded-full bg-[#25D366] px-5 py-3 text-[13.5px] font-semibold text-white transition-opacity hover:opacity-95 sm:flex-none"
+              >
+                <svg class="size-4 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.49 0 .14 5.35.14 11.92c0 2.1.55 4.15 1.59 5.96L0 24l6.29-1.65a11.9 11.9 0 0 0 5.77 1.47h.01c6.57 0 11.92-5.35 11.92-11.92 0-3.18-1.24-6.18-3.47-8.42ZM12.07 21.8h-.01a9.87 9.87 0 0 1-5.04-1.38l-.36-.21-3.73.98 1-3.64-.24-.37a9.84 9.84 0 0 1-1.52-5.26c0-5.46 4.44-9.9 9.9-9.9 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 0 1 2.9 7c0 5.46-4.44 9.88-9.89 9.88Z" />
+                </svg>
+                <span>WhatsApp Dispatch</span>
+              </a>
+              <a
+                href={siteConfig.business.phoneHref}
+                class="inline-flex w-full items-center justify-center rounded-full border border-[#D5E4F0] bg-white px-5 py-3 text-[13.5px] font-semibold text-[#0F2854] transition-colors hover:border-[#1C4D8D] hover:text-[#1C4D8D] sm:w-auto"
+              >
+                {siteConfig.business.phoneDisplay}
+              </a>
+            </div>
+
+            <div class="mt-8 flex flex-wrap gap-x-9 gap-y-4 border-t border-[#E5EEF6] pt-5">
+              <div>
+                <p class="font-heading text-[18px] font-extrabold leading-[1.2] tracking-[-0.02em] text-[#0F2854]">
+                  Bank St CBD
+                </p>
+                <p class="mt-0.5 text-[12.5px] text-ink-muted">Harare dispatch workshop</p>
+              </div>
+              <div>
+                <p class="font-heading text-[18px] font-extrabold leading-[1.2] tracking-[-0.02em] tabular-nums text-[#0F2854]">
+                  30-45 min
+                </p>
+                <p class="mt-0.5 text-[12.5px] text-ink-muted">Typical arrival across Harare</p>
+              </div>
+              <div>
+                <p class="font-heading text-[18px] font-extrabold leading-[1.2] tracking-[-0.02em] tabular-nums text-[#0F2854]">
+                  24/7
+                </p>
+                <p class="mt-0.5 text-[12.5px] text-ink-muted">Residential &amp; commercial crew</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Asymmetric Real Photo Pair -->
+          <div class="relative pb-6 lg:col-span-5 lg:pb-9 lg:pl-7">
+            <div class="aspect-[4/3] overflow-hidden rounded-[18px] bg-[#0F2854] shadow-[0_20px_44px_-16px_rgba(15,40,84,0.22)] lg:aspect-[4/5] lg:rounded-[20px]">
+              <Image
+                src={whyChooseSolarJob}
+                alt="Mugo Plumbing Solutions plumber installing copper pipework on a roof solar geyser in Harare"
+                width={720}
+                height={900}
+                widths={[400, 640, 800]}
+                sizes="(max-width: 1023px) 100vw, 480px"
+                loading="eager"
+                fetchpriority="high"
+                decoding="sync"
+                class="h-full w-full object-cover object-[50%_25%]"
+              />
+            </div>
+
+            <div class="absolute bottom-0 left-3 w-[48%] overflow-hidden rounded-[14px] border-[3px] border-white bg-[#0F2854] shadow-[0_18px_36px_-10px_rgba(15,40,84,0.28)] sm:w-[44%] lg:left-0 lg:w-[54%] lg:rounded-[16px] lg:border-4">
+              <Image
+                src={emergencyPlumberImg}
+                alt="Mugo Plumbing technician in blue hi-vis workwear fitting a chrome bath mixer in Harare"
+                width={600}
+                height={400}
+                widths={[320, 480]}
+                sizes="(max-width: 1023px) 48vw, 280px"
+                loading="eager"
+                decoding="async"
+                class="aspect-[3/2] h-full w-full object-cover"
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Who We Are Story Band -->
+    <section aria-labelledby="story-heading" class="bg-[#F2F6FA]">
+      <div class="mx-auto max-w-[1280px] px-5 py-14 sm:px-8 lg:px-16 lg:py-[80px]">
+        <div class="grid grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:gap-14">
+          <div class="lg:col-span-5">
+            <h2
+              id="story-heading"
+              class="font-heading text-[28px] font-extrabold leading-[1.14] tracking-[-0.025em] text-[#0F2854] sm:text-[34px] lg:text-[38px]"
+            >
+              Built around one simple rule
+            </h2>
+            <p class="mt-4 font-heading text-[17px] font-bold leading-[1.45] tracking-[-0.015em] text-[#1C4D8D] sm:text-[18px]">
+              Show up fast, give a clear written price, and test every joint before packing up.
+            </p>
+          </div>
+
+          <div class="space-y-4 text-[14.5px] font-normal leading-[1.7] text-[#314761] sm:text-[15px] lg:col-span-7">
+            <p>
+              Most plumbing headaches in Harare get worse because homeowners spend half a day chasing someone who never arrives, or waiting while a plumber drives back across town for a single brass elbow. We built Mugo Plumbing Solutions around cutting out that wait.
+            </p>
+            <p>
+              Operating straight from Bank St keeps our vans central. Whether you're in Borrowdale dealing with a split solar geyser, in Avondale setting up a 5,000L JoJo tank and DAB booster pump, or clearing a backed-up kitchen gully in Greendale, our trucks leave stocked with the PPR, copper, and brass fittings local homes actually use.
+            </p>
+            <p class="border-l-[3px] border-[#4988C4] pl-4 text-[14px] font-medium leading-[1.6] text-[#0F2854]">
+              Before we touch a pipe, we walk you through what's broken and hand you a written quote. If you don't want to go ahead, you don't pay a cent for surprise labour.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Asymmetric Real Work Proof Bento -->
+    <section aria-labelledby="work-proof-heading" class="bg-white">
+      <div class="mx-auto max-w-[1280px] px-5 py-16 sm:px-8 lg:px-16 lg:py-[84px]">
+        <div class="mb-9 flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
+          <h2
+            id="work-proof-heading"
+            class="font-heading text-[28px] font-extrabold leading-[1.14] tracking-[-0.025em] text-[#0F2854] sm:text-[34px] lg:text-[38px]"
+          >
+            Work you'll see across Harare
+          </h2>
+          <p class="max-w-[420px] text-[14px] font-normal leading-[1.6] text-ink-muted sm:text-[15px]">
+            Every photo on our site comes from real Mugo jobs: roof solar manifolds, DAB borehole boosters, copper chases, and underground sewer lines.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 items-stretch gap-5 lg:grid-cols-[5fr_4fr_3.3fr]">
+          <article class="relative min-h-[240px] overflow-hidden rounded-[18px] bg-[#0F2854] lg:min-h-[350px]">
+            <Image
+              src={solarGeysersImg}
+              alt="Dual roof-mounted Union Power solar geysers with copper manifold piping in Harare"
+              width={1200}
+              height={800}
+              widths={[400, 720]}
+              sizes="(max-width: 1023px) 100vw, 480px"
+              loading="lazy"
+              decoding="async"
+              class="absolute inset-0 h-full w-full object-cover"
+            />
+            <div class="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#0F2854]/90 to-transparent" aria-hidden="true"></div>
+            <div class="relative z-10 flex h-full flex-col justify-end p-5 text-white">
+              <p class="font-heading text-[15px] font-bold leading-snug">Solar geysers &amp; copper manifolds</p>
+              <p class="mt-0.5 text-[12.5px] text-[#BDE8F5]/88">High-pressure and low-pressure roof setups</p>
+            </div>
+          </article>
+
+          <article class="relative min-h-[240px] overflow-hidden rounded-[18px] bg-[#0F2854] lg:min-h-[350px]">
+            <Image
+              src={boreholeJojoImg}
+              alt="Dual green JoJo tanks with DAB automatic booster pump and blue PVC manifold"
+              width={1200}
+              height={800}
+              widths={[400, 720]}
+              sizes="(max-width: 1023px) 100vw, 400px"
+              loading="lazy"
+              decoding="async"
+              class="absolute inset-0 h-full w-full object-cover"
+            />
+            <div class="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#0F2854]/90 to-transparent" aria-hidden="true"></div>
+            <div class="relative z-10 flex h-full flex-col justify-end p-5 text-white">
+              <p class="font-heading text-[15px] font-bold leading-snug">JoJo tanks &amp; DAB booster pumps</p>
+              <p class="mt-0.5 text-[12.5px] text-[#BDE8F5]/88">Steady pressure when council water cuts off</p>
+            </div>
+          </article>
+
+          <article class="flex flex-col justify-between gap-5 rounded-[18px] bg-[#0F2854] p-7 text-white">
+            <h3 class="font-heading text-[19px] font-bold leading-[1.25] tracking-[-0.02em] text-white">
+              What we check on every site
+            </h3>
+            <ul class="space-y-4">
+              <li class="border-t border-white/15 pt-3.5 text-[13.5px] leading-[1.55] text-[#BDE8F5]/88">
+                <strong class="mb-0.5 block font-semibold text-white">Written price before work starts</strong>
+                Parts and labour spelled out clearly so there are no awkward bills at handover.
+              </li>
+              <li class="border-t border-white/15 pt-3.5 text-[13.5px] leading-[1.55] text-[#BDE8F5]/88">
+                <strong class="mb-0.5 block font-semibold text-white">Live pressure testing</strong>
+                We test hot, cold, and booster lines under full pressure before packing away tools.
+              </li>
+              <li class="border-t border-white/15 pt-3.5 text-[13.5px] leading-[1.55] text-[#BDE8F5]/88">
+                <strong class="mb-0.5 block font-semibold text-white">Clean handover</strong>
+                Offcuts cleared, traps flushed, and paving rinsed down before our van pulls out.
+              </li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. How Our Crew Works (Typographic Rows) -->
+    <section aria-labelledby="habits-heading" class="bg-white">
+      <div class="mx-auto max-w-[1280px] px-5 pb-16 pt-2 sm:px-8 lg:px-16 lg:pb-[88px]">
+        <div class="grid grid-cols-1 items-start gap-8 border-t border-[#E3EDF7] pt-12 lg:grid-cols-12 lg:gap-14 lg:pt-16">
+          <div class="lg:col-span-4">
+            <h2
+              id="habits-heading"
+              class="font-heading text-[28px] font-extrabold leading-[1.14] tracking-[-0.025em] text-[#0F2854] sm:text-[34px] lg:text-[38px]"
+            >
+              How our crew works
+            </h2>
+            <p class="mt-3 text-[14px] font-normal leading-[1.6] text-ink-muted sm:text-[15px]">
+              Four plain habits we stick to on every house, townhouse complex, school, and office block.
+            </p>
+          </div>
+
+          <div class="divide-y divide-[#E3EDF7] border-b border-t border-[#E3EDF7] lg:col-span-8">
+            {workHabits.map((habit) => (
+              <div class="grid grid-cols-1 items-baseline gap-2 py-6 sm:grid-cols-12 sm:gap-6">
+                <h3 class="font-heading text-[17px] font-bold leading-[1.3] tracking-[-0.02em] text-[#0F2854] sm:col-span-5">
+                  {habit.title}
+                </h3>
+                <p class="text-[14px] font-normal leading-[1.62] text-ink-muted sm:col-span-7">
+                  {habit.body}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Harare Suburbs Covered Daily -->
+    <section aria-labelledby="suburbs-heading" class="bg-[#F2F6FA]">
+      <div class="mx-auto max-w-[1280px] px-5 pb-10 pt-14 sm:px-8 lg:px-16 lg:pb-14 lg:pt-[76px]">
+        <div class="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-12">
+          <div class="lg:col-span-5">
+            <h2
+              id="suburbs-heading"
+              class="font-heading text-[28px] font-extrabold leading-[1.14] tracking-[-0.025em] text-[#0F2854] sm:text-[34px] lg:text-[38px]"
+            >
+              Harare suburbs we cover daily
+            </h2>
+            <p class="mt-3 text-[14px] font-normal leading-[1.6] text-ink-muted sm:text-[15px]">
+              Dispatched from {siteConfig.business.address.full}. If your suburb isn't listed here, drop us a quick WhatsApp pin and we'll confirm an exact arrival time.
+            </p>
+            <a
+              href={siteConfig.business.mapsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="mt-5 inline-flex items-center gap-1.5 text-[13.5px] font-semibold text-[#1C4D8D] underline decoration-[#4988C4]/70 underline-offset-4 transition-colors hover:text-[#0F2854]"
+            >
+              <span>Open Bank St workshop in Google Maps</span>
+            </a>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:col-span-7">
+            {suburbs.map((suburb) => (
+              <div class="rounded-[12px] border border-[#DFECF6] bg-white px-4 py-3.5">
+                <p class="font-heading text-[14px] font-bold leading-[1.3] text-[#0F2854]">
+                  {suburb.name}
+                </p>
+                <p class="mt-0.5 text-[12px] font-semibold tabular-nums text-[#4988C4]">
+                  {suburb.eta}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <SiteFooter />
+  </main>
+
+  <MobileActionBar />
+</BaseLayout>
