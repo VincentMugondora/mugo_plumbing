@@ -64,7 +64,7 @@ export const siteConfig = {
     phoneDisplay: '+263 776 477 958',
     phoneHref: 'tel:+263776477958',
     whatsappDigits: '263776477958',
-    email: 'dispatch@mugoplumbing.co.zw',
+    email: 'mugoplumbingsolutions@gmail.com',
     address: {
       streetAddress: 'Bank St',
       addressLocality: 'Harare',
