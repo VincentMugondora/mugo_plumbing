@@ -46,21 +46,21 @@ export const seoLandingPages: Record<SeoLandingPageData['slug'], SeoLandingPageD
     slug: 'solar-geysers-harare',
     shortLabel: 'Solar geysers',
     crumb: 'Solar geysers Harare',
-    metaTitle: 'Solar Geyser Repairs & Installs in Harare | Mugo Plumbing Solutions',
+    metaTitle: 'Solar & Electric Geyser Repairs & Installs in Harare | Mugo Plumbing',
     metaDescription:
-      '24/7 solar geyser repairs and new installations in Harare and across Zimbabwe. High-pressure and low-pressure units, Union Power & Solahart glass tubes, thermostats, elements, and PRVs.',
-    serviceType: 'Solar Geyser Installation & Repair',
-    h1: 'Solar geyser repairs and installs in Harare',
-    lead: 'Cold water this morning or leaking off the roof? Our Bank St crew fixes high-pressure and low-pressure solar geysers across Harare and travels nationwide across Zimbabwe with glass tubes, thermostats, and copper spares on board.',
+      '24/7 solar and electric geyser repairs, element and thermostat replacements, and installations in Harare and Zimbabwe. Union Power, Solahart, high-pressure and low-pressure units.',
+    serviceType: 'Solar & Electric Geyser Installation & Repair',
+    h1: 'Solar and electric geyser repairs in Harare',
+    lead: 'Cold shower, leaking roof tank, or a geyser tripping your power breaker? Our Bank St crew fixes solar and electric geysers across Harare and travels nationwide across Zimbabwe with glass tubes, elements, thermostats, and copper spares on board.',
     whatsappMessage:
-      'Hello Mugo Plumbing Solutions, I need help with a solar geyser repair or installation in Harare.',
+      'Hello Mugo Plumbing, I need help with a solar geyser repair or installation in Harare.',
     heroPhotoKey: 'solar',
     heroPhotoAlt:
       'Dual roof-mounted Union Power evacuated-tube solar geysers with copper manifold piping and brass valve in Harare',
     heroCaption: 'Dual Union Power solar geysers fitted with copper manifold in Harare',
     sidePhotoKey: 'dispatch',
     sidePhotoAlt:
-      'Mugo Plumbing Solutions technician in blue hi-vis working on copper solar geyser pipework on a Harare roof',
+      'Mugo Plumbing technician in blue hi-vis working on copper solar geyser pipework on a Harare roof',
     sideTitle: 'Harare same-day roof dispatch',
     sideBody:
       'Our vans carry 58mm vacuum tubes, 1.5kW and 2kW elements, PRVs, and copper fittings so most leaks are sorted on the first climb.',
@@ -78,8 +78,8 @@ export const seoLandingPages: Record<SeoLandingPageData['slug'], SeoLandingPageD
         'Hail, heat stress, or brittle silicone rings drop tank pressure fast. We swap broken evacuated tubes and replace perished seals without disturbing the rest of the manifold.',
       ],
       [
-        'Cold water during cloudy weeks',
-        'If your backup electric element trips the breaker or the thermostat stops switching, we test the wiring, swap the element or thermostat, and check the sacrificial anode.',
+        'Cold water and geysers tripping the breaker',
+        'If your electric geyser or solar backup element trips the DB board or stops heating during cloudy weeks, we test continuity, swap the burnt element or faulty thermostat, and check the sacrificial anode.',
       ],
       [
         'New high-pressure and low-pressure installs',
@@ -135,12 +135,12 @@ export const seoLandingPages: Record<SeoLandingPageData['slug'], SeoLandingPageD
     crumb: 'Borehole & JoJo tanks',
     metaTitle: 'JoJo Tank & Borehole Booster Pump Installs in Harare | Mugo Plumbing',
     metaDescription:
-      'Professional JoJo water tank manifolds, DAB Esybox & stainless booster pump installs, float valves, and automatic borehole switchovers across Harare and Zimbabwe.',
+      'JoJo, Lamasat, and Rototank water tank installations, steel stands, DAB Esybox booster pumps, float switches, and automatic borehole switchovers across Harare and Zimbabwe.',
     serviceType: 'Borehole Booster Pump & JoJo Tank Installation',
     h1: 'JoJo tank and borehole pump installs in Harare',
-    lead: "Municipal cuts shouldn't leave your taps dry or rattling. We plumb single and dual JoJo storage tanks, DAB Esybox and stainless booster pumps, float valves, and clean automatic switchovers across Harare and Zimbabwe.",
+    lead: "Municipal cuts shouldn't leave your taps dry or rattling. We plumb single and dual JoJo, Lamasat, and Rototank storage setups, DAB Esybox booster pumps, float switches, and clean automatic switchovers across Harare and Zimbabwe.",
     whatsappMessage:
-      'Hello Mugo Plumbing Solutions, I need a quote for a JoJo tank or borehole booster pump installation in Harare.',
+      'Hello Mugo Plumbing, I need a quote for a JoJo tank or borehole booster pump installation in Harare.',
     heroPhotoKey: 'borehole',
     heroPhotoAlt:
       'Dual green JoJo water storage tanks connected to a DAB automatic booster pump and blue PVC manifold with shutoff valves',
@@ -161,8 +161,8 @@ export const seoLandingPages: Record<SeoLandingPageData['slug'], SeoLandingPageD
       'Poorly sized pipes and cheap plastic valves burn out booster pumps early. We size the manifold to your house pressure and test every tap before leaving.',
     rows: [
       [
-        'JoJo tank stands and manifold piping',
-        'We connect 2,500L to 10,000L storage tanks with dedicated fill lines, overflow drains, washout valves, and heavy-duty float valves that shut off cleanly.',
+        'JoJo, Lamasat, and Rototank stands and manifolds',
+        'We connect 2,500L to 10,000L storage tanks on ground pads or elevated steel stands with dedicated fill lines, overflow drains, washout valves, and automatic float switches that shut off your borehole cleanly.',
       ],
       [
         'DAB Esybox and stainless booster pumps',
@@ -227,7 +227,7 @@ export const seoLandingPages: Record<SeoLandingPageData['slug'], SeoLandingPageD
     h1: '24/7 emergency plumbers in Harare',
     lead: 'Burst main under the driveway or a geyser flooding the ceiling at midnight? Call or WhatsApp our Bank St dispatch crew right now. We leave immediately with copper, PPR, and shutoff valves on board.',
     whatsappMessage:
-      'URGENT: Hello Mugo Plumbing Solutions, I need a 24/7 emergency plumber in Harare right now.',
+      'URGENT: Hello Mugo Plumbing, I need a 24/7 emergency plumber in Harare right now.',
     heroPhotoKey: 'burst',
     heroPhotoAlt:
       'Exposed copper hot and cold pipework with brass taps, isolation ball valve, and PVC waste line installed in Harare',
@@ -296,9 +296,9 @@ export const seoLandingPages: Record<SeoLandingPageData['slug'], SeoLandingPageD
       },
       {
         id: 'emerg-upfront-quote',
-        question: 'Do you quote before starting emergency work?',
+        question: 'Do you charge a call-out fee and quote before starting emergency work?',
         answer:
-          'Yes. Once we isolate the leak and see what failed, we give you a clear written quote for parts and labour before completing the repair.',
+          'Harare call-out and diagnosis is $20 to $30, waived when you approve the repair quote on site. Once we isolate the leak and see what failed, we give you a clear written quote for labour and parts before completing the repair.',
       },
     ],
   },
@@ -307,21 +307,21 @@ export const seoLandingPages: Record<SeoLandingPageData['slug'], SeoLandingPageD
     slug: 'blocked-drains-harare',
     shortLabel: 'Blocked drains',
     crumb: 'Blocked drains & sewers',
-    metaTitle: 'Blocked Drains & Sewer Clearing in Harare | Mugo Plumbing Solutions',
+    metaTitle: 'Blocked Drains & Drain Unblocking in Harare | Mugo Plumbing',
     metaDescription:
-      'Fast blocked drain clearing, mechanical sewer rodding, kitchen grease traps, and new 110mm PVC underground sewer lines in Harare and across Zimbabwe.',
-    serviceType: 'Blocked Drain Clearing & Sewer Line Repair',
-    h1: 'Blocked drains and sewer clearing in Harare',
-    lead: 'Slow kitchen sink, smelly bathroom trap, or an overflowing gully in the yard? We clear blocked drains cleanly without tearing up your paving, and lay new 110mm PVC sewer lines when old pipes collapse.',
+      'Fast blocked drain unblocking, blocked toilet clearing, mechanical sewer rodding, root cutting, and 110mm PVC sewer line replacements in Harare and across Zimbabwe.',
+    serviceType: 'Blocked Drain Unblocking & Sewer Line Repair',
+    h1: 'Blocked drains and drain unblocking in Harare',
+    lead: 'Slow kitchen sink, blocked toilet, or an overflowing gully trap in the yard? We handle drain unblocking cleanly without tearing up your paving, cut tree roots from main sewers, and lay new 110mm PVC lines when old clay pipes collapse.',
     whatsappMessage:
-      'Hello Mugo Plumbing Solutions, I have a blocked drain or sewer line issue in Harare and need assistance.',
+      'Hello Mugo Plumbing, I have a blocked drain or sewer line issue in Harare and need assistance.',
     heroPhotoKey: 'drains',
     heroPhotoAlt:
       'Newly laid underground 110mm PVC sewer and drainage pipework with Y-junctions in an excavated Harare trench',
     heroCaption: 'Newly laid 110mm underground PVC sewer line with Y-junctions in Harare',
     sidePhotoKey: 'emergency',
     sidePhotoAlt:
-      'Mugo Plumbing Solutions technician in blue hi-vis inspecting plumbing fixtures in Harare',
+      'Mugo Plumbing technician in blue hi-vis inspecting plumbing fixtures in Harare',
     sideTitle: 'Clean work from kitchen trap to main sewer',
     sideBody:
       'We flush the line thoroughly, test every basin and toilet on the run, and wash down the yard before packing up.',
@@ -394,14 +394,14 @@ export const seoLandingPages: Record<SeoLandingPageData['slug'], SeoLandingPageD
     slug: 'leak-detection-harare',
     shortLabel: 'Leak detection',
     crumb: 'Leak detection Harare',
-    metaTitle: 'Water Leak Detection & Pipe Repair in Harare | Mugo Plumbing Solutions',
+    metaTitle: 'Water Leak Detection & Pipe Repair in Harare | Mugo Plumbing',
     metaDescription:
       'Concealed water leak detection and burst pipe repairs in Harare and across Zimbabwe. Trace underground mains, damp walls, spinning meters, and slab leaks without unnecessary digging.',
     serviceType: 'Water Leak Detection & Concealed Pipe Repair',
     h1: 'Water leak detection and pipe repairs in Harare',
     lead: 'High municipal water bill, damp paint bubbling on a hallway wall, or your booster pump cycling when every tap is closed? Our Bank St crew traces concealed leaks cleanly across Harare and repairs split copper, PPR, and underground lines on site.',
     whatsappMessage:
-      'Hello Mugo Plumbing Solutions, I suspect a hidden water leak in Harare and need leak detection and a written quote.',
+      'Hello Mugo Plumbing, I suspect a hidden water leak in Harare and need leak detection and a written quote.',
     heroPhotoKey: 'burst',
     heroPhotoAlt:
       'Exposed copper hot and cold pipework with brass taps, isolation ball valve, and PVC waste line installed in Harare',

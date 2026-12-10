@@ -75,7 +75,7 @@ const ctaVariantClasses: Record<ServiceItem['ctaVariant'], string> = {
         const isWhatsApp = service.ctaAction === 'whatsapp';
         const href = isWhatsApp
           ? buildWhatsAppUrl(
-              `Hello Mugo Plumbing Solutions, I need ${service.title} assistance in Harare. Please assist with dispatch or a quote.`
+              `Hello Mugo Plumbing, I need ${service.title} assistance in Harare. Please assist with dispatch or a quote.`
             )
           : '#book';
 

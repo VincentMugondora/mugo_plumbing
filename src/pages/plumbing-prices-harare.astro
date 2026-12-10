@@ -1,0 +1,412 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import MobileActionBar from '../components/MobileActionBar.astro';
+import burstPipesImg from '../assets/services/burst-pipes.jpg';
+import solarGeysersImg from '../assets/services/solar-geysers.jpg';
+import { siteConfig, buildWhatsAppUrl } from '../data/siteConfig';
+
+const whatsappQuoteHref = buildWhatsAppUrl(
+  'Hello Mugo Plumbing, I want a free WhatsApp photo estimate for a plumbing job in Harare.'
+);
+
+const laborRates = [
+  {
+    job: 'Harare call-out and fault diagnosis',
+    range: '$20 - $30',
+    note: 'Covers travel from Bank St CBD and full on-site fault tracing. Waived when you approve our written repair quote on site.',
+  },
+  {
+    job: 'Blocked drain unblocking (sink, toilet, or 110mm sewer)',
+    range: '$35 - $80',
+    note: 'Mechanical rodding through inspection eyes and gullies, sink trap clearing, and flow testing without unnecessary digging.',
+  },
+  {
+    job: 'Geyser element or thermostat replacement labor',
+    range: '$40 - $85',
+    note: 'Applies to standard electric geysers and solar geyser backup elements. Includes breaker testing, safe draining, and flange resealing.',
+  },
+  {
+    job: 'Burst pipe or concealed leak repair labor',
+    range: '$40 - $95',
+    note: 'Line isolation, cutting out split copper or PPR pipework, fitting new couplers or brass valves, and live pressure testing.',
+  },
+  {
+    job: 'Bathroom or kitchen fixture fitting labor',
+    range: '$35 - $90',
+    note: 'Installing basin mixers, shower valves, close-coupled toilets, cistern kits, or under-sink traps cleanly and drip-free.',
+  },
+  {
+    job: 'Solar geyser installation labor (150L to 300L)',
+    range: '$120 - $250',
+    note: 'Roof frame mounting into rafters, copper manifold pipework, PRV and isolation valve fitting, and hot/cold pressure balancing.',
+  },
+  {
+    job: 'JoJo / Lamasat tank and DAB booster pump install labor',
+    range: '$120 - $260',
+    note: 'Connecting 2,500L to 10,000L tanks, blue PVC manifold, float switch, non-return protection, and automatic booster pump wiring.',
+  },
+] as const;
+
+const pricingFaqs = [
+  {
+    id: 'price-callout-fee',
+    question: 'How much is a plumber call-out fee in Harare?',
+    answer:
+      'Our Harare call-out and on-site fault diagnosis is $20 to $30 depending on the suburb, and we waive the call-out fee when you go ahead with the repair quote on site. WhatsApp photo estimates are always free.',
+  },
+  {
+    id: 'price-parts-separate',
+    question: 'Are replacement parts included in these USD ranges?',
+    answer:
+      'No. The ranges above cover plumbing labor only so you can see exactly what you pay for our work. Replacement parts (elements, thermostats, copper pipe, DAB pumps, or solar tubes) are quoted separately at hardware cost with receipts, or you can supply your own SABS-grade parts.',
+  },
+  {
+    id: 'price-solar-geyser',
+    question: 'How much does solar geyser installation cost in Harare?',
+    answer:
+      'Labor for a standard 150L to 300L roof-mounted solar geyser installation typically runs $120 to $250 depending on roof pitch, copper pipe run length, and whether a booster pump or PRV upgrade is needed. Hardware units are priced separately based on the brand and capacity you pick.',
+  },
+  {
+    id: 'price-night-weekend',
+    question: 'Do prices change at night, on Sundays, or outside Harare?',
+    answer:
+      'We confirm any after-hours surcharge or nationwide travel allowance outside Harare in writing before we dispatch, so you never face surprise bills after the job is done.',
+  },
+  {
+    id: 'price-whatsapp-estimate',
+    question: 'How do I get an exact written quote before a plumber arrives?',
+    answer:
+      'Send a clear photo or 5-second video of the leak, geyser, tank, or blocked gully to +263 776 477 958 on WhatsApp along with your suburb. We reply quickly with a straightforward written estimate.',
+  },
+] as const;
+
+const pricePageSchema = [
+  {
+    '@type': 'Service',
+    '@id': `${siteConfig.business.url}/plumbing-prices-harare/#service`,
+    name: 'Transparent Harare Plumbing Pricing & Written Quotes',
+    serviceType: 'Plumbing Repair & Installation Estimates',
+    description:
+      'Honest Harare USD plumbing labor ranges for call-outs, drain unblocking, geyser elements, solar geysers, and JoJo booster pump installations.',
+    url: `${siteConfig.business.url}/plumbing-prices-harare/`,
+    provider: { '@id': `${siteConfig.business.url}/#business` },
+    areaServed: [
+      { '@type': 'City', name: 'Harare, Zimbabwe' },
+      { '@type': 'Country', name: 'Zimbabwe' },
+    ],
+  },
+];
+---
+
+<BaseLayout
+  title="Plumbing Prices in Harare (USD Labor Guide) | Mugo Plumbing"
+  description="Honest Harare plumbing labor prices in USD from Mugo Plumbing. Call-out fee $20-$30, drain unblocking $35-$80, geyser element labor $40-$85, JoJo & booster pump installs $120-$260. Parts quoted separately; free WhatsApp estimates."
+  canonicalPath="/plumbing-prices-harare/"
+  pageType="WebPage"
+  breadcrumbs={[
+    { name: 'Home', path: '/' },
+    { name: 'Services', path: '/services/' },
+    { name: 'Harare plumbing prices', path: '/plumbing-prices-harare/' },
+  ]}
+  faqs={pricingFaqs}
+  extraGraph={pricePageSchema}
+>
+  <Header />
+
+  <main id="main-content">
+    <!-- Asymmetric Split Hero -->
+    <section aria-labelledby="prices-hero-heading" class="border-b border-[#DCE6F2] bg-white">
+      <div class="mx-auto max-w-[1280px] px-5 pb-14 pt-10 sm:px-8 lg:px-16 lg:pb-16 lg:pt-12">
+        <nav aria-label="Breadcrumb" class="mb-6 flex flex-wrap items-center gap-2 text-[13px] font-medium text-[#5C738F]">
+          <a href="/" class="font-semibold text-[#1C4D8D] transition-colors hover:underline">Home</a>
+          <span aria-hidden="true">/</span>
+          <a href="/services/" class="font-semibold text-[#1C4D8D] transition-colors hover:underline">Services</a>
+          <span aria-hidden="true">/</span>
+          <span>Harare plumbing prices</span>
+        </nav>
+
+        <div class="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
+          <div class="lg:col-span-6">
+            <h1
+              id="prices-hero-heading"
+              class="font-heading text-[32px] font-extrabold leading-[1.09] tracking-[-0.025em] text-[#0F2854] sm:text-[40px] lg:text-[46px]"
+            >
+              Harare plumbing prices in USD, upfront.
+            </h1>
+
+            <p class="mt-4 max-w-[540px] text-[15px] font-normal leading-[1.65] text-ink-muted sm:text-[16px]">
+              Nobody likes guessing what a plumber will charge until the pipe is already cut open. Below are our honest Harare ballpark labor ranges. Parts are always quoted separately at hardware cost, and WhatsApp photo estimates are free.
+            </p>
+
+            <div class="mt-6 flex flex-wrap items-center gap-3">
+              <a
+                href={whatsappQuoteHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex flex-1 items-center justify-center gap-2 rounded-[10px] bg-[#117A3E] px-5 py-3 text-[13.5px] font-semibold text-white transition-colors hover:bg-[#0E6633] sm:flex-none"
+              >
+                <svg class="size-4 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.49 0 .14 5.35.14 11.92c0 2.1.55 4.15 1.59 5.96L0 24l6.29-1.65a11.9 11.9 0 0 0 5.77 1.47h.01c6.57 0 11.92-5.35 11.92-11.92 0-3.18-1.24-6.18-3.47-8.42ZM12.07 21.8h-.01a9.87 9.87 0 0 1-5.04-1.38l-.36-.21-3.73.98 1-3.64-.24-.37a9.84 9.84 0 0 1-1.52-5.26c0-5.46 4.44-9.9 9.9-9.9 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 0 1 2.9 7c0 5.46-4.44 9.88-9.89 9.88Z" />
+                </svg>
+                <span>Free WhatsApp photo quote</span>
+              </a>
+              <a
+                href={siteConfig.business.phoneHref}
+                class="inline-flex flex-1 items-center justify-center rounded-[10px] bg-[#0F2854] px-5 py-3 text-[13.5px] font-semibold text-white transition-colors hover:bg-[#1C4D8D] sm:flex-none"
+              >
+                Call {siteConfig.business.phoneDisplay}
+              </a>
+            </div>
+
+            <div class="mt-7 grid grid-cols-1 gap-4 border-t border-[#DCE6F2] pt-5 sm:grid-cols-3">
+              <div>
+                <strong class="block font-heading text-[15px] font-extrabold text-[#0F2854] tabular-nums">$0</strong>
+                <span class="text-[13px] text-ink-muted">WhatsApp photo estimates</span>
+              </div>
+              <div>
+                <strong class="block font-heading text-[15px] font-extrabold text-[#0F2854] tabular-nums">Written first</strong>
+                <span class="text-[13px] text-ink-muted">Confirmed before work starts</span>
+              </div>
+              <div>
+                <strong class="block font-heading text-[15px] font-extrabold text-[#0F2854] tabular-nums">Separate parts</strong>
+                <span class="text-[13px] text-ink-muted">Clear itemized hardware costs</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-6">
+            <div class="relative overflow-hidden rounded-[20px] border border-[#DCE6F2] bg-[#F2F6FA] shadow-[0_18px_40px_-18px_rgba(15,40,84,0.22)]">
+              <Image
+                src={solarGeysersImg}
+                alt="Dual Union Power solar geysers installed with copper pipework in Harare by Mugo Plumbing"
+                width={1200}
+                height={800}
+                widths={[480, 800, 1200]}
+                sizes="(max-width: 1023px) 100vw, 560px"
+                quality={72}
+                loading="eager"
+                fetchpriority="high"
+                decoding="sync"
+                class="aspect-[4/3] h-auto w-full object-cover"
+              />
+              <div class="absolute bottom-4 left-4 right-4 sm:right-auto">
+                <p class="inline-block rounded-[10px] bg-[#0F2854]/90 px-3.5 py-2 text-[12.5px] font-medium text-white backdrop-blur-sm">
+                  Written itemized quotes before our crew touches a single pipe
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Ballpark USD Labor Guide Table Rows -->
+    <section aria-labelledby="labor-table-heading" class="bg-white">
+      <div class="mx-auto max-w-[1280px] px-5 py-14 sm:px-8 lg:px-16 lg:py-[68px]">
+        <div class="grid grid-cols-1 items-end gap-5 lg:grid-cols-12 lg:gap-10">
+          <div class="lg:col-span-5">
+            <h2
+              id="labor-table-heading"
+              class="font-heading text-[28px] font-extrabold leading-[1.14] tracking-[-0.025em] text-[#0F2854] sm:text-[34px] lg:text-[36px]"
+            >
+              Harare ballpark labor ranges (USD)
+            </h2>
+          </div>
+          <div class="lg:col-span-7">
+            <p class="text-[15px] font-normal leading-[1.65] text-ink-muted">
+              These numbers reflect typical daytime residential labor across Harare. Replacement parts are quoted separately with receipts, and exact pricing depends on site access, pipe depth, and roof height.
+            </p>
+          </div>
+        </div>
+
+        <div class="mt-9 border-t border-[#DCE6F2]">
+          {laborRates.map((item) => (
+            <div class="grid grid-cols-1 items-start gap-3 border-b border-[#DCE6F2] py-6 lg:grid-cols-12 lg:gap-8">
+              <div class="lg:col-span-4">
+                <h3 class="font-heading text-[17.5px] font-bold leading-[1.3] text-[#0F2854]">
+                  {item.job}
+                </h3>
+              </div>
+              <div class="lg:col-span-2">
+                <p class="inline-block rounded-full bg-[#E8F5FC] px-3.5 py-1 font-heading text-[16px] font-extrabold text-[#0F2854] tabular-nums">
+                  {item.range}
+                </p>
+              </div>
+              <p class="text-[14.5px] font-normal leading-[1.65] text-ink-muted lg:col-span-6">
+                {item.note}
+              </p>
+            </div>
+          ))}
+        </div>
+
+        <!-- Clear Parts & Free Estimate Notice -->
+        <div class="mt-8 rounded-[18px] border border-[#CBE7F5] bg-[#F2F6FA] p-6 sm:p-7">
+          <p class="font-heading text-[16.5px] font-bold text-[#0F2854]">
+            Parts quoted separately. WhatsApp photo estimates are free.
+          </p>
+          <p class="mt-2 max-w-3xl text-[14.5px] leading-[1.65] text-ink-muted">
+            We never hide markups inside a lump-sum mystery price. You see labor on one line and hardware parts (copper fittings, thermostats, valves, DAB pumps, or solar tubes) on the next. You can buy parts yourself or let our Bank St van supply SABS-grade spares on the spot.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Deep Navy Quote Process + Real Pipework Proof -->
+    <section aria-labelledby="how-quoting-works" class="border-y border-[#DCE6F2] bg-[#F2F6FA]">
+      <div class="mx-auto max-w-[1280px] px-5 py-14 sm:px-8 lg:px-16 lg:py-[68px]">
+        <div class="grid grid-cols-1 items-stretch gap-7 lg:grid-cols-12">
+          <div class="flex flex-col justify-between gap-7 rounded-[22px] bg-[#0F2854] p-7 text-white sm:p-9 lg:col-span-7">
+            <div>
+              <h2
+                id="how-quoting-works"
+                class="font-heading text-[26px] font-extrabold leading-[1.15] tracking-[-0.02em] text-white sm:text-[32px]"
+              >
+                What moves a plumbing quote up or down
+              </h2>
+              <p class="mt-3 max-w-[540px] text-[14.5px] font-normal leading-[1.65] text-[#BDE8F5]/90 sm:text-[15px]">
+                Sending a quick photo on WhatsApp helps us give you an accurate figure right away and load the right spares on the van before leaving Bank St.
+              </p>
+              <ul class="mt-6 grid grid-cols-1 gap-x-6 gap-y-2.5 sm:grid-cols-2">
+                <li class="flex items-baseline gap-2.5 text-[14px] text-white">
+                  <span class="size-1.5 shrink-0 -translate-y-0.5 rounded-full bg-[#BDE8F5]" aria-hidden="true"></span>
+                  <span>Exposed pipe vs. chased brick or slab access</span>
+                </li>
+                <li class="flex items-baseline gap-2.5 text-[14px] text-white">
+                  <span class="size-1.5 shrink-0 -translate-y-0.5 rounded-full bg-[#BDE8F5]" aria-hidden="true"></span>
+                  <span>Single-storey vs. double-storey roof geysers</span>
+                </li>
+                <li class="flex items-baseline gap-2.5 text-[14px] text-white">
+                  <span class="size-1.5 shrink-0 -translate-y-0.5 rounded-full bg-[#BDE8F5]" aria-hidden="true"></span>
+                  <span>Rodding through inspection eye vs. trenching</span>
+                </li>
+                <li class="flex items-baseline gap-2.5 text-[14px] text-white">
+                  <span class="size-1.5 shrink-0 -translate-y-0.5 rounded-full bg-[#BDE8F5]" aria-hidden="true"></span>
+                  <span>Hardware grade (copper, PPR, brass valves)</span>
+                </li>
+                <li class="flex items-baseline gap-2.5 text-[14px] text-white">
+                  <span class="size-1.5 shrink-0 -translate-y-0.5 rounded-full bg-[#BDE8F5]" aria-hidden="true"></span>
+                  <span>Daytime booking vs. late-night emergency</span>
+                </li>
+                <li class="flex items-baseline gap-2.5 text-[14px] text-white">
+                  <span class="size-1.5 shrink-0 -translate-y-0.5 rounded-full bg-[#BDE8F5]" aria-hidden="true"></span>
+                  <span>Harare local dispatch vs. nationwide travel</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-3">
+              <a
+                href={whatsappQuoteHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex flex-1 items-center justify-center rounded-[10px] bg-[#117A3E] px-5 py-3 text-[13.5px] font-semibold text-white transition-colors hover:bg-[#0E6633] sm:flex-none"
+              >
+                Send photos for free estimate
+              </a>
+              <a
+                href="/coverage/"
+                class="inline-flex flex-1 items-center justify-center rounded-[10px] bg-white px-5 py-3 text-[13.5px] font-semibold text-[#0F2854] transition-colors hover:bg-[#BDE8F5] sm:flex-none"
+              >
+                Check suburb coverage
+              </a>
+            </div>
+          </div>
+
+          <div class="flex flex-col overflow-hidden rounded-[22px] border border-[#DCE6F2] bg-white lg:col-span-5">
+            <Image
+              src={burstPipesImg}
+              alt="Clean copper pipework and brass isolation valve installed in Harare by Mugo Plumbing"
+              width={900}
+              height={700}
+              widths={[400, 720]}
+              sizes="(max-width: 1023px) 100vw, 440px"
+              quality={72}
+              loading="lazy"
+              class="h-[250px] w-full object-cover sm:h-[270px]"
+            />
+            <div class="p-6">
+              <h3 class="font-heading text-[18px] font-bold leading-[1.3] text-[#0F2854]">
+                No charge if you only want a WhatsApp estimate
+              </h3>
+              <p class="mt-2 text-[14px] font-normal leading-[1.6] text-ink-muted">
+                Snap the burst pipe, geyser label, or booster pump and message us on {siteConfig.business.phoneDisplay}. We reply with clear numbers before rolling a van.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pricing FAQs + Cross-Links -->
+    <section aria-labelledby="pricing-faq-heading" class="bg-white">
+      <div class="mx-auto max-w-[1280px] px-5 py-14 sm:px-8 lg:px-16 lg:py-[68px]">
+        <div class="grid grid-cols-1 items-start gap-10 lg:grid-cols-12 lg:gap-12">
+          <div class="lg:col-span-5">
+            <h2
+              id="pricing-faq-heading"
+              class="font-heading text-[28px] font-extrabold leading-[1.14] tracking-[-0.025em] text-[#0F2854] sm:text-[34px]"
+            >
+              Pricing questions answered
+            </h2>
+            <p class="mt-3 text-[14.5px] font-normal leading-[1.65] text-ink-muted sm:text-[15px]">
+              Clear answers on call-out fees, hardware costs, and how Mugo Plumbing quotes residential and commercial work across Zimbabwe.
+            </p>
+            <div class="mt-6">
+              <a
+                href={siteConfig.business.reviewUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center justify-center rounded-[10px] border border-[#DCE6F2] bg-white px-4 py-2.5 text-[13.5px] font-semibold text-[#0F2854] transition-colors hover:border-[#4988C4] hover:bg-[#F2F6FA]"
+              >
+                Leave us a Google review
+              </a>
+            </div>
+          </div>
+
+          <div class="border-t border-[#DCE6F2] lg:col-span-7">
+            {pricingFaqs.map((faq) => (
+              <div class="border-b border-[#DCE6F2] py-5">
+                <h3 class="font-heading text-[16.5px] font-bold leading-[1.35] text-[#0F2854]">
+                  {faq.question}
+                </h3>
+                <p class="mt-2 text-[14.5px] font-normal leading-[1.65] text-ink-muted">
+                  {faq.answer}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <!-- Related Service & Suburb Links -->
+        <div class="mt-12 flex flex-col items-start justify-between gap-5 rounded-[18px] border border-[#DCE6F2] bg-[#F2F6FA]/60 p-6 sm:p-7 lg:flex-row lg:items-center">
+          <div>
+            <p class="font-heading text-[16px] font-bold text-[#0F2854]">
+              Explore service guides and Harare suburb dispatch
+            </p>
+            <div class="mt-3 flex flex-wrap gap-2">
+              <a href="/solar-geysers-harare/" class="rounded-full bg-white px-3.5 py-1.5 text-[13px] font-semibold text-[#1C4D8D] ring-1 ring-[#DCE6F2] transition-colors hover:bg-[#0F2854] hover:text-white">Solar &amp; electric geysers</a>
+              <a href="/borehole-jojo-tanks-harare/" class="rounded-full bg-white px-3.5 py-1.5 text-[13px] font-semibold text-[#1C4D8D] ring-1 ring-[#DCE6F2] transition-colors hover:bg-[#0F2854] hover:text-white">JoJo &amp; borehole pumps</a>
+              <a href="/blocked-drains-harare/" class="rounded-full bg-white px-3.5 py-1.5 text-[13px] font-semibold text-[#1C4D8D] ring-1 ring-[#DCE6F2] transition-colors hover:bg-[#0F2854] hover:text-white">Drain unblocking</a>
+              <a href="/emergency-plumber-harare/" class="rounded-full bg-white px-3.5 py-1.5 text-[13px] font-semibold text-[#1C4D8D] ring-1 ring-[#DCE6F2] transition-colors hover:bg-[#0F2854] hover:text-white">24/7 emergency</a>
+              <a href="/leak-detection-harare/" class="rounded-full bg-white px-3.5 py-1.5 text-[13px] font-semibold text-[#1C4D8D] ring-1 ring-[#DCE6F2] transition-colors hover:bg-[#0F2854] hover:text-white">Leak detection</a>
+              <a href="/plumber-borrowdale/" class="rounded-full bg-white px-3.5 py-1.5 text-[13px] font-semibold text-[#1C4D8D] ring-1 ring-[#DCE6F2] transition-colors hover:bg-[#0F2854] hover:text-white">Borrowdale</a>
+              <a href="/plumber-avondale/" class="rounded-full bg-white px-3.5 py-1.5 text-[13px] font-semibold text-[#1C4D8D] ring-1 ring-[#DCE6F2] transition-colors hover:bg-[#0F2854] hover:text-white">Avondale</a>
+            </div>
+          </div>
+          <a
+            href="/#book"
+            class="inline-flex shrink-0 items-center justify-center rounded-[10px] bg-[#0F2854] px-5 py-3 text-[13.5px] font-semibold text-white transition-colors hover:bg-[#1C4D8D]"
+          >
+            Book a plumber
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <SiteFooter />
+  <MobileActionBar />
+</BaseLayout>

@@ -11,7 +11,7 @@ const formEndpoint = import.meta.env.PUBLIC_FORM_ENDPOINT || '';
 const web3FormsKey = import.meta.env.PUBLIC_WEB3FORMS_ACCESS_KEY || '';
 
 const whatsappHref = buildWhatsAppUrl(
-  'Hello Mugo Plumbing Solutions, I would like to send photos or a location pin for a plumbing quote in Zimbabwe.'
+  'Hello Mugo Plumbing, I would like to send photos or a location pin for a plumbing quote in Zimbabwe.'
 );
 
 const serviceChips = [
@@ -50,8 +50,8 @@ const contactFaqs = [
 ---
 
 <BaseLayout
-  title="Contact Mugo Plumbing Solutions | 24/7 Harare & Nationwide Zimbabwe"
-  description="Call +263 776 477 958 or WhatsApp Mugo Plumbing Solutions on Bank St, Harare. 24/7 emergency Harare dispatch and nationwide plumbing across Zimbabwe with written quotes upfront."
+  title="Contact Mugo Plumbing | 24/7 Harare & Nationwide Zimbabwe"
+  description="Call +263 776 477 958 or WhatsApp Mugo Plumbing on Bank St, Harare. 24/7 emergency Harare dispatch and nationwide plumbing across Zimbabwe with written quotes upfront."
   canonicalPath="/contact/"
   pageType="ContactPage"
   breadcrumbs={[
@@ -309,12 +309,12 @@ const contactFaqs = [
                 href={siteConfig.business.mapsUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label="Open Mugo Plumbing Solutions location on Bank St, Harare in Google Maps"
+                aria-label="Open Mugo Plumbing location on Bank St, Harare in Google Maps"
                 class="group relative block min-h-[240px] overflow-hidden rounded-[14px] bg-[#E5EFF7]"
               >
                 <Image
                   src={harareMap}
-                  alt="Map of Mugo Plumbing Solutions workshop on Bank St, Harare, Zimbabwe"
+                  alt="Map of Mugo Plumbing workshop on Bank St, Harare, Zimbabwe"
                   width={680}
                   height={420}
                   widths={[400, 560, 760]}
@@ -468,7 +468,7 @@ const contactFaqs = [
       const message = String(data.get('message') || '').trim();
 
       const lines = [
-        'Hello Mugo Plumbing Solutions, I would like a plumbing quote:',
+        'Hello Mugo Plumbing, I would like a plumbing quote:',
         'Service: ' + selectedService,
         name ? 'Name: ' + name : null,
         phone ? 'Phone: ' + phone : null,

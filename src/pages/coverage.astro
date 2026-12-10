@@ -9,10 +9,10 @@ import dispatchPlumberImg from '../assets/dispatch-plumber.jpg';
 import { siteConfig, buildWhatsAppUrl } from '../data/siteConfig';
 
 const defaultWaHref = buildWhatsAppUrl(
-  'Hello Mugo Plumbing Solutions, I need a plumber dispatched in Harare. Please confirm ETA.'
+  'Hello Mugo Plumbing, I need a plumber dispatched in Harare. Please confirm ETA.'
 );
 const nationwideWaHref = buildWhatsAppUrl(
-  'Hello Mugo Plumbing Solutions, I have a plumbing job in Zimbabwe outside Harare and would like a written quote.'
+  'Hello Mugo Plumbing, I have a plumbing job in Zimbabwe outside Harare and would like a written quote.'
 );
 
 const zimbabweTowns = [
@@ -110,7 +110,7 @@ const fastDispatchPoints = [
 ---
 
 <BaseLayout
-  title="Harare & Nationwide Zimbabwe Plumbing Coverage | Mugo Plumbing Solutions"
+  title="Harare & Nationwide Zimbabwe Plumbing Coverage | Mugo Plumbing"
   description="24/7 emergency plumbing in Harare (30-45 min from Bank St) plus nationwide plumbing across Zimbabwe including Bulawayo, Mutare, Gweru, Masvingo, Chinhoyi, Marondera, Ruwa, Norton, and Chitungwiza."
   canonicalPath="/coverage/"
   pageType="WebPage"
@@ -192,12 +192,12 @@ const fastDispatchPoints = [
                 href={siteConfig.business.mapsUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label="Open Mugo Plumbing Solutions workshop on Bank St, Harare in Google Maps"
+                aria-label="Open Mugo Plumbing workshop on Bank St, Harare in Google Maps"
                 class="group relative block min-h-[260px] overflow-hidden rounded-[14px] bg-[#E5EFF7] sm:min-h-[340px]"
               >
                 <Image
                   src={harareMap}
-                  alt="Map showing Mugo Plumbing Solutions dispatch workshop on Bank St, Harare, Zimbabwe"
+                  alt="Map showing Mugo Plumbing dispatch workshop on Bank St, Harare, Zimbabwe"
                   width={680}
                   height={420}
                   widths={[400, 560, 760]}
@@ -282,10 +282,26 @@ const fastDispatchPoints = [
             </article>
           ))}
         </div>
+        <!-- Dedicated Harare Suburb Guides & USD Pricing Links -->
+        <div class="mt-7 flex flex-col items-start justify-between gap-4 rounded-[18px] border border-[#DFECF6] bg-white p-5 sm:p-6 lg:flex-row lg:items-center">
+          <div>
+            <p class="font-heading text-[16px] font-bold text-[#0F2854]">
+              Local Harare suburb guides &amp; upfront USD pricing
+            </p>
+            <p class="mt-1 text-[13.5px] text-ink-muted">
+              See common local pipe faults, Bank St arrival windows, and ballpark labor ranges.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <a href="/plumber-borrowdale/" class="rounded-full bg-[#F2F6FA] px-3.5 py-2 text-[13px] font-semibold text-[#0F2854] transition-colors hover:bg-[#0F2854] hover:text-white">Borrowdale</a>
+            <a href="/plumber-avondale/" class="rounded-full bg-[#F2F6FA] px-3.5 py-2 text-[13px] font-semibold text-[#0F2854] transition-colors hover:bg-[#0F2854] hover:text-white">Avondale</a>
+            <a href="/plumber-greendale-highlands/" class="rounded-full bg-[#F2F6FA] px-3.5 py-2 text-[13px] font-semibold text-[#0F2854] transition-colors hover:bg-[#0F2854] hover:text-white">Greendale &amp; Highlands</a>
+            <a href="/plumber-mount-pleasant/" class="rounded-full bg-[#F2F6FA] px-3.5 py-2 text-[13px] font-semibold text-[#0F2854] transition-colors hover:bg-[#0F2854] hover:text-white">Mount Pleasant</a>
+            <a href="/plumbing-prices-harare/" class="rounded-full bg-[#0F2854] px-3.5 py-2 text-[13px] font-semibold text-white transition-colors hover:bg-[#1C4D8D]">Harare USD prices</a>
+          </div>
+        </div>
       </div>
     </section>
-
-    <!-- 3. Why Bank St Dispatch Reaches You Faster -->
     <section aria-labelledby="fast-dispatch-heading" class="bg-white">
       <div class="mx-auto max-w-[1280px] px-5 py-16 sm:px-8 lg:px-16 lg:py-[84px]">
         <div class="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-14">
@@ -293,7 +309,7 @@ const fastDispatchPoints = [
             <div class="aspect-[4/3] overflow-hidden rounded-[18px] bg-[#0F2854] shadow-[0_20px_44px_-16px_rgba(15,40,84,0.22)] lg:aspect-[4/5] lg:rounded-[20px]">
               <Image
                 src={dispatchPlumberImg}
-                alt="Mugo Plumbing Solutions plumber on a Harare roof holding copper piping beside a Union Power solar geyser"
+                alt="Mugo Plumbing plumber on a Harare roof holding copper piping beside a Union Power solar geyser"
                 width={900}
                 height={1100}
                 widths={[400, 640, 900]}
@@ -432,7 +448,7 @@ const fastDispatchPoints = [
           waDigits +
           '?text=' +
           encodeURIComponent(
-            'Hello Mugo Plumbing Solutions, I need a plumber in ' + name + ', Zimbabwe. Please confirm availability and a quote.'
+            'Hello Mugo Plumbing, I need a plumber in ' + name + ', Zimbabwe. Please confirm availability and a quote.'
           );
       } else if (mode === 'nationwide') {
         titleEl.textContent = name + ' · covered nationwide';
@@ -443,7 +459,7 @@ const fastDispatchPoints = [
           waDigits +
           '?text=' +
           encodeURIComponent(
-            'Hello Mugo Plumbing Solutions, I need plumbing work in ' + name + ', Zimbabwe. Please share availability and a quote.'
+            'Hello Mugo Plumbing, I need plumbing work in ' + name + ', Zimbabwe. Please share availability and a quote.'
           );
       } else {
         titleEl.textContent = name + ' · covered 24/7';
@@ -454,7 +470,7 @@ const fastDispatchPoints = [
           waDigits +
           '?text=' +
           encodeURIComponent(
-            'Hello Mugo Plumbing Solutions, I need a plumber dispatched to ' + name + ', Harare. Please confirm ETA.'
+            'Hello Mugo Plumbing, I need a plumber dispatched to ' + name + ', Harare. Please confirm ETA.'
           );
       }
     };
@@ -483,7 +499,7 @@ const fastDispatchPoints = [
           'https://wa.me/' +
           waDigits +
           '?text=' +
-          encodeURIComponent('Hello Mugo Plumbing Solutions, I need a plumber in Zimbabwe. Please confirm availability.');
+          encodeURIComponent('Hello Mugo Plumbing, I need a plumber in Zimbabwe. Please confirm availability.');
         return;
       }
 

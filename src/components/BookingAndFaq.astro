@@ -11,7 +11,7 @@ const bookingServices = [
 ] as const;
 
 const defaultWaHref = buildWhatsAppUrl(
-  'Hello Mugo Plumbing Solutions, I need to book a plumber in Harare. Please assist with dispatch or a quote.'
+  'Hello Mugo Plumbing, I need to book a plumber in Harare. Please assist with dispatch or a quote.'
 );
 ---
 
@@ -293,7 +293,7 @@ const defaultWaHref = buildWhatsAppUrl(
     const updateStep1WaHref = () => {
       if (!step1Wa) return;
       const msg =
-        'Hello Mugo Plumbing Solutions, I need help with: ' +
+        'Hello Mugo Plumbing, I need help with: ' +
         selectedService +
         ' in Harare. Please assist with dispatch or a quote.';
       step1Wa.href = 'https://wa.me/' + waDigits + '?text=' + encodeURIComponent(msg);
@@ -370,7 +370,7 @@ const defaultWaHref = buildWhatsAppUrl(
       const message = String(data.get('message') || '').trim();
 
       const lines = [
-        'Hello Mugo Plumbing Solutions, I would like to book a plumber:',
+        'Hello Mugo Plumbing, I would like to book a plumber:',
         service ? 'Service: ' + service : null,
         name ? 'Name: ' + name : null,
         phone ? 'Phone: ' + phone : null,

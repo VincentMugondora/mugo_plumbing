@@ -54,8 +54,8 @@ export interface FaqItem {
 
 export const siteConfig = {
   business: {
-    name: 'Mugo Plumbing Solutions',
-    legalName: 'Mugo Plumbing Solutions (Pvt) Ltd',
+    name: 'Mugo Plumbing',
+    legalName: 'Mugo Plumbing',
     tagline: '24/7 plumbers based on Bank St, Harare.',
     description:
       '24/7 residential and commercial plumbers based on Bank St, Harare, serving Harare and all of Zimbabwe. We fix burst pipes, solar geysers, borehole booster pumps, JoJo tanks, and blocked drains with written quotes upfront.',
@@ -149,7 +149,7 @@ export const siteConfig = {
         'Leaks rarely wait for business hours. Our Bank St vans run day and night across Borrowdale, Avondale, Greendale, Hatfield, and the CBD.',
       category: 'emergency',
       photoKey: 'emergency',
-      photoAlt: 'Mugo Plumbing Solutions plumber in blue hi-vis workwear fitting a chrome bath mixer in Harare',
+      photoAlt: 'Mugo Plumbing plumber in blue hi-vis workwear fitting a chrome bath mixer in Harare',
       ctaLabel: 'WhatsApp now',
       ctaVariant: 'ice',
       ctaAction: 'whatsapp',
@@ -423,6 +423,6 @@ export const siteConfig = {
 export function buildWhatsAppUrl(message?: string): string {
   const text =
     message ??
-    'Hello Mugo Plumbing Solutions, I need plumbing assistance in Harare. Please assist with a quote or dispatch.';
+    'Hello Mugo Plumbing, I need plumbing assistance in Harare. Please assist with a quote or dispatch.';
   return `https://wa.me/${siteConfig.business.whatsappDigits}?text=${encodeURIComponent(text)}`;
 }
